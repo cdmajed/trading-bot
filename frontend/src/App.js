@@ -169,6 +169,16 @@ function App() {
                 </ProtectedRoute>
               }
             />
+            <Route
+              path="/integrations"
+              element={
+                <ProtectedRoute>
+                  <MainLayout>
+                    <Integrations />
+                  </MainLayout>
+                </ProtectedRoute>
+              }
+            />
             <Route path="/" element={<Navigate to="/login" />} />
           </Routes>
           <Toaster />
