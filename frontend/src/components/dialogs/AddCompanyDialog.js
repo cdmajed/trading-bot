@@ -39,6 +39,7 @@ const AddCompanyDialog = ({ open, onOpenChange, onSuccess }) => {
       setFormData({
         name: '',
         nameEn: '',
+        logo: '',
         commercialRegister: '',
         taxNumber: '',
         email: '',
