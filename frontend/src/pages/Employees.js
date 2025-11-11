@@ -8,6 +8,7 @@ import { Badge } from '../components/ui/badge';
 import { getEmployees } from '../services/api';
 import { Plus, Search, Edit, Trash2 } from 'lucide-react';
 import AddEmployeeDialog from '../components/dialogs/AddEmployeeDialog';
+import EditEmployeeDialog from '../components/dialogs/EditEmployeeDialog';
 
 const Employees = () => {
   const { t, language } = useLanguage();
@@ -15,6 +16,8 @@ const Employees = () => {
   const [employees, setEmployees] = useState([]);
   const [loading, setLoading] = useState(true);
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [editDialogOpen, setEditDialogOpen] = useState(false);
+  const [selectedEmployee, setSelectedEmployee] = useState(null);
 
   useEffect(() => {
     loadEmployees();
