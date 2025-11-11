@@ -7,6 +7,8 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '.
 import { Badge } from '../components/ui/badge';
 import { getAccounts, getJournalEntries, getTrialBalance, getIncomeStatement, getBalanceSheet } from '../services/api';
 import { Plus, BookOpen, FileText, Scale } from 'lucide-react';
+import AddAccountDialog from '../components/dialogs/AddAccountDialog';
+import AddJournalEntryDialog from '../components/dialogs/AddJournalEntryDialog';
 
 const Accounting = () => {
   const { t, language } = useLanguage();
@@ -16,6 +18,8 @@ const Accounting = () => {
   const [incomeStatement, setIncomeStatement] = useState(null);
   const [balanceSheet, setBalanceSheet] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [accountDialogOpen, setAccountDialogOpen] = useState(false);
+  const [entryDialogOpen, setEntryDialogOpen] = useState(false);
 
   useEffect(() => {
     loadData();
