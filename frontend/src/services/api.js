@@ -186,3 +186,13 @@ export const getTrialBalance = async () => {
   const response = await axios.get(`${API}/accounting/trial-balance`);
   return response.data;
 };
+
+export const getIncomeStatement = async () => {
+  const response = await axios.get(`${API}/accounting/income-statement`);
+  return response.data;
+};
+
+export const getBalanceSheet = async () => {
+  const response = await axios.get(`${API}/accounting/balance-sheet`);
+  return response.data;
+};
