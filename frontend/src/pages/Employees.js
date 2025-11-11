@@ -80,10 +80,11 @@ const Employees = () => {
             <TableHeader>
               <TableRow>
                 <TableHead>{t('employeeName')}</TableHead>
+                <TableHead>{language === 'ar' ? 'اسم المستخدم' : 'Username'}</TableHead>
                 <TableHead>{t('email')}</TableHead>
-                <TableHead>{t('phone')}</TableHead>
                 <TableHead>{t('position')}</TableHead>
-                <TableHead>{t('department')}</TableHead>
+                <TableHead>{language === 'ar' ? 'الدور' : 'Role'}</TableHead>
+                <TableHead>{language === 'ar' ? 'المنشأة' : 'Company'}</TableHead>
                 <TableHead>{t('salary')}</TableHead>
                 <TableHead>{t('status')}</TableHead>
                 <TableHead className="text-center">{t('actions')}</TableHead>
@@ -93,10 +94,11 @@ const Employees = () => {
               {filteredEmployees.map((employee) => (
                 <TableRow key={employee.id} className="hover:bg-gray-50">
                   <TableCell className="font-medium">{employee.name}</TableCell>
+                  <TableCell className="text-gray-600">{employee.username || '-'}</TableCell>
                   <TableCell>{employee.email}</TableCell>
-                  <TableCell>{employee.phone}</TableCell>
                   <TableCell>{employee.position}</TableCell>
-                  <TableCell>{employee.department}</TableCell>
+                  <TableCell>{employee.roleName || '-'}</TableCell>
+                  <TableCell>{employee.companyName || '-'}</TableCell>
                   <TableCell className="font-semibold text-green-600">
                     {employee.salary.toLocaleString()} {language === 'ar' ? 'ريال' : 'SAR'}
                   </TableCell>
