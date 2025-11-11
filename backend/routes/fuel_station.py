@@ -1,0 +1,337 @@
+from fastapi import APIRouter, HTTPException, Depends
+from motor.motor_asyncio import AsyncIOMotorDatabase
+from models_fuel import (
+    FuelType, FuelTypeCreate,
+    Tank, TankCreate, TankRefill,
+    Pump, PumpCreate,
+    Shift, ShiftCreate, ShiftClose,
+    FuelSale, FuelSaleCreate
+)
+import logging
+import uuid
+from datetime import datetime
+
+logger = logging.getLogger(__name__)
+router = APIRouter(prefix='/api/fuel', tags=['fuel_station'])
+
+async def get_db():
+    from server import db
+    return db
+
+# ============ Fuel Types ============
+
+@router.get('/types', response_model=dict)
+async def get_fuel_types(db: AsyncIOMotorDatabase = Depends(get_db)):
+    try:
+        fuel_types = await db.fuel_types.find({}, {'_id': 0}).to_list(100)
+        return {'fuelTypes': fuel_types}
+    except Exception as e:
+        logger.error(f"Error fetching fuel types: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@router.post('/types', response_model=dict)
+async def create_fuel_type(fuel_type: FuelTypeCreate, db: AsyncIOMotorDatabase = Depends(get_db)):
+    try:
+        fuel_type_obj = FuelType(**fuel_type.dict())
+        await db.fuel_types.insert_one(fuel_type_obj.dict())
+        return {'success': True, 'fuelType': fuel_type_obj.dict()}
+    except Exception as e:
+        logger.error(f"Error creating fuel type: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+# ============ Tanks ============
+
+@router.get('/tanks', response_model=dict)
+async def get_tanks(db: AsyncIOMotorDatabase = Depends(get_db)):
+    try:
+        tanks = await db.fuel_tanks.find({}, {'_id': 0}).to_list(100)
+        
+        # Enrich with fuel type info
+        for tank in tanks:
+            fuel_type = await db.fuel_types.find_one({'id': tank['fuelTypeId']}, {'_id': 0})
+            if fuel_type:
+                tank['fuelTypeName'] = fuel_type['name']
+                tank['fuelTypeCode'] = fuel_type['code']
+        
+        return {'tanks': tanks}
+    except Exception as e:
+        logger.error(f"Error fetching tanks: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@router.post('/tanks', response_model=dict)
+async def create_tank(tank: TankCreate, db: AsyncIOMotorDatabase = Depends(get_db)):
+    try:
+        tank_obj = Tank(**tank.dict())
+        await db.fuel_tanks.insert_one(tank_obj.dict())
+        return {'success': True, 'tank': tank_obj.dict()}
+    except Exception as e:
+        logger.error(f"Error creating tank: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@router.post('/tanks/refill', response_model=dict)
+async def refill_tank(refill: TankRefill, db: AsyncIOMotorDatabase = Depends(get_db)):
+    try:
+        tank = await db.fuel_tanks.find_one({'id': refill.tankId}, {'_id': 0})
+        if not tank:
+            raise HTTPException(status_code=404, detail='Tank not found')
+        
+        new_level = tank['currentLevel'] + refill.quantity
+        if new_level > tank['capacity']:
+            raise HTTPException(status_code=400, detail='يتجاوز سعة الخزان')
+        
+        # Update tank level
+        await db.fuel_tanks.update_one(
+            {'id': refill.tankId},
+            {
+                '$set': {
+                    'currentLevel': new_level,
+                    'lastFilled': datetime.utcnow().isoformat()
+                }
+            }
+        )
+        
+        # Record refill transaction
+        refill_record = {
+            'id': str(uuid.uuid4()),
+            'tankId': refill.tankId,
+            'quantity': refill.quantity,
+            'cost': refill.cost,
+            'invoiceNumber': refill.invoiceNumber,
+            'notes': refill.notes,
+            'newLevel': new_level,
+            'date': datetime.utcnow().isoformat()
+        }
+        await db.tank_refills.insert_one(refill_record)
+        
+        return {'success': True, 'newLevel': new_level}
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error refilling tank: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+# ============ Pumps ============
+
+@router.get('/pumps', response_model=dict)
+async def get_pumps(db: AsyncIOMotorDatabase = Depends(get_db)):
+    try:
+        pumps = await db.fuel_pumps.find({}, {'_id': 0}).to_list(100)
+        
+        # Enrich with fuel type and tank info
+        for pump in pumps:
+            fuel_type = await db.fuel_types.find_one({'id': pump['fuelTypeId']}, {'_id': 0})
+            tank = await db.fuel_tanks.find_one({'id': pump['tankId']}, {'_id': 0})
+            if fuel_type:
+                pump['fuelTypeName'] = fuel_type['name']
+                pump['fuelTypeCode'] = fuel_type['code']
+            if tank:
+                pump['tankName'] = tank['name']
+        
+        return {'pumps': pumps}
+    except Exception as e:
+        logger.error(f"Error fetching pumps: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@router.post('/pumps', response_model=dict)
+async def create_pump(pump: PumpCreate, db: AsyncIOMotorDatabase = Depends(get_db)):
+    try:
+        pump_obj = Pump(**pump.dict())
+        await db.fuel_pumps.insert_one(pump_obj.dict())
+        return {'success': True, 'pump': pump_obj.dict()}
+    except Exception as e:
+        logger.error(f"Error creating pump: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+# ============ Shifts ============
+
+@router.get('/shifts', response_model=dict)
+async def get_shifts(db: AsyncIOMotorDatabase = Depends(get_db)):
+    try:
+        shifts = await db.fuel_shifts.find({}, {'_id': 0}).sort('createdAt', -1).to_list(100)
+        
+        # Enrich with employee name
+        for shift in shifts:
+            employee = await db.employees.find_one({'id': shift['employeeId']}, {'_id': 0})
+            if employee:
+                shift['employeeName'] = employee['name']
+        
+        return {'shifts': shifts}
+    except Exception as e:
+        logger.error(f"Error fetching shifts: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@router.get('/shifts/current', response_model=dict)
+async def get_current_shift(db: AsyncIOMotorDatabase = Depends(get_db)):
+    try:
+        shift = await db.fuel_shifts.find_one({'status': 'open'}, {'_id': 0})
+        if shift:
+            employee = await db.employees.find_one({'id': shift['employeeId']}, {'_id': 0})
+            if employee:
+                shift['employeeName'] = employee['name']
+        return {'shift': shift}
+    except Exception as e:
+        logger.error(f"Error fetching current shift: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@router.post('/shifts/open', response_model=dict)
+async def open_shift(shift_data: ShiftCreate, db: AsyncIOMotorDatabase = Depends(get_db)):
+    try:
+        # Check if there's already an open shift
+        existing = await db.fuel_shifts.find_one({'status': 'open'})
+        if existing:
+            raise HTTPException(status_code=400, detail='يوجد وردية مفتوحة بالفعل')
+        
+        # Generate shift number
+        count = await db.fuel_shifts.count_documents({})
+        shift_number = f"SH-{str(count + 1).zfill(5)}"
+        
+        shift = Shift(
+            shiftNumber=shift_number,
+            **shift_data.dict()
+        )
+        
+        await db.fuel_shifts.insert_one(shift.dict())
+        return {'success': True, 'shift': shift.dict()}
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error opening shift: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@router.post('/shifts/close', response_model=dict)
+async def close_shift(close_data: ShiftClose, db: AsyncIOMotorDatabase = Depends(get_db)):
+    try:
+        shift = await db.fuel_shifts.find_one({'id': close_data.shiftId}, {'_id': 0})
+        if not shift:
+            raise HTTPException(status_code=404, detail='Shift not found')
+        
+        if shift['status'] == 'closed':
+            raise HTTPException(status_code=400, detail='الوردية مغلقة بالفعل')
+        
+        # Calculate sales for this shift
+        sales = await db.fuel_sales.find({'shiftId': close_data.shiftId}, {'_id': 0}).to_list(1000)
+        total_sales = sum(sale['totalAmount'] for sale in sales)
+        total_liters = sum(sale['quantity'] for sale in sales)
+        
+        await db.fuel_shifts.update_one(
+            {'id': close_data.shiftId},
+            {
+                '$set': {
+                    'status': 'closed',
+                    'endDate': close_data.endDate,
+                    'endTime': close_data.endTime,
+                    'closingReadings': close_data.closingReadings,
+                    'closingCash': close_data.closingCash,
+                    'totalSales': total_sales,
+                    'totalLiters': total_liters
+                }
+            }
+        )
+        
+        return {
+            'success': True,
+            'totalSales': total_sales,
+            'totalLiters': total_liters
+        }
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error closing shift: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+# ============ Fuel Sales ============
+
+@router.get('/sales', response_model=dict)
+async def get_fuel_sales(db: AsyncIOMotorDatabase = Depends(get_db)):
+    try:
+        sales = await db.fuel_sales.find({}, {'_id': 0}).sort('createdAt', -1).to_list(1000)
+        
+        # Enrich with details
+        for sale in sales:
+            pump = await db.fuel_pumps.find_one({'id': sale['pumpId']}, {'_id': 0})
+            fuel_type = await db.fuel_types.find_one({'id': sale['fuelTypeId']}, {'_id': 0})
+            if pump:
+                sale['pumpName'] = pump['name']
+            if fuel_type:
+                sale['fuelTypeName'] = fuel_type['name']
+        
+        return {'sales': sales}
+    except Exception as e:
+        logger.error(f"Error fetching fuel sales: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@router.post('/sales', response_model=dict)
+async def create_fuel_sale(sale_data: FuelSaleCreate, db: AsyncIOMotorDatabase = Depends(get_db)):
+    try:
+        # Generate sale number
+        count = await db.fuel_sales.count_documents({})
+        sale_number = f"FS-{str(count + 1).zfill(6)}"
+        
+        # Calculate total
+        total_amount = sale_data.quantity * sale_data.pricePerLiter
+        
+        now = datetime.utcnow()
+        sale = FuelSale(
+            saleNumber=sale_number,
+            totalAmount=total_amount,
+            date=now.strftime('%Y-%m-%d'),
+            time=now.strftime('%H:%M:%S'),
+            **sale_data.dict()
+        )
+        
+        await db.fuel_sales.insert_one(sale.dict())
+        
+        # Update tank level
+        pump = await db.fuel_pumps.find_one({'id': sale_data.pumpId}, {'_id': 0})
+        if pump:
+            tank = await db.fuel_tanks.find_one({'id': pump['tankId']}, {'_id': 0})
+            if tank:
+                new_level = tank['currentLevel'] - sale_data.quantity
+                await db.fuel_tanks.update_one(
+                    {'id': pump['tankId']},
+                    {'$set': {'currentLevel': max(0, new_level)}}
+                )
+        
+        # Update pump reading
+        await db.fuel_pumps.update_one(
+            {'id': sale_data.pumpId},
+            {'$set': {'currentReading': sale_data.meterReading}}
+        )
+        
+        return {'success': True, 'sale': sale.dict()}
+    except Exception as e:
+        logger.error(f"Error creating fuel sale: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+# ============ Reports ============
+
+@router.get('/reports/summary', response_model=dict)
+async def get_sales_summary(start_date: str = None, end_date: str = None, db: AsyncIOMotorDatabase = Depends(get_db)):
+    try:
+        query = {}
+        if start_date and end_date:
+            query['date'] = {'$gte': start_date, '$lte': end_date}
+        
+        sales = await db.fuel_sales.find(query, {'_id': 0}).to_list(10000)
+        
+        # Group by fuel type
+        summary = {}
+        for sale in sales:
+            fuel_id = sale['fuelTypeId']
+            if fuel_id not in summary:
+                fuel_type = await db.fuel_types.find_one({'id': fuel_id}, {'_id': 0})
+                summary[fuel_id] = {
+                    'fuelTypeName': fuel_type['name'] if fuel_type else 'Unknown',
+                    'totalQuantity': 0,
+                    'totalAmount': 0,
+                    'salesCount': 0
+                }
+            
+            summary[fuel_id]['totalQuantity'] += sale['quantity']
+            summary[fuel_id]['totalAmount'] += sale['totalAmount']
+            summary[fuel_id]['salesCount'] += 1
+        
+        return {'summary': list(summary.values())}
+    except Exception as e:
+        logger.error(f"Error getting sales summary: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
