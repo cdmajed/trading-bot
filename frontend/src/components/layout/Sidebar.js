@@ -11,7 +11,9 @@ import {
   Settings,
   UserCheck,
   Landmark,
-  Calculator
+  Calculator,
+  Shield,
+  Building2
 } from 'lucide-react';
 
 const Sidebar = ({ isOpen, onClose }) => {
@@ -28,6 +30,8 @@ const Sidebar = ({ isOpen, onClose }) => {
     { path: '/assets', icon: Landmark, label: t('assets') },
     { path: '/accounting', icon: Calculator, label: t('accounting') },
     { path: '/reports', icon: BarChart3, label: t('reports') },
+    { path: '/roles', icon: Shield, label: language === 'ar' ? 'الصلاحيات' : 'Roles' },
+    { path: '/companies', icon: Building2, label: language === 'ar' ? 'المنشآت' : 'Companies' },
     { path: '/settings', icon: Settings, label: t('settings') }
   ];
 
