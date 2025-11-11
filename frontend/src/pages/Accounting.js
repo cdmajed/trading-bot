@@ -23,14 +23,18 @@ const Accounting = () => {
 
   const loadData = async () => {
     try {
-      const [accountsData, entriesData, trialBalanceData] = await Promise.all([
+      const [accountsData, entriesData, trialBalanceData, incomeData, balanceSheetData] = await Promise.all([
         getAccounts(),
         getJournalEntries(),
-        getTrialBalance()
+        getTrialBalance(),
+        getIncomeStatement(),
+        getBalanceSheet()
       ]);
       setAccounts(accountsData);
       setEntries(entriesData);
       setTrialBalance(trialBalanceData);
+      setIncomeStatement(incomeData);
+      setBalanceSheet(balanceSheetData);
     } catch (error) {
       console.error('Error loading accounting data:', error);
     } finally {
