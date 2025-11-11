@@ -26,12 +26,38 @@ async def get_invoices(db: AsyncIOMotorDatabase = Depends(get_db)):
 @router.post('', response_model=dict)
 async def create_invoice(invoice_data: InvoiceCreate, db: AsyncIOMotorDatabase = Depends(get_db)):
     try:
+        import uuid
+        import base64
+        import json
+        
         # Generate invoice number
         count = await db.invoices.count_documents({})
         invoice_number = f"INV-{str(count + 1).zfill(3)}"
         
+        # Calculate total and tax
+        total = sum(item.quantity * item.price for item in invoice_data.items)
+        tax = total * 0.15  # 15% VAT
+        
+        # Generate barcode (using invoice number)
+        barcode = invoice_number
+        
+        # Generate QR code data (Base64 encoded)
+        # ZATCA format: Seller name|VAT number|timestamp|total|tax
+        qr_data = {
+            "seller": "منشأة تجريبية",
+            "vat": "300000000000003",
+            "timestamp": invoice_data.date,
+            "total": f"{total:.2f}",
+            "tax": f"{tax:.2f}"
+        }
+        qr_code = base64.b64encode(json.dumps(qr_data).encode()).decode()
+        
         invoice_obj = Invoice(
             invoiceNumber=invoice_number,
+            total=total,
+            tax=tax,
+            barcode=barcode,
+            qrCode=qr_code,
             **invoice_data.dict()
         )
         result = await db.invoices.insert_one(invoice_obj.dict())
