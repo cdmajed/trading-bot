@@ -37,6 +37,57 @@ async def create_invoice(invoice_data: InvoiceCreate, db: AsyncIOMotorDatabase =
         result = await db.invoices.insert_one(invoice_obj.dict())
         invoice_dict = invoice_obj.dict()
         invoice_dict['_id'] = str(result.inserted_id)
+        
+        # Create automatic journal entry
+        try:
+            from datetime import datetime
+            import uuid
+            
+            je_count = await db.journal_entries.count_documents({})
+            entry_number = f"JE-{str(je_count + 1).zfill(5)}"
+            
+            if invoice_data.type == 'sale':
+                # Sale: Debit Cash/Bank, Credit Revenue
+                lines = [
+                    {'accountId': '4', 'accountName': 'البنك', 'debit': invoice_data.total, 'credit': 0},
+                    {'accountId': '7', 'accountName': 'الإيرادات', 'debit': 0, 'credit': invoice_data.total}
+                ]
+            else:  # purchase
+                # Purchase: Debit Expense, Credit Cash/Bank
+                lines = [
+                    {'accountId': '8', 'accountName': 'المصروفات', 'debit': invoice_data.total, 'credit': 0},
+                    {'accountId': '4', 'accountName': 'البنك', 'debit': 0, 'credit': invoice_data.total}
+                ]
+            
+            journal_entry = {
+                'id': str(uuid.uuid4()),
+                'entryNumber': entry_number,
+                'date': invoice_data.date,
+                'description': f"قيد تلقائي من الفاتورة {invoice_number}",
+                'lines': lines,
+                'status': 'posted',
+                'invoiceId': invoice_dict['id'],
+                'createdAt': datetime.utcnow().isoformat()
+            }
+            
+            await db.journal_entries.insert_one(journal_entry)
+            
+            # Update account balances
+            for line in lines:
+                account = await db.accounts.find_one({'id': line['accountId']})
+                if account:
+                    if account['type'] in ['asset', 'expense']:
+                        new_balance = account['balance'] + line['debit'] - line['credit']
+                    else:
+                        new_balance = account['balance'] + line['credit'] - line['debit']
+                    
+                    await db.accounts.update_one(
+                        {'id': line['accountId']},
+                        {'$set': {'balance': new_balance}}
+                    )
+        except Exception as je_error:
+            logger.error(f"Error creating journal entry: {je_error}")
+        
         return {'success': True, 'invoice': invoice_dict}
     except Exception as e:
         logger.error(f"Error creating invoice: {e}")
