@@ -30,6 +30,8 @@ class EmployeeCreate(BaseModel):
     department: str
     salary: float
     hireDate: str
+    roleId: Optional[str] = None
+    companyId: Optional[str] = None
     status: str = 'active'
 
 class EmployeeUpdate(BaseModel):
