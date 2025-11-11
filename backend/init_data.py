@@ -88,6 +88,41 @@ async def init_database():
     await db.invoices.insert_many(invoices)
     print(f"Added {len(invoices)} invoices")
     
+    # Add employees
+    await db.employees.delete_many({})
+    employees = [
+        {'id': '1', 'name': 'أحمد محمد', 'email': 'ahmed@company.com', 'phone': '+966501111111', 'position': 'مدير مالي', 'department': 'المالية', 'salary': 15000, 'hireDate': '2023-01-15', 'status': 'active'},
+        {'id': '2', 'name': 'فاطمة علي', 'email': 'fatima@company.com', 'phone': '+966502222222', 'position': 'محاسب', 'department': 'المحاسبة', 'salary': 8000, 'hireDate': '2023-03-20', 'status': 'active'},
+        {'id': '3', 'name': 'خالد حسن', 'email': 'khaled@company.com', 'phone': '+966503333333', 'position': 'مدير مبيعات', 'department': 'المبيعات', 'salary': 12000, 'hireDate': '2022-11-10', 'status': 'active'}
+    ]
+    await db.employees.insert_many(employees)
+    print(f"Added {len(employees)} employees")
+    
+    # Add assets
+    await db.assets.delete_many({})
+    assets = [
+        {'id': '1', 'name': 'سيارة هيونداي', 'category': 'سيارات', 'purchaseDate': '2023-01-01', 'purchasePrice': 80000, 'currentValue': 70000, 'depreciation': 10000, 'location': 'المكتب الرئيسي', 'status': 'active'},
+        {'id': '2', 'name': 'أجهزة كمبيوتر (10)', 'category': 'معدات تقنية', 'purchaseDate': '2023-06-15', 'purchasePrice': 35000, 'currentValue': 30000, 'depreciation': 5000, 'location': 'قسم تقنية المعلومات', 'status': 'active'},
+        {'id': '3', 'name': 'أثاث مكتبي', 'category': 'أثاث', 'purchaseDate': '2022-12-01', 'purchasePrice': 50000, 'currentValue': 42000, 'depreciation': 8000, 'location': 'الطابق الأول', 'status': 'active'}
+    ]
+    await db.assets.insert_many(assets)
+    print(f"Added {len(assets)} assets")
+    
+    # Add chart of accounts
+    await db.accounts.delete_many({})
+    accounts = [
+        {'id': '1', 'code': '1000', 'name': 'الأصول', 'nameEn': 'Assets', 'type': 'asset', 'balance': 0, 'status': 'active'},
+        {'id': '2', 'code': '1100', 'name': 'الأصول المتداولة', 'nameEn': 'Current Assets', 'type': 'asset', 'parentId': '1', 'balance': 0, 'status': 'active'},
+        {'id': '3', 'code': '1110', 'name': 'النقدية', 'nameEn': 'Cash', 'type': 'asset', 'parentId': '2', 'balance': 50000, 'status': 'active'},
+        {'id': '4', 'code': '1120', 'name': 'البنك', 'nameEn': 'Bank', 'type': 'asset', 'parentId': '2', 'balance': 200000, 'status': 'active'},
+        {'id': '5', 'code': '2000', 'name': 'الخصوم', 'nameEn': 'Liabilities', 'type': 'liability', 'balance': 0, 'status': 'active'},
+        {'id': '6', 'code': '3000', 'name': 'حقوق الملكية', 'nameEn': 'Equity', 'type': 'equity', 'balance': 0, 'status': 'active'},
+        {'id': '7', 'code': '4000', 'name': 'الإيرادات', 'nameEn': 'Revenue', 'type': 'revenue', 'balance': 0, 'status': 'active'},
+        {'id': '8', 'code': '5000', 'name': 'المصروفات', 'nameEn': 'Expenses', 'type': 'expense', 'balance': 0, 'status': 'active'}
+    ]
+    await db.accounts.insert_many(accounts)
+    print(f"Added {len(accounts)} accounts")
+    
     print("Database initialization complete!")
     client.close()
 
