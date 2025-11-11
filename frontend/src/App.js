@@ -180,6 +180,16 @@ function App() {
                 </ProtectedRoute>
               }
             />
+            <Route
+              path="/fuel-station"
+              element={
+                <ProtectedRoute>
+                  <MainLayout>
+                    <FuelStation />
+                  </MainLayout>
+                </ProtectedRoute>
+              }
+            />
             <Route path="/" element={<Navigate to="/login" />} />
           </Routes>
           <Toaster />
