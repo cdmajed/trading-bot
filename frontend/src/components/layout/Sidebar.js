@@ -13,7 +13,8 @@ import {
   Landmark,
   Calculator,
   Shield,
-  Building2
+  Building2,
+  Link as LinkIcon
 } from 'lucide-react';
 
 const Sidebar = ({ isOpen, onClose }) => {
