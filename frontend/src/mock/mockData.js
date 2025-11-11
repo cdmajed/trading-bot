@@ -1,9 +1,9 @@
-// Mock data for Smacc Accounting System
+// Mock data for Doos Accounting System
 
 export const mockUser = {
   id: '1',
   name: 'أحمد محمد',
-  email: 'admin@smacc.com',
+  email: 'admin@doos.com',
   role: 'admin',
   company: 'شركة النجاح التجارية',
   avatar: null
