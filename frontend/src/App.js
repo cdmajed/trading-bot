@@ -139,6 +139,26 @@ function App() {
               }
             />
             <Route
+              path="/roles"
+              element={
+                <ProtectedRoute>
+                  <MainLayout>
+                    <Roles />
+                  </MainLayout>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/companies"
+              element={
+                <ProtectedRoute>
+                  <MainLayout>
+                    <Companies />
+                  </MainLayout>
+                </ProtectedRoute>
+              }
+            />
+            <Route
               path="/settings"
               element={
                 <ProtectedRoute>
