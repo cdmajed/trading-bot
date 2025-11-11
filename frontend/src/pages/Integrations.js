@@ -375,10 +375,16 @@ const Integrations = () => {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="moyasar">Moyasar</SelectItem>
-                <SelectItem value="tap">Tap Payments</SelectItem>
-                <SelectItem value="hyperpay">HyperPay</SelectItem>
-                <SelectItem value="stripe">Stripe</SelectItem>
+                <SelectItem value="moyasar">Moyasar {language === 'ar' ? '(السعودية)' : '(Saudi)'}</SelectItem>
+                <SelectItem value="tap">Tap Payments {language === 'ar' ? '(السعودية)' : '(Saudi)'}</SelectItem>
+                <SelectItem value="hyperpay">HyperPay {language === 'ar' ? '(السعودية)' : '(Saudi)'}</SelectItem>
+                <SelectItem value="mada">مدى (Mada) {language === 'ar' ? '(السعودية)' : '(Saudi)'}</SelectItem>
+                <SelectItem value="sadad">سداد (SADAD) {language === 'ar' ? '(السعودية)' : '(Saudi)'}</SelectItem>
+                <SelectItem value="urway">UrWay {language === 'ar' ? '(السعودية)' : '(Saudi)'}</SelectItem>
+                <SelectItem value="payfort">Payfort {language === 'ar' ? '(الإمارات)' : '(UAE)'}</SelectItem>
+                <SelectItem value="checkout">Checkout.com {language === 'ar' ? '(دولي)' : '(International)'}</SelectItem>
+                <SelectItem value="stripe">Stripe {language === 'ar' ? '(دولي)' : '(International)'}</SelectItem>
+                <SelectItem value="paytabs">PayTabs {language === 'ar' ? '(السعودية)' : '(Saudi)'}</SelectItem>
               </SelectContent>
             </Select>
           </div>
