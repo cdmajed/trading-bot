@@ -42,6 +42,8 @@ class EmployeeUpdate(BaseModel):
     department: Optional[str] = None
     salary: Optional[float] = None
     hireDate: Optional[str] = None
+    roleId: Optional[str] = None
+    companyId: Optional[str] = None
     status: Optional[str] = None
 
 async def get_db():
