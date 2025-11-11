@@ -77,12 +77,23 @@ async def get_employees(db: AsyncIOMotorDatabase = Depends(get_db)):
 @router.post('', response_model=dict)
 async def create_employee(employee: EmployeeCreate, db: AsyncIOMotorDatabase = Depends(get_db)):
     try:
+        # Check if username already exists
+        if employee.username:
+            existing = await db.employees.find_one({'username': employee.username}, {'_id': 0})
+            if existing:
+                raise HTTPException(status_code=400, detail='اسم المستخدم موجود بالفعل')
+        
         employee_dict = employee.dict()
         employee_dict['id'] = str(uuid.uuid4())
         employee_dict['createdAt'] = datetime.utcnow().isoformat()
-        result = await db.employees.insert_one(employee_dict)
-        employee_dict['_id'] = str(result.inserted_id)
-        return {'success': True, 'employee': employee_dict}
+        
+        await db.employees.insert_one(employee_dict)
+        
+        # Return employee without _id
+        result_employee = await db.employees.find_one({'id': employee_dict['id']}, {'_id': 0})
+        return {'success': True, 'employee': result_employee}
+    except HTTPException:
+        raise
     except Exception as e:
         logger.error(f"Error creating employee: {e}")
         raise HTTPException(status_code=500, detail=str(e))
