@@ -12,6 +12,7 @@ router = APIRouter(prefix='/api/employees', tags=['employees'])
 class Employee(BaseModel):
     id: str = None
     name: str
+    username: Optional[str] = None
     email: EmailStr
     phone: str
     position: str
@@ -24,6 +25,7 @@ class Employee(BaseModel):
 
 class EmployeeCreate(BaseModel):
     name: str
+    username: Optional[str] = None
     email: EmailStr
     phone: str
     position: str
