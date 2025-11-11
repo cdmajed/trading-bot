@@ -95,7 +95,7 @@ const Invoices = () => {
                 <TableBody>
                   {filteredInvoices.map((invoice) => (
                     <TableRow key={invoice.id} className="hover:bg-gray-50">
-                      <TableCell className="font-medium">{invoice.id}</TableCell>
+                      <TableCell className="font-medium">{invoice.invoiceNumber || invoice.id}</TableCell>
                       <TableCell>
                         <Badge variant={invoice.type === 'sale' ? 'default' : 'secondary'}>
                           {t(invoice.type)}
