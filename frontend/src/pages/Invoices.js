@@ -1,0 +1,112 @@
+import React, { useState } from 'react';
+import { useLanguage } from '../contexts/LanguageContext';
+import { Button } from '../components/ui/button';
+import { Input } from '../components/ui/input';
+import { Card, CardContent, CardHeader } from '../components/ui/card';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../components/ui/table';
+import { Badge } from '../components/ui/badge';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs';
+import { mockInvoices } from '../mock/mockData';
+import { Plus, Search, Eye, Download } from 'lucide-react';
+
+const Invoices = () => {
+  const { t, language } = useLanguage();
+  const [searchTerm, setSearchTerm] = useState('');
+  const [activeTab, setActiveTab] = useState('all');
+  const [invoices] = useState(mockInvoices);
+
+  const filteredInvoices = invoices.filter(invoice => {
+    const matchesSearch = invoice.id.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      invoice.customer.toLowerCase().includes(searchTerm.toLowerCase());
+    
+    if (activeTab === 'all') return matchesSearch;
+    return matchesSearch && invoice.type === activeTab;
+  });
+
+  return (
+    <div className="p-6 space-y-6">
+      <div className="flex items-center justify-between">
+        <h1 className="text-3xl font-bold text-gray-900">{t('invoices')}</h1>
+        <Button className="bg-[#1e5a8e] hover:bg-[#16486f] gap-2">
+          <Plus size={20} />
+          {t('addInvoice')}
+        </Button>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <div className="flex items-center gap-4">
+            <div className="relative flex-1">
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={20} />
+              <Input
+                placeholder={t('search')}
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="pl-10"
+              />
+            </div>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <Tabs value={activeTab} onValueChange={setActiveTab}>
+            <TabsList className="mb-4">
+              <TabsTrigger value="all">{language === 'ar' ? 'الكل' : 'All'}</TabsTrigger>
+              <TabsTrigger value="sale">{t('sale')}</TabsTrigger>
+              <TabsTrigger value="purchase">{t('purchase')}</TabsTrigger>
+            </TabsList>
+            
+            <TabsContent value={activeTab}>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>{t('invoiceNumber')}</TableHead>
+                    <TableHead>{language === 'ar' ? 'النوع' : 'Type'}</TableHead>
+                    <TableHead>{language === 'ar' ? 'العميل/المورد' : 'Customer/Supplier'}</TableHead>
+                    <TableHead>{t('date')}</TableHead>
+                    <TableHead>{t('total')}</TableHead>
+                    <TableHead>{t('status')}</TableHead>
+                    <TableHead className="text-center">{t('actions')}</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {filteredInvoices.map((invoice) => (
+                    <TableRow key={invoice.id} className="hover:bg-gray-50">
+                      <TableCell className="font-medium">{invoice.id}</TableCell>
+                      <TableCell>
+                        <Badge variant={invoice.type === 'sale' ? 'default' : 'secondary'}>
+                          {t(invoice.type)}
+                        </Badge>
+                      </TableCell>
+                      <TableCell>{invoice.customer}</TableCell>
+                      <TableCell>{invoice.date}</TableCell>
+                      <TableCell className="font-semibold text-green-600">
+                        {invoice.total.toLocaleString()} {language === 'ar' ? 'ريال' : 'SAR'}
+                      </TableCell>
+                      <TableCell>
+                        <Badge variant={invoice.status === 'paid' ? 'default' : 'destructive'}>
+                          {t(invoice.status)}
+                        </Badge>
+                      </TableCell>
+                      <TableCell>
+                        <div className="flex items-center justify-center gap-2">
+                          <Button variant="ghost" size="icon" className="hover:bg-blue-50 hover:text-blue-600">
+                            <Eye size={16} />
+                          </Button>
+                          <Button variant="ghost" size="icon" className="hover:bg-green-50 hover:text-green-600">
+                            <Download size={16} />
+                          </Button>
+                        </div>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </TabsContent>
+          </Tabs>
+        </CardContent>
+      </Card>
+    </div>
+  );
+};
+
+export default Invoices;
