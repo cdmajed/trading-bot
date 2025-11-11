@@ -61,10 +61,10 @@ const Sidebar = ({ isOpen, onClose }) => {
         <div className="p-6 border-b border-white/10">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
-              <span className="text-[#1e5a8e] font-bold text-xl">S</span>
+              <span className="text-[#1e5a8e] font-bold text-xl">D</span>
             </div>
             <div>
-              <h1 className="text-xl font-bold">SMACC</h1>
+              <h1 className="text-xl font-bold">Doos</h1>
               <p className="text-xs text-white/70">{language === 'ar' ? 'نظام محاسبي' : 'Accounting System'}</p>
             </div>
           </div>
