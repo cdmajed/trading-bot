@@ -7,12 +7,14 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '.
 import { Badge } from '../components/ui/badge';
 import { getAssets } from '../services/api';
 import { Plus, Search, Edit, Trash2 } from 'lucide-react';
+import AddAssetDialog from '../components/dialogs/AddAssetDialog';
 
 const Assets = () => {
   const { t, language } = useLanguage();
   const [searchTerm, setSearchTerm] = useState('');
   const [assets, setAssets] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [dialogOpen, setDialogOpen] = useState(false);
 
   useEffect(() => {
     loadAssets();
