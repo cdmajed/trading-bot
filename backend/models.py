@@ -109,8 +109,14 @@ class Invoice(BaseModel):
     customer: str
     date: str
     total: float
+    tax: float = 0.0
     status: str = 'pending'
     items: List[InvoiceItem]
+    barcode: Optional[str] = None
+    qrCode: Optional[str] = None
+    zatcaUUID: Optional[str] = None
+    zatcaHash: Optional[str] = None
+    zatcaStatus: Optional[str] = None
     createdAt: datetime = Field(default_factory=datetime.utcnow)
 
 class InvoiceCreate(BaseModel):
