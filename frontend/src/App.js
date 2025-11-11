@@ -107,6 +107,36 @@ function App() {
               }
             />
             <Route
+              path="/employees"
+              element={
+                <ProtectedRoute>
+                  <MainLayout>
+                    <Employees />
+                  </MainLayout>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/assets"
+              element={
+                <ProtectedRoute>
+                  <MainLayout>
+                    <Assets />
+                  </MainLayout>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/accounting"
+              element={
+                <ProtectedRoute>
+                  <MainLayout>
+                    <Accounting />
+                  </MainLayout>
+                </ProtectedRoute>
+              }
+            />
+            <Route
               path="/settings"
               element={
                 <ProtectedRoute>
