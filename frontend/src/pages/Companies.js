@@ -4,8 +4,10 @@ import { Button } from '../components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
 import axios from 'axios';
-import { Plus, Building2, Mail, Phone, MapPin } from 'lucide-react';
+import { Plus, Building2, Mail, Phone, MapPin, Edit, Trash2 } from 'lucide-react';
 import AddCompanyDialog from '../components/dialogs/AddCompanyDialog';
+import EditCompanyDialog from '../components/dialogs/EditCompanyDialog';
+import { toast } from '../hooks/use-toast';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 
@@ -14,6 +16,8 @@ const Companies = () => {
   const [companies, setCompanies] = useState([]);
   const [loading, setLoading] = useState(true);
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [editDialogOpen, setEditDialogOpen] = useState(false);
+  const [selectedCompany, setSelectedCompany] = useState(null);
 
   useEffect(() => {
     loadCompanies();
