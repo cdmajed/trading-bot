@@ -7,12 +7,14 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '.
 import { Badge } from '../components/ui/badge';
 import { getSuppliers } from '../services/api';
 import { Plus, Search, Edit, Trash2 } from 'lucide-react';
+import AddSupplierDialog from '../components/dialogs/AddSupplierDialog';
 
 const Suppliers = () => {
   const { t, language } = useLanguage();
   const [searchTerm, setSearchTerm] = useState('');
   const [suppliers, setSuppliers] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [dialogOpen, setDialogOpen] = useState(false);
 
   useEffect(() => {
     loadSuppliers();
