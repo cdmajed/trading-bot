@@ -81,13 +81,13 @@ const Dashboard = () => {
           </CardHeader>
           <CardContent>
             <div className="h-80 flex items-end gap-4">
-              {mockChartData.revenue.map((item, index) => (
+              {chartData.revenue.map((item, index) => (
                 <div key={index} className="flex-1 flex flex-col items-center gap-2">
                   <div className="w-full relative">
                     <div
                       className="w-full bg-gradient-to-t from-[#1e5a8e] to-[#2870b5] rounded-t-lg transition-all hover:opacity-80"
                       style={{
-                        height: `${(item.value / 70000) * 300}px`
+                        height: `${(item.value / Math.max(...chartData.revenue.map(r => r.value))) * 300}px`
                       }}
                     />
                   </div>
@@ -104,7 +104,7 @@ const Dashboard = () => {
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
-              {mockRecentActivities.map((activity) => (
+              {activities.map((activity) => (
                 <div key={activity.id} className="flex items-start gap-3 pb-3 border-b border-gray-100 last:border-0">
                   <div className="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center flex-shrink-0">
                     <FileText size={16} className="text-blue-600" />
