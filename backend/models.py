@@ -120,6 +120,9 @@ class InvoiceCreate(BaseModel):
     date: str
     items: List[InvoiceItem]
 
+class InvoiceStatusUpdate(BaseModel):
+    status: str
+
 # Employee Models
 class Employee(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
