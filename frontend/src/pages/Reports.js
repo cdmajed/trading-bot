@@ -92,7 +92,10 @@ const Reports = () => {
                 </div>
               </CardHeader>
               <CardContent>
-                <Button className="w-full bg-[#1e5a8e] hover:bg-[#16486f] gap-2">
+                <Button 
+                  onClick={() => handleDownloadReport(report.title)}
+                  className="w-full bg-[#1e5a8e] hover:bg-[#16486f] gap-2"
+                >
                   <Download size={16} />
                   {language === 'ar' ? 'تنزيل التقرير' : 'Download Report'}
                 </Button>
