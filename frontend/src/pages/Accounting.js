@@ -243,6 +243,142 @@ const Accounting = () => {
             </CardContent>
           </Card>
         </TabsContent>
+
+        <TabsContent value="income">
+          <Card>
+            <CardHeader>
+              <CardTitle>{language === 'ar' ? 'قائمة الدخل' : 'Income Statement'}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              {incomeStatement && (
+                <div className="space-y-6">
+                  <div>
+                    <h3 className="font-semibold text-lg mb-3">{language === 'ar' ? 'الإيرادات' : 'Revenues'}</h3>
+                    <div className="space-y-2">
+                      {incomeStatement.revenues.map((rev, index) => (
+                        <div key={index} className="flex justify-between py-2 border-b">
+                          <span>{rev.name} ({rev.code})</span>
+                          <span className="font-semibold text-green-600">{rev.amount.toLocaleString()} {language === 'ar' ? 'ريال' : 'SAR'}</span>
+                        </div>
+                      ))}
+                      <div className="flex justify-between py-2 font-bold bg-green-50">
+                        <span>{language === 'ar' ? 'إجمالي الإيرادات' : 'Total Revenue'}</span>
+                        <span className="text-green-600">{incomeStatement.totalRevenue.toLocaleString()} {language === 'ar' ? 'ريال' : 'SAR'}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <h3 className="font-semibold text-lg mb-3">{language === 'ar' ? 'المصروفات' : 'Expenses'}</h3>
+                    <div className="space-y-2">
+                      {incomeStatement.expenses.map((exp, index) => (
+                        <div key={index} className="flex justify-between py-2 border-b">
+                          <span>{exp.name} ({exp.code})</span>
+                          <span className="font-semibold text-red-600">{exp.amount.toLocaleString()} {language === 'ar' ? 'ريال' : 'SAR'}</span>
+                        </div>
+                      ))}
+                      <div className="flex justify-between py-2 font-bold bg-red-50">
+                        <span>{language === 'ar' ? 'إجمالي المصروفات' : 'Total Expenses'}</span>
+                        <span className="text-red-600">{incomeStatement.totalExpenses.toLocaleString()} {language === 'ar' ? 'ريال' : 'SAR'}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="border-t-2 border-gray-300 pt-4">
+                    <div className="flex justify-between py-3 font-bold text-xl bg-blue-50 px-4 rounded">
+                      <span>{language === 'ar' ? 'صافي الدخل' : 'Net Income'}</span>
+                      <span className={incomeStatement.netIncome >= 0 ? 'text-green-600' : 'text-red-600'}>
+                        {incomeStatement.netIncome.toLocaleString()} {language === 'ar' ? 'ريال' : 'SAR'}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="balance">
+          <Card>
+            <CardHeader>
+              <CardTitle>{language === 'ar' ? 'الميزانية العمومية' : 'Balance Sheet'}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              {balanceSheet && (
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  <div>
+                    <h3 className="font-semibold text-lg mb-3 text-blue-600">{language === 'ar' ? 'الأصول' : 'Assets'}</h3>
+                    <div className="space-y-2">
+                      {balanceSheet.assets.map((asset, index) => (
+                        <div key={index} className="flex justify-between py-2 border-b">
+                          <span>{asset.name} ({asset.code})</span>
+                          <span className="font-semibold">{asset.amount.toLocaleString()} {language === 'ar' ? 'ريال' : 'SAR'}</span>
+                        </div>
+                      ))}
+                      <div className="flex justify-between py-2 font-bold bg-blue-50">
+                        <span>{language === 'ar' ? 'إجمالي الأصول' : 'Total Assets'}</span>
+                        <span className="text-blue-600">{balanceSheet.totalAssets.toLocaleString()} {language === 'ar' ? 'ريال' : 'SAR'}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div className="mb-6">
+                      <h3 className="font-semibold text-lg mb-3 text-red-600">{language === 'ar' ? 'الخصوم' : 'Liabilities'}</h3>
+                      <div className="space-y-2">
+                        {balanceSheet.liabilities.length > 0 ? (
+                          <>
+                            {balanceSheet.liabilities.map((liability, index) => (
+                              <div key={index} className="flex justify-between py-2 border-b">
+                                <span>{liability.name} ({liability.code})</span>
+                                <span className="font-semibold">{liability.amount.toLocaleString()} {language === 'ar' ? 'ريال' : 'SAR'}</span>
+                              </div>
+                            ))}
+                          </>
+                        ) : (
+                          <div className="text-gray-500 py-2">{language === 'ar' ? 'لا توجد خصوم' : 'No liabilities'}</div>
+                        )}
+                        <div className="flex justify-between py-2 font-bold bg-red-50">
+                          <span>{language === 'ar' ? 'إجمالي الخصوم' : 'Total Liabilities'}</span>
+                          <span className="text-red-600">{balanceSheet.totalLiabilities.toLocaleString()} {language === 'ar' ? 'ريال' : 'SAR'}</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <h3 className="font-semibold text-lg mb-3 text-green-600">{language === 'ar' ? 'حقوق الملكية' : 'Equity'}</h3>
+                      <div className="space-y-2">
+                        {balanceSheet.equity.length > 0 ? (
+                          <>
+                            {balanceSheet.equity.map((eq, index) => (
+                              <div key={index} className="flex justify-between py-2 border-b">
+                                <span>{eq.name} ({eq.code})</span>
+                                <span className="font-semibold">{eq.amount.toLocaleString()} {language === 'ar' ? 'ريال' : 'SAR'}</span>
+                              </div>
+                            ))}
+                          </>
+                        ) : (
+                          <div className="text-gray-500 py-2">{language === 'ar' ? 'لا توجد حقوق ملكية' : 'No equity'}</div>
+                        )}
+                        <div className="flex justify-between py-2 font-bold bg-green-50">
+                          <span>{language === 'ar' ? 'إجمالي حقوق الملكية' : 'Total Equity'}</span>
+                          <span className="text-green-600">{balanceSheet.totalEquity.toLocaleString()} {language === 'ar' ? 'ريال' : 'SAR'}</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="mt-6 border-t-2 border-gray-300 pt-4">
+                      <div className="flex justify-between py-3 font-bold text-xl bg-gray-100 px-4 rounded">
+                        <span>{language === 'ar' ? 'إجمالي الخصوم وحقوق الملكية' : 'Total Liabilities & Equity'}</span>
+                        <span>{(balanceSheet.totalLiabilities + balanceSheet.totalEquity).toLocaleString()} {language === 'ar' ? 'ريال' : 'SAR'}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        </TabsContent>
       </Tabs>
     </div>
   );
