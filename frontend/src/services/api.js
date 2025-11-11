@@ -113,3 +113,76 @@ export const getRecentActivities = async () => {
   const response = await axios.get(`${API}/dashboard/activities`);
   return response.data.activities;
 };
+
+// Employee APIs
+export const getEmployees = async () => {
+  const response = await axios.get(`${API}/employees`);
+  return response.data.employees;
+};
+
+export const createEmployee = async (employeeData) => {
+  const response = await axios.post(`${API}/employees`, employeeData);
+  return response.data;
+};
+
+export const updateEmployee = async (id, employeeData) => {
+  const response = await axios.put(`${API}/employees/${id}`, employeeData);
+  return response.data;
+};
+
+export const deleteEmployee = async (id) => {
+  const response = await axios.delete(`${API}/employees/${id}`);
+  return response.data;
+};
+
+// Asset APIs
+export const getAssets = async () => {
+  const response = await axios.get(`${API}/assets`);
+  return response.data.assets;
+};
+
+export const createAsset = async (assetData) => {
+  const response = await axios.post(`${API}/assets`, assetData);
+  return response.data;
+};
+
+export const updateAsset = async (id, assetData) => {
+  const response = await axios.put(`${API}/assets/${id}`, assetData);
+  return response.data;
+};
+
+export const deleteAsset = async (id) => {
+  const response = await axios.delete(`${API}/assets/${id}`);
+  return response.data;
+};
+
+// Accounting APIs
+export const getAccounts = async () => {
+  const response = await axios.get(`${API}/accounting/accounts`);
+  return response.data.accounts;
+};
+
+export const createAccount = async (accountData) => {
+  const response = await axios.post(`${API}/accounting/accounts`, accountData);
+  return response.data;
+};
+
+export const getJournalEntries = async () => {
+  const response = await axios.get(`${API}/accounting/entries`);
+  return response.data.entries;
+};
+
+export const createJournalEntry = async (entryData) => {
+  const response = await axios.post(`${API}/accounting/entries`, entryData);
+  return response.data;
+};
+
+export const postJournalEntry = async (entryId) => {
+  const response = await axios.put(`${API}/accounting/entries/${entryId}/post`);
+  return response.data;
+};
+
+export const getTrialBalance = async () => {
+  const response = await axios.get(`${API}/accounting/trial-balance`);
+  return response.data;
+};
