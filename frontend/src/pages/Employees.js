@@ -7,12 +7,14 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '.
 import { Badge } from '../components/ui/badge';
 import { getEmployees } from '../services/api';
 import { Plus, Search, Edit, Trash2 } from 'lucide-react';
+import AddEmployeeDialog from '../components/dialogs/AddEmployeeDialog';
 
 const Employees = () => {
   const { t, language } = useLanguage();
   const [searchTerm, setSearchTerm] = useState('');
   const [employees, setEmployees] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [dialogOpen, setDialogOpen] = useState(false);
 
   useEffect(() => {
     loadEmployees();
