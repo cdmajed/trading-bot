@@ -34,6 +34,28 @@ const Companies = () => {
     }
   };
 
+  const handleDelete = async (companyId) => {
+    if (!window.confirm(language === 'ar' ? 'هل أنت متأكد من حذف هذه المنشأة؟' : 'Are you sure you want to delete this company?')) {
+      return;
+    }
+
+    try {
+      await axios.delete(`${BACKEND_URL}/api/companies/${companyId}`);
+      toast({
+        title: language === 'ar' ? 'نجح' : 'Success',
+        description: language === 'ar' ? 'تم حذف المنشأة بنجاح' : 'Company deleted successfully'
+      });
+      loadCompanies();
+    } catch (error) {
+      console.error('Error deleting company:', error);
+      toast({
+        title: language === 'ar' ? 'خطأ' : 'Error',
+        description: language === 'ar' ? 'فشل حذف المنشأة' : 'Failed to delete company',
+        variant: 'destructive'
+      });
+    }
+  };
+
   if (loading) {
     return (
       <div className="p-6 flex items-center justify-center">
