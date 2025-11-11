@@ -2,10 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { Button } from '../components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../components/ui/table';
 import { Badge } from '../components/ui/badge';
 import axios from 'axios';
-import { Plus, Edit, Trash2, Building2 } from 'lucide-react';
+import { Plus, Building2, Mail, Phone, MapPin } from 'lucide-react';
+import AddCompanyDialog from '../components/dialogs/AddCompanyDialog';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 
@@ -13,6 +13,7 @@ const Companies = () => {
   const { t, language } = useLanguage();
   const [companies, setCompanies] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [dialogOpen, setDialogOpen] = useState(false);
 
   useEffect(() => {
     loadCompanies();
@@ -46,11 +47,21 @@ const Companies = () => {
             {language === 'ar' ? 'إدارة المنشآت' : 'Companies Management'}
           </h1>
         </div>
-        <Button className="bg-[#1e5a8e] hover:bg-[#16486f] gap-2 w-full sm:w-auto">
+        <Button 
+          onClick={() => setDialogOpen(true)}
+          className="bg-[#1e5a8e] hover:bg-[#16486f] gap-2 w-full sm:w-auto"
+        >
           <Plus size={20} />
           <span className="hidden sm:inline">{language === 'ar' ? 'إضافة منشأة' : 'Add Company'}</span>
+          <span className="sm:hidden">{language === 'ar' ? 'إضافة' : 'Add'}</span>
         </Button>
       </div>
+
+      <AddCompanyDialog 
+        open={dialogOpen}
+        onOpenChange={setDialogOpen}
+        onSuccess={loadCompanies}
+      />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {companies.map((company) => (
@@ -78,32 +89,42 @@ const Companies = () => {
                     <p className="font-semibold">{company.taxNumber || '-'}</p>
                   </div>
                 </div>
-                <div>
-                  <p className="text-xs text-gray-500">{language === 'ar' ? 'البريد الإلكتروني' : 'Email'}</p>
-                  <p className="font-medium">{company.email}</p>
-                </div>
-                <div>
-                  <p className="text-xs text-gray-500">{language === 'ar' ? 'الهاتف' : 'Phone'}</p>
-                  <p className="font-medium">{company.phone}</p>
-                </div>
-                <div>
-                  <p className="text-xs text-gray-500">{language === 'ar' ? 'العنوان' : 'Address'}</p>
-                  <p className="font-medium">{company.address}, {company.city}, {company.country}</p>
-                </div>
-                <div className="flex gap-2 pt-3 border-t">
-                  <Button variant="outline" size="sm" className="flex-1">
-                    <Edit size={16} className="mr-1" />
-                    {language === 'ar' ? 'تعديل' : 'Edit'}
-                  </Button>
-                  <Button variant="outline" size="sm" className="text-red-600 hover:text-red-700">
-                    <Trash2 size={16} />
-                  </Button>
+                
+                <div className="border-t pt-3 space-y-2">
+                  <div className="flex items-center gap-2 text-sm">
+                    <Mail className="text-[#1e5a8e]" size={16} />
+                    <span>{company.email}</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-sm">
+                    <Phone className="text-[#1e5a8e]" size={16} />
+                    <span>{company.phone}</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-sm">
+                    <MapPin className="text-[#1e5a8e]" size={16} />
+                    <span>{company.city}, {company.country}</span>
+                  </div>
                 </div>
               </div>
             </CardContent>
           </Card>
         ))}
       </div>
+
+      {companies.length === 0 && (
+        <Card className="p-12 text-center">
+          <Building2 className="mx-auto text-gray-400 mb-4" size={64} />
+          <h3 className="text-xl font-semibold text-gray-600 mb-2">
+            {language === 'ar' ? 'لا توجد منشآت' : 'No Companies'}
+          </h3>
+          <p className="text-gray-500 mb-4">
+            {language === 'ar' ? 'ابدأ بإضافة منشأة جديدة' : 'Start by adding a new company'}
+          </p>
+          <Button onClick={() => setDialogOpen(true)} className="bg-[#1e5a8e] hover:bg-[#16486f]">
+            <Plus size={20} className="mr-2" />
+            {language === 'ar' ? 'إضافة منشأة' : 'Add Company'}
+          </Button>
+        </Card>
+      )}
     </div>
   );
 };
