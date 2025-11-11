@@ -65,7 +65,42 @@ export const translations = {
     
     // Stats
     pendingInvoices: 'الفواتير المعلقة',
-    lowStockItems: 'منتجات أقل من الحد الأدنى'
+    lowStockItems: 'منتجات أقل من الحد الأدنى',
+    
+    // Employees
+    employees: 'الموظفين',
+    addEmployee: 'إضافة موظف',
+    employeeName: 'اسم الموظف',
+    position: 'المنصب',
+    department: 'القسم',
+    salary: 'الراتب',
+    hireDate: 'تاريخ التوظيف',
+    
+    // Assets
+    assets: 'الأصول',
+    addAsset: 'إضافة أصل',
+    assetName: 'اسم الأصل',
+    purchaseDate: 'تاريخ الشراء',
+    purchasePrice: 'سعر الشراء',
+    currentValue: 'القيمة الحالية',
+    depreciation: 'الإهلاك',
+    location: 'الموقع',
+    
+    // Accounting
+    accounting: 'المحاسبة',
+    chartOfAccounts: 'دليل الحسابات',
+    journalEntries: 'القيود اليومية',
+    trialBalance: 'ميزان المراجعة',
+    addAccount: 'إضافة حساب',
+    addEntry: 'إضافة قيد',
+    accountCode: 'رمز الحساب',
+    accountName: 'اسم الحساب',
+    accountType: 'نوع الحساب',
+    debit: 'مدين',
+    credit: 'دائن',
+    description: 'الوصف',
+    entryNumber: 'رقم القيد',
+    post: 'ترحيل'
   },
   en: {
     // Navigation
