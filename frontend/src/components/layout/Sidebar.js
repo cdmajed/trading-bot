@@ -11,7 +11,7 @@ import {
   Settings
 } from 'lucide-react';
 
-const Sidebar = () => {
+const Sidebar = ({ isOpen, onClose }) => {
   const { t, language } = useLanguage();
   const location = useLocation();
 
@@ -27,41 +27,62 @@ const Sidebar = () => {
 
   const isActive = (path) => location.pathname === path;
 
+  const handleLinkClick = () => {
+    if (onClose) onClose();
+  };
+
   return (
-    <div className="bg-[#1e5a8e] h-screen w-64 text-white flex flex-col">
-      <div className="p-6 border-b border-white/10">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
-            <span className="text-[#1e5a8e] font-bold text-xl">S</span>
-          </div>
-          <div>
-            <h1 className="text-xl font-bold">SMACC</h1>
-            <p className="text-xs text-white/70">{language === 'ar' ? 'نظام محاسبي' : 'Accounting System'}</p>
+    <>
+      {/* Mobile Overlay */}
+      {isOpen && (
+        <div 
+          className="fixed inset-0 bg-black/50 z-40 lg:hidden"
+          onClick={onClose}
+        />
+      )}
+      
+      {/* Sidebar */}
+      <div className={`
+        fixed lg:static inset-y-0 ${language === 'ar' ? 'right-0' : 'left-0'}
+        bg-[#1e5a8e] h-screen w-64 text-white flex flex-col z-50
+        transform transition-transform duration-300 ease-in-out
+        ${isOpen ? 'translate-x-0' : language === 'ar' ? 'translate-x-full lg:translate-x-0' : '-translate-x-full lg:translate-x-0'}
+      `}>
+        <div className="p-6 border-b border-white/10">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
+              <span className="text-[#1e5a8e] font-bold text-xl">S</span>
+            </div>
+            <div>
+              <h1 className="text-xl font-bold">SMACC</h1>
+              <p className="text-xs text-white/70">{language === 'ar' ? 'نظام محاسبي' : 'Accounting System'}</p>
+            </div>
           </div>
         </div>
+        
+        <nav className="flex-1 p-4 space-y-2 overflow-y-auto">
+          {menuItems.map((item) => {
+            const Icon = item.icon;
+            const active = isActive(item.path);
+            return (
+              <Link
+                key={item.path}
+                to={item.path}
+                onClick={handleLinkClick}
+                className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-all ${
+                  active
+                    ? 'bg-white text-[#1e5a8e] shadow-lg'
+                    : 'text-white/80 hover:bg-white/10 hover:text-white'
+                }`}
+              >
+                <Icon size={20} />
+                <span className="font-medium">{item.label}</span>
+              </Link>
+            );
+          })}
+        </nav>
       </div>
-      
-      <nav className="flex-1 p-4 space-y-2">
-        {menuItems.map((item) => {
-          const Icon = item.icon;
-          const active = isActive(item.path);
-          return (
-            <Link
-              key={item.path}
-              to={item.path}
-              className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-all ${
-                active
-                  ? 'bg-white text-[#1e5a8e] shadow-lg'
-                  : 'text-white/80 hover:bg-white/10 hover:text-white'
-              }`}
-            >
-              <Icon size={20} />
-              <span className="font-medium">{item.label}</span>
-            </Link>
-          );
-        })}
-      </nav>
-    </div>
+    </>
   );
 };
 
