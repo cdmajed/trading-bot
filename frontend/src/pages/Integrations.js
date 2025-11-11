@@ -264,6 +264,9 @@ const Integrations = () => {
               onChange={(e) => setSettings({...settings, sms: {...settings.sms, apiKey: e.target.value}})}
               placeholder="sk_live_..."
             />
+            <p className="text-xs text-gray-500">
+              {language === 'ar' ? '💡 احصل على API Key من لوحة تحكم مزود الخدمة' : '💡 Get your API Key from provider dashboard'}
+            </p>
           </div>
           <div className="flex gap-2">
             <Button onClick={() => handleSave('sms')} disabled={loading} className="bg-[#1e5a8e]">
