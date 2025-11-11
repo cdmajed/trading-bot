@@ -137,6 +137,29 @@ const Companies = () => {
                     <span>{company.city}, {company.country}</span>
                   </div>
                 </div>
+
+                <div className="border-t pt-3 flex gap-2">
+                  <Button 
+                    variant="outline" 
+                    size="sm" 
+                    className="flex-1 hover:bg-blue-50 hover:text-blue-600"
+                    onClick={() => {
+                      setSelectedCompany(company);
+                      setEditDialogOpen(true);
+                    }}
+                  >
+                    <Edit size={16} className="mr-1" />
+                    {language === 'ar' ? 'تعديل' : 'Edit'}
+                  </Button>
+                  <Button 
+                    variant="outline" 
+                    size="sm" 
+                    className="hover:bg-red-50 hover:text-red-600"
+                    onClick={() => handleDelete(company.id)}
+                  >
+                    <Trash2 size={16} />
+                  </Button>
+                </div>
               </div>
             </CardContent>
           </Card>
