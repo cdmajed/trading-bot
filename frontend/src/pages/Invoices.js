@@ -8,6 +8,7 @@ import { Badge } from '../components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs';
 import { getInvoices } from '../services/api';
 import { Plus, Search, Eye, Download } from 'lucide-react';
+import AddInvoiceDialog from '../components/dialogs/AddInvoiceDialog';
 
 const Invoices = () => {
   const { t, language } = useLanguage();
@@ -15,6 +16,7 @@ const Invoices = () => {
   const [activeTab, setActiveTab] = useState('all');
   const [invoices, setInvoices] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [dialogOpen, setDialogOpen] = useState(false);
 
   useEffect(() => {
     loadInvoices();
