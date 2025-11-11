@@ -1,13 +1,45 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 import StatCard from '../components/StatCard';
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
-import { mockDashboardStats, mockRecentActivities, mockChartData } from '../mock/mockData';
+import { getDashboardStats, getChartData, getRecentActivities } from '../services/api';
 import { DollarSign, TrendingUp, TrendingDown, Users, Package, FileText, AlertCircle } from 'lucide-react';
 
 const Dashboard = () => {
   const { t, language } = useLanguage();
-  const stats = mockDashboardStats;
+  const [stats, setStats] = useState(null);
+  const [chartData, setChartData] = useState(null);
+  const [activities, setActivities] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    loadDashboardData();
+  }, []);
+
+  const loadDashboardData = async () => {
+    try {
+      const [statsData, chartResponse, activitiesData] = await Promise.all([
+        getDashboardStats(),
+        getChartData(),
+        getRecentActivities()
+      ]);
+      setStats(statsData);
+      setChartData(chartResponse);
+      setActivities(activitiesData);
+    } catch (error) {
+      console.error('Error loading dashboard data:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (loading || !stats || !chartData) {
+    return (
+      <div className="p-6 flex items-center justify-center">
+        <div className="text-lg">{language === 'ar' ? 'جاري التحميل...' : 'Loading...'}</div>
+      </div>
+    );
+  }
 
   return (
     <div className="p-6 space-y-6">
