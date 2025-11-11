@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState } from 'react';
-import { mockUser } from '../mock/mockData';
+import * as api from '../services/api';
 
 const AuthContext = createContext();
 
@@ -15,21 +15,33 @@ export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
-  const login = (email, password) => {
-    // Mock login
-    if (email && password) {
-      setUser(mockUser);
-      setIsAuthenticated(true);
-      localStorage.setItem('isAuthenticated', 'true');
-      return true;
+  const login = async (email, password) => {
+    try {
+      const response = await api.login(email, password);
+      if (response.success) {
+        setUser(response.user);
+        setIsAuthenticated(true);
+        localStorage.setItem('isAuthenticated', 'true');
+        localStorage.setItem('token', response.token);
+        return true;
+      }
+      return false;
+    } catch (error) {
+      console.error('Login error:', error);
+      return false;
     }
-    return false;
   };
 
-  const logout = () => {
+  const logout = async () => {
+    try {
+      await api.logout();
+    } catch (error) {
+      console.error('Logout error:', error);
+    }
     setUser(null);
     setIsAuthenticated(false);
     localStorage.removeItem('isAuthenticated');
+    localStorage.removeItem('token');
   };
 
   return (
