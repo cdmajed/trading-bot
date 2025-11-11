@@ -168,6 +168,41 @@ export const translations = {
     
     // Stats
     pendingInvoices: 'Pending Invoices',
-    lowStockItems: 'Low Stock Items'
+    lowStockItems: 'Low Stock Items',
+    
+    // Employees
+    employees: 'Employees',
+    addEmployee: 'Add Employee',
+    employeeName: 'Employee Name',
+    position: 'Position',
+    department: 'Department',
+    salary: 'Salary',
+    hireDate: 'Hire Date',
+    
+    // Assets
+    assets: 'Assets',
+    addAsset: 'Add Asset',
+    assetName: 'Asset Name',
+    purchaseDate: 'Purchase Date',
+    purchasePrice: 'Purchase Price',
+    currentValue: 'Current Value',
+    depreciation: 'Depreciation',
+    location: 'Location',
+    
+    // Accounting
+    accounting: 'Accounting',
+    chartOfAccounts: 'Chart of Accounts',
+    journalEntries: 'Journal Entries',
+    trialBalance: 'Trial Balance',
+    addAccount: 'Add Account',
+    addEntry: 'Add Entry',
+    accountCode: 'Account Code',
+    accountName: 'Account Name',
+    accountType: 'Account Type',
+    debit: 'Debit',
+    credit: 'Credit',
+    description: 'Description',
+    entryNumber: 'Entry Number',
+    post: 'Post'
   }
 };
