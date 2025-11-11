@@ -14,6 +14,7 @@ const AddCompanyDialog = ({ open, onOpenChange, onSuccess }) => {
   const [formData, setFormData] = useState({
     name: '',
     nameEn: '',
+    logo: '',
     commercialRegister: '',
     taxNumber: '',
     email: '',
