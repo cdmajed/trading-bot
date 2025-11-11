@@ -7,12 +7,14 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '.
 import { Badge } from '../components/ui/badge';
 import { getProducts } from '../services/api';
 import { Plus, Search, Edit, Trash2, AlertCircle } from 'lucide-react';
+import AddProductDialog from '../components/dialogs/AddProductDialog';
 
 const Products = () => {
   const { t, language } = useLanguage();
   const [searchTerm, setSearchTerm] = useState('');
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [dialogOpen, setDialogOpen] = useState(false);
 
   useEffect(() => {
     loadProducts();
