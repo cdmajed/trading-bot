@@ -33,6 +33,7 @@ const Sidebar = ({ isOpen, onClose }) => {
     { path: '/reports', icon: BarChart3, label: t('reports') },
     { path: '/roles', icon: Shield, label: language === 'ar' ? 'الصلاحيات' : 'Roles' },
     { path: '/companies', icon: Building2, label: language === 'ar' ? 'المنشآت' : 'Companies' },
+    { path: '/integrations', icon: LinkIcon, label: language === 'ar' ? 'التكاملات' : 'Integrations' },
     { path: '/settings', icon: Settings, label: t('settings') }
   ];
 
