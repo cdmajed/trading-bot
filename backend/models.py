@@ -7,6 +7,7 @@ import uuid
 class User(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     name: str
+    username: str
     email: EmailStr
     password: str
     role: str = 'user'
@@ -14,7 +15,7 @@ class User(BaseModel):
     createdAt: datetime = Field(default_factory=datetime.utcnow)
 
 class UserLogin(BaseModel):
-    email: EmailStr
+    username: str
     password: str
 
 # Customer Models
@@ -74,7 +75,7 @@ class Product(BaseModel):
     quantity: int = 0
     price: float
     cost: float
-    minStock: int = 5
+    minStock: int = 0
     createdAt: datetime = Field(default_factory=datetime.utcnow)
 
 class ProductCreate(BaseModel):
@@ -84,7 +85,7 @@ class ProductCreate(BaseModel):
     quantity: int = 0
     price: float
     cost: float
-    minStock: int = 5
+    minStock: int = 0
 
 class ProductUpdate(BaseModel):
     name: Optional[str] = None
@@ -104,29 +105,201 @@ class InvoiceItem(BaseModel):
 class Invoice(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     invoiceNumber: str
-    type: str  # 'sale' or 'purchase'
+    type: str
     customer: str
     date: str
-    items: List[InvoiceItem]
     total: float
-    status: str = 'pending'  # 'paid' or 'pending'
+    status: str = 'pending'
+    items: List[InvoiceItem]
     createdAt: datetime = Field(default_factory=datetime.utcnow)
 
 class InvoiceCreate(BaseModel):
+    invoiceNumber: str
     type: str
     customer: str
     date: str
     items: List[InvoiceItem]
-    total: float
-    status: str = 'pending'
 
-class InvoiceStatusUpdate(BaseModel):
-    status: str
-
-# Activity Model
-class Activity(BaseModel):
+# Employee Models
+class Employee(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    name: str
+    email: EmailStr
+    phone: str
+    position: str
+    department: str
+    salary: float
+    hireDate: str
+    status: str = 'active'
+    roleId: Optional[str] = None
+    companyId: Optional[str] = None
+    createdAt: datetime = Field(default_factory=datetime.utcnow)
+
+class EmployeeCreate(BaseModel):
+    name: str
+    email: EmailStr
+    phone: str
+    position: str
+    department: str
+    salary: float
+    hireDate: str
+    status: str = 'active'
+    roleId: Optional[str] = None
+    companyId: Optional[str] = None
+
+class EmployeeUpdate(BaseModel):
+    name: Optional[str] = None
+    email: Optional[EmailStr] = None
+    phone: Optional[str] = None
+    position: Optional[str] = None
+    department: Optional[str] = None
+    salary: Optional[float] = None
+    hireDate: Optional[str] = None
+    status: Optional[str] = None
+    roleId: Optional[str] = None
+    companyId: Optional[str] = None
+
+# Asset Models
+class Asset(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    name: str
+    category: str
+    purchaseDate: str
+    purchasePrice: float
+    currentValue: float
+    depreciation: float
+    location: str
+    status: str = 'active'
+    createdAt: datetime = Field(default_factory=datetime.utcnow)
+
+class AssetCreate(BaseModel):
+    name: str
+    category: str
+    purchaseDate: str
+    purchasePrice: float
+    currentValue: float
+    depreciation: float
+    location: str
+    status: str = 'active'
+
+class AssetUpdate(BaseModel):
+    name: Optional[str] = None
+    category: Optional[str] = None
+    purchaseDate: Optional[str] = None
+    purchasePrice: Optional[float] = None
+    currentValue: Optional[float] = None
+    depreciation: Optional[float] = None
+    location: Optional[str] = None
+    status: Optional[str] = None
+
+# Accounting Models
+class Account(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    code: str
+    name: str
+    nameEn: str
     type: str
+    parentId: Optional[str] = None
+    balance: float = 0.0
+    status: str = 'active'
+    createdAt: datetime = Field(default_factory=datetime.utcnow)
+
+class AccountCreate(BaseModel):
+    code: str
+    name: str
+    nameEn: str
+    type: str
+    parentId: Optional[str] = None
+    balance: float = 0.0
+    status: str = 'active'
+
+class JournalEntryLine(BaseModel):
+    accountId: str
+    accountName: str
+    debit: float = 0.0
+    credit: float = 0.0
+
+class JournalEntry(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    entryNumber: str
+    date: str
     description: str
-    time: str
-    timestamp: datetime = Field(default_factory=datetime.utcnow)
+    lines: List[JournalEntryLine]
+    status: str = 'draft'
+    createdAt: datetime = Field(default_factory=datetime.utcnow)
+
+class JournalEntryCreate(BaseModel):
+    entryNumber: str
+    date: str
+    description: str
+    lines: List[JournalEntryLine]
+
+# Role Models
+class Permission(BaseModel):
+    module: str
+    canView: bool = False
+    canAdd: bool = False
+    canEdit: bool = False
+    canDelete: bool = False
+
+class Role(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    name: str
+    nameEn: str
+    description: str
+    permissions: List[Permission]
+    status: str = 'active'
+    createdAt: datetime = Field(default_factory=datetime.utcnow)
+
+class RoleCreate(BaseModel):
+    name: str
+    nameEn: str
+    description: str
+    permissions: List[Permission]
+    status: str = 'active'
+
+class RoleUpdate(BaseModel):
+    name: Optional[str] = None
+    nameEn: Optional[str] = None
+    description: Optional[str] = None
+    permissions: Optional[List[Permission]] = None
+    status: Optional[str] = None
+
+# Company Models
+class Company(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    name: str
+    nameEn: str
+    commercialRegister: str
+    taxNumber: str
+    email: EmailStr
+    phone: str
+    address: str
+    city: str
+    country: str
+    status: str = 'active'
+    createdAt: datetime = Field(default_factory=datetime.utcnow)
+
+class CompanyCreate(BaseModel):
+    name: str
+    nameEn: str
+    commercialRegister: str
+    taxNumber: str
+    email: EmailStr
+    phone: str
+    address: str
+    city: str
+    country: str
+    status: str = 'active'
+
+class CompanyUpdate(BaseModel):
+    name: Optional[str] = None
+    nameEn: Optional[str] = None
+    commercialRegister: Optional[str] = None
+    taxNumber: Optional[str] = None
+    email: Optional[EmailStr] = None
+    phone: Optional[str] = None
+    address: Optional[str] = None
+    city: Optional[str] = None
+    country: Optional[str] = None
+    status: Optional[str] = None

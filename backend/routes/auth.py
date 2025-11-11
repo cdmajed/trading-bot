@@ -13,35 +13,22 @@ async def get_db():
 
 @router.post('/login')
 async def login(user_login: UserLogin, db: AsyncIOMotorDatabase = Depends(get_db)):
-    # For demo purposes, accept admin@smacc.com with any password
-    if user_login.email == 'admin@smacc.com':
-        user = {
-            'id': '1',
-            'name': 'أحمد محمد',
-            'email': user_login.email,
-            'role': 'admin',
-            'company': 'شركة النجاح التجارية'
-        }
-        return {
-            'success': True,
-            'user': user,
-            'token': 'demo-token-123'
-        }
+    # Check database for user by username
+    user = await db.users.find_one({'username': user_login.username}, {'_id': 0})
     
-    # Check database for other users
-    user = await db.users.find_one({'email': user_login.email})
     if not user:
-        raise HTTPException(status_code=401, detail='Invalid credentials')
+        raise HTTPException(status_code=401, detail='اسم المستخدم أو كلمة المرور غير صحيحة')
     
-    # Verify password (simplified for demo)
+    # Verify password
     if user_login.password != user.get('password'):
-        raise HTTPException(status_code=401, detail='Invalid credentials')
+        raise HTTPException(status_code=401, detail='اسم المستخدم أو كلمة المرور غير صحيحة')
     
     return {
         'success': True,
         'user': {
             'id': user['id'],
             'name': user['name'],
+            'username': user['username'],
             'email': user['email'],
             'role': user['role'],
             'company': user['company']

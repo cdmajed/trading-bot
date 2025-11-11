@@ -15,9 +15,9 @@ export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
-  const login = async (email, password) => {
+  const login = async (username, password) => {
     try {
-      const response = await api.login(email, password);
+      const response = await api.login(username, password);
       if (response.success) {
         setUser(response.user);
         setIsAuthenticated(true);

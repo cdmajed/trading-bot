@@ -4,8 +4,8 @@ const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
 // Auth APIs
-export const login = async (email, password) => {
-  const response = await axios.post(`${API}/auth/login`, { email, password });
+export const login = async (username, password) => {
+  const response = await axios.post(`${API}/auth/login`, { username, password });
   return response.data;
 };
 
@@ -194,5 +194,47 @@ export const getIncomeStatement = async () => {
 
 export const getBalanceSheet = async () => {
   const response = await axios.get(`${API}/accounting/balance-sheet`);
+  return response.data;
+};
+
+// Role APIs
+export const getRoles = async () => {
+  const response = await axios.get(`${API}/roles`);
+  return response.data.roles;
+};
+
+export const createRole = async (roleData) => {
+  const response = await axios.post(`${API}/roles`, roleData);
+  return response.data;
+};
+
+export const updateRole = async (id, roleData) => {
+  const response = await axios.put(`${API}/roles/${id}`, roleData);
+  return response.data;
+};
+
+export const deleteRole = async (id) => {
+  const response = await axios.delete(`${API}/roles/${id}`);
+  return response.data;
+};
+
+// Company APIs
+export const getCompanies = async () => {
+  const response = await axios.get(`${API}/companies`);
+  return response.data.companies;
+};
+
+export const createCompany = async (companyData) => {
+  const response = await axios.post(`${API}/companies`, companyData);
+  return response.data;
+};
+
+export const updateCompany = async (id, companyData) => {
+  const response = await axios.put(`${API}/companies/${id}`, companyData);
+  return response.data;
+};
+
+export const deleteCompany = async (id) => {
+  const response = await axios.delete(`${API}/companies/${id}`);
   return response.data;
 };
