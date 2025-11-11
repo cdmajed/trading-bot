@@ -18,7 +18,7 @@ db = client[os.environ['DB_NAME']]
 app = FastAPI()
 
 # Import routes
-from routes import auth, customers, suppliers, products, invoices, dashboard, employees, assets, accounting
+from routes import auth, customers, suppliers, products, invoices, dashboard, employees, assets, accounting, companies, roles
 
 # Include routers
 app.include_router(auth.router)
@@ -30,6 +30,8 @@ app.include_router(dashboard.router)
 app.include_router(employees.router)
 app.include_router(assets.router)
 app.include_router(accounting.router)
+app.include_router(companies.router)
+app.include_router(roles.router)
 
 # Health check endpoint
 @app.get("/api/")
