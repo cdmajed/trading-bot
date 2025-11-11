@@ -85,10 +85,11 @@ async def get_recent_activities(db: AsyncIOMotorDatabase = Depends(get_db)):
         
         activities = []
         for inv in invoices:
+            inv_type_ar = 'مبيعات' if inv.get('type') == 'sale' else 'مشتريات'
             activities.append({
                 'id': inv['id'],
                 'type': 'invoice',
-                'description': f"فاتورة {'\u0645\u0628\u064a\u0639\u0627\u062a' if inv.get('type') == 'sale' else '\u0645\u0634\u062a\u0631\u064a\u0627\u062a'} \u062c\u062f\u064a\u062f\u0629 #{inv.get('invoiceNumber')}",
+                'description': f"فاتورة {inv_type_ar} جديدة #{inv.get('invoiceNumber')}",
                 'time': 'منذ 5 دقائق'
             })
         
