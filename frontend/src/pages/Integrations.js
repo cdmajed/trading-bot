@@ -233,9 +233,16 @@ const Integrations = () => {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="unifonic">Unifonic</SelectItem>
-                  <SelectItem value="twilio">Twilio</SelectItem>
-                  <SelectItem value="msegat">Msegat</SelectItem>
+                  <SelectItem value="unifonic">Unifonic {language === 'ar' ? '(السعودية)' : '(Saudi)'}</SelectItem>
+                  <SelectItem value="msegat">Msegat {language === 'ar' ? '(السعودية)' : '(Saudi)'}</SelectItem>
+                  <SelectItem value="mobily">Mobily SMS {language === 'ar' ? '(السعودية)' : '(Saudi)'}</SelectItem>
+                  <SelectItem value="stc">STC SMS {language === 'ar' ? '(السعودية)' : '(Saudi)'}</SelectItem>
+                  <SelectItem value="zain">Zain SMS {language === 'ar' ? '(السعودية)' : '(Saudi)'}</SelectItem>
+                  <SelectItem value="4jawaly">4Jawaly {language === 'ar' ? '(السعودية)' : '(Saudi)'}</SelectItem>
+                  <SelectItem value="oursms">OurSMS {language === 'ar' ? '(السعودية)' : '(Saudi)'}</SelectItem>
+                  <SelectItem value="taqnyat">Taqnyat {language === 'ar' ? '(السعودية)' : '(Saudi)'}</SelectItem>
+                  <SelectItem value="hisms">HiSMS {language === 'ar' ? '(السعودية)' : '(Saudi)'}</SelectItem>
+                  <SelectItem value="twilio">Twilio {language === 'ar' ? '(دولي)' : '(International)'}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
