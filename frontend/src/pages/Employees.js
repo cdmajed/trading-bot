@@ -119,7 +119,15 @@ const Employees = () => {
                   </TableCell>
                   <TableCell>
                     <div className="flex items-center justify-center gap-2">
-                      <Button variant="ghost" size="icon" className="hover:bg-blue-50 hover:text-blue-600">
+                      <Button 
+                        variant="ghost" 
+                        size="icon" 
+                        className="hover:bg-blue-50 hover:text-blue-600"
+                        onClick={() => {
+                          setSelectedEmployee(employee);
+                          setEditDialogOpen(true);
+                        }}
+                      >
                         <Edit size={16} />
                       </Button>
                       <Button variant="ghost" size="icon" className="hover:bg-red-50 hover:text-red-600">
