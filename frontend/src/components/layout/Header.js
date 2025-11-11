@@ -3,7 +3,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { Button } from '../ui/button';
 import { Avatar, AvatarFallback } from '../ui/avatar';
-import { Bell, LogOut, Globe } from 'lucide-react';
+import { Bell, LogOut, Globe, Menu } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -11,18 +11,30 @@ import {
   DropdownMenuTrigger,
 } from '../ui/dropdown-menu';
 
-const Header = () => {
+const Header = ({ onMenuClick }) => {
   const { user, logout } = useAuth();
   const { language, toggleLanguage, t } = useLanguage();
 
   return (
-    <header className="bg-white border-b border-gray-200 px-6 py-4">
+    <header className="bg-white border-b border-gray-200 px-4 lg:px-6 py-4">
       <div className="flex items-center justify-between">
-        <div>
-          <h2 className="text-2xl font-bold text-gray-800">{user?.company}</h2>
+        <div className="flex items-center gap-3">
+          {/* Mobile Menu Button */}
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={onMenuClick}
+            className="lg:hidden hover:bg-gray-100"
+          >
+            <Menu size={24} />
+          </Button>
+          
+          <div>
+            <h2 className="text-lg lg:text-2xl font-bold text-gray-800">{user?.company}</h2>
+          </div>
         </div>
         
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2 lg:gap-4">
           <Button
             variant="ghost"
             size="icon"
@@ -32,7 +44,7 @@ const Header = () => {
             <Globe size={20} />
           </Button>
           
-          <Button variant="ghost" size="icon" className="hover:bg-gray-100">
+          <Button variant="ghost" size="icon" className="hover:bg-gray-100 hidden sm:flex">
             <Bell size={20} />
           </Button>
           
@@ -44,7 +56,7 @@ const Header = () => {
                     {user?.name?.charAt(0) || 'A'}
                   </AvatarFallback>
                 </Avatar>
-                <span className="font-medium">{user?.name}</span>
+                <span className="font-medium hidden sm:inline">{user?.name}</span>
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
