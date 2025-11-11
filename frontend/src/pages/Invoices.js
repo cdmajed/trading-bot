@@ -32,12 +32,20 @@ const Invoices = () => {
   };
 
   const filteredInvoices = invoices.filter(invoice => {
-    const matchesSearch = invoice.id.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    const matchesSearch = invoice.invoiceNumber && invoice.invoiceNumber.toLowerCase().includes(searchTerm.toLowerCase()) ||
       invoice.customer.toLowerCase().includes(searchTerm.toLowerCase());
     
     if (activeTab === 'all') return matchesSearch;
     return matchesSearch && invoice.type === activeTab;
   });
+
+  if (loading) {
+    return (
+      <div className="p-6 flex items-center justify-center">
+        <div className="text-lg">{language === 'ar' ? 'جاري التحميل...' : 'Loading...'}</div>
+      </div>
+    );
+  }
 
   return (
     <div className="p-6 space-y-6">
