@@ -10,7 +10,7 @@ import { Checkbox } from '../components/ui/checkbox';
 import { Globe } from 'lucide-react';
 
 const Login = () => {
-  const [email, setEmail] = useState('admin@smacc.com');
+  const [email, setEmail] = useState('admin@doos.com');
   const [password, setPassword] = useState('admin123');
   const { login } = useAuth();
   const { t, language, toggleLanguage } = useLanguage();
