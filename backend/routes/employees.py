@@ -55,10 +55,20 @@ async def get_db():
 @router.get('', response_model=dict)
 async def get_employees(db: AsyncIOMotorDatabase = Depends(get_db)):
     try:
-        employees = await db.employees.find().to_list(1000)
+        employees = await db.employees.find({}, {'_id': 0}).to_list(1000)
+        
+        # Enrich employees with role and company names
         for employee in employees:
-            if '_id' in employee:
-                employee['_id'] = str(employee['_id'])
+            if employee.get('roleId'):
+                role = await db.roles.find_one({'id': employee['roleId']}, {'_id': 0})
+                if role:
+                    employee['roleName'] = role.get('name', '-')
+            
+            if employee.get('companyId'):
+                company = await db.companies.find_one({'id': employee['companyId']}, {'_id': 0})
+                if company:
+                    employee['companyName'] = company.get('name', '-')
+        
         return {'employees': employees}
     except Exception as e:
         logger.error(f"Error fetching employees: {e}")
