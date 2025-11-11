@@ -197,3 +197,56 @@ async def get_trial_balance(db: AsyncIOMotorDatabase = Depends(get_db)):
     except Exception as e:
         logger.error(f"Error generating trial balance: {e}")
         raise HTTPException(status_code=500, detail=str(e))
+
+@router.get('/income-statement', response_model=dict)
+async def get_income_statement(db: AsyncIOMotorDatabase = Depends(get_db)):
+    try:
+        accounts = await db.accounts.find({'status': 'active'}).to_list(1000)
+        
+        total_revenue = sum(acc['balance'] for acc in accounts if acc['type'] == 'revenue')
+        total_expenses = sum(acc['balance'] for acc in accounts if acc['type'] == 'expense')
+        net_income = total_revenue - total_expenses
+        
+        revenues = [{'code': acc['code'], 'name': acc['name'], 'amount': acc['balance']} 
+                    for acc in accounts if acc['type'] == 'revenue' and acc['balance'] != 0]
+        expenses = [{'code': acc['code'], 'name': acc['name'], 'amount': acc['balance']} 
+                    for acc in accounts if acc['type'] == 'expense' and acc['balance'] != 0]
+        
+        return {
+            'revenues': revenues,
+            'totalRevenue': total_revenue,
+            'expenses': expenses,
+            'totalExpenses': total_expenses,
+            'netIncome': net_income
+        }
+    except Exception as e:
+        logger.error(f"Error generating income statement: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@router.get('/balance-sheet', response_model=dict)
+async def get_balance_sheet(db: AsyncIOMotorDatabase = Depends(get_db)):
+    try:
+        accounts = await db.accounts.find({'status': 'active'}).to_list(1000)
+        
+        assets = [{'code': acc['code'], 'name': acc['name'], 'amount': acc['balance']} 
+                  for acc in accounts if acc['type'] == 'asset' and acc['balance'] != 0]
+        liabilities = [{'code': acc['code'], 'name': acc['name'], 'amount': acc['balance']} 
+                       for acc in accounts if acc['type'] == 'liability' and acc['balance'] != 0]
+        equity = [{'code': acc['code'], 'name': acc['name'], 'amount': acc['balance']} 
+                  for acc in accounts if acc['type'] == 'equity' and acc['balance'] != 0]
+        
+        total_assets = sum(acc['balance'] for acc in accounts if acc['type'] == 'asset')
+        total_liabilities = sum(acc['balance'] for acc in accounts if acc['type'] == 'liability')
+        total_equity = sum(acc['balance'] for acc in accounts if acc['type'] == 'equity')
+        
+        return {
+            'assets': assets,
+            'totalAssets': total_assets,
+            'liabilities': liabilities,
+            'totalLiabilities': total_liabilities,
+            'equity': equity,
+            'totalEquity': total_equity
+        }
+    except Exception as e:
+        logger.error(f"Error generating balance sheet: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
