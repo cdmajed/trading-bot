@@ -53,12 +53,18 @@ const Invoices = () => {
     <div className="p-4 lg:p-6 space-y-4 lg:space-y-6">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <h1 className="text-2xl lg:text-3xl font-bold text-gray-900">{t('invoices')}</h1>
-        <Button className="bg-[#1e5a8e] hover:bg-[#16486f] gap-2 w-full sm:w-auto">
+        <Button onClick={() => setDialogOpen(true)} className="bg-[#1e5a8e] hover:bg-[#16486f] gap-2 w-full sm:w-auto">
           <Plus size={20} />
           <span className="hidden sm:inline">{t('addInvoice')}</span>
           <span className="sm:hidden">{language === 'ar' ? 'إضافة' : 'Add'}</span>
         </Button>
       </div>
+
+      <AddInvoiceDialog 
+        open={dialogOpen} 
+        onOpenChange={setDialogOpen}
+        onSuccess={loadInvoices}
+      />
 
       <Card>
         <CardHeader>
