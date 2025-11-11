@@ -64,6 +64,13 @@ const Employees = () => {
         onSuccess={loadEmployees}
       />
 
+      <EditEmployeeDialog 
+        open={editDialogOpen} 
+        onOpenChange={setEditDialogOpen}
+        employee={selectedEmployee}
+        onSuccess={loadEmployees}
+      />
+
       <Card>
         <CardHeader>
           <div className="flex items-center gap-4">
