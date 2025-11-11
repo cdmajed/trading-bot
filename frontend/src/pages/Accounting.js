@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../components/ui/table';
 import { Badge } from '../components/ui/badge';
-import { getAccounts, getJournalEntries, getTrialBalance } from '../services/api';
+import { getAccounts, getJournalEntries, getTrialBalance, getIncomeStatement, getBalanceSheet } from '../services/api';
 import { Plus, BookOpen, FileText, Scale } from 'lucide-react';
 
 const Accounting = () => {
