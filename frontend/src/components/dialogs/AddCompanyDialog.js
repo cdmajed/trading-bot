@@ -90,6 +90,16 @@ const AddCompanyDialog = ({ open, onOpenChange, onSuccess }) => {
               </div>
             </div>
 
+            <div className="grid gap-2">
+              <Label htmlFor="logo">{language === 'ar' ? 'رابط الشعار (Logo URL)' : 'Logo URL'}</Label>
+              <Input 
+                id="logo" 
+                value={formData.logo} 
+                onChange={(e) => setFormData({ ...formData, logo: e.target.value })} 
+                placeholder="https://example.com/logo.png"
+              />
+            </div>
+
             <div className="grid grid-cols-2 gap-4">
               <div className="grid gap-2">
                 <Label htmlFor="commercialRegister">{language === 'ar' ? 'السجل التجاري' : 'Commercial Register'}</Label>
