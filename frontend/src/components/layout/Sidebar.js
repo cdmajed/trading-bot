@@ -8,7 +8,10 @@ import {
   Package,
   FileText,
   BarChart3,
-  Settings
+  Settings,
+  UserCheck,
+  Landmark,
+  Calculator
 } from 'lucide-react';
 
 const Sidebar = ({ isOpen, onClose }) => {
@@ -21,6 +24,9 @@ const Sidebar = ({ isOpen, onClose }) => {
     { path: '/suppliers', icon: Truck, label: t('suppliers') },
     { path: '/products', icon: Package, label: t('products') },
     { path: '/invoices', icon: FileText, label: t('invoices') },
+    { path: '/employees', icon: UserCheck, label: t('employees') },
+    { path: '/assets', icon: Landmark, label: t('assets') },
+    { path: '/accounting', icon: Calculator, label: t('accounting') },
     { path: '/reports', icon: BarChart3, label: t('reports') },
     { path: '/settings', icon: Settings, label: t('settings') }
   ];
