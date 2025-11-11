@@ -143,6 +143,32 @@ test_plan:
   test_all: false
   test_priority: "high_first"
 
+  - task: "إضافة اسم المستخدم والصلاحيات والمنشأة لنظام الموظفين"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/components/dialogs/AddEmployeeDialog.js, /app/backend/routes/employees.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "تم تحديث نموذج إضافة الموظف ليشمل: 1) حقل اسم المستخدم (username) 2) قائمة منسدلة للأدوار/الصلاحيات 3) قائمة منسدلة للمنشآت. تم تحديث الباك-إند لدعم username والتحقق من عدم تكراره. تم تحديث جدول الموظفين لعرض username والدور والمنشأة. تم الاختبار بنجاح."
+
+  - task: "إضافة نافذة لإضافة منشأة جديدة"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/components/dialogs/AddCompanyDialog.js, /app/frontend/src/pages/Companies.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "تم إنشاء نافذة AddCompanyDialog مع جميع الحقول المطلوبة (الاسم بالعربي والإنجليزي، السجل التجاري، الرقم الضريبي، البريد، الهاتف، العنوان، المدينة، الدولة). تم ربطها بصفحة Companies وزر إضافة منشأة يعمل بشكل صحيح. تم اختبار إضافة منشأة جديدة بنجاح."
+
 agent_communication:
   - agent: "main"
     message: "تم إصلاح مشكلة تسجيل الدخول بالكامل. تم تغيير نظام المصادقة من email إلى username في كل من الباك-إند والفرونت-إند. تم اختبار النظام باستخدام screenshot tool وتأكيد أن: 1) صفحة تسجيل الدخول تعرض بشكل صحيح 2) تسجيل الدخول بمستخدم admin يعمل 3) تسجيل الدخول بمستخدم accountant يعمل 4) رسالة خطأ تظهر عند استخدام كلمة مرور خاطئة. النظام جاهز للاستخدام."
+  - agent: "main"
+    message: "تم تطوير نظام الموظفين بالكامل: 1) إضافة حقل username في الموظفين 2) قوائم منسدلة للأدوار والمنشآت 3) عرض اسم الدور والمنشأة في الجدول 4) إضافة نافذة لإضافة منشأة جديدة بجميع الحقول المطلوبة. تم اختبار الإضافة عبر API وعمل screenshot للتأكد من عمل الواجهة."
