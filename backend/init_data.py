@@ -128,3 +128,77 @@ async def init_database():
 
 if __name__ == "__main__":
     asyncio.run(init_database())
+
+    # Add default roles
+    await db.roles.delete_many({})
+    roles = [
+        {
+            'id': '1',
+            'name': 'مدير النظام',
+            'nameEn': 'System Administrator',
+            'description': 'صلاحيات كاملة على جميع الأقسام',
+            'permissions': [
+                {'module': 'dashboard', 'canView': True, 'canAdd': True, 'canEdit': True, 'canDelete': True},
+                {'module': 'customers', 'canView': True, 'canAdd': True, 'canEdit': True, 'canDelete': True},
+                {'module': 'suppliers', 'canView': True, 'canAdd': True, 'canEdit': True, 'canDelete': True},
+                {'module': 'products', 'canView': True, 'canAdd': True, 'canEdit': True, 'canDelete': True},
+                {'module': 'invoices', 'canView': True, 'canAdd': True, 'canEdit': True, 'canDelete': True},
+                {'module': 'employees', 'canView': True, 'canAdd': True, 'canEdit': True, 'canDelete': True},
+                {'module': 'assets', 'canView': True, 'canAdd': True, 'canEdit': True, 'canDelete': True},
+                {'module': 'accounting', 'canView': True, 'canAdd': True, 'canEdit': True, 'canDelete': True},
+                {'module': 'reports', 'canView': True, 'canAdd': True, 'canEdit': True, 'canDelete': True},
+                {'module': 'settings', 'canView': True, 'canAdd': True, 'canEdit': True, 'canDelete': True}
+            ],
+            'status': 'active'
+        },
+        {
+            'id': '2',
+            'name': 'محاسب',
+            'nameEn': 'Accountant',
+            'description': 'صلاحيات المحاسبة والتقارير المالية',
+            'permissions': [
+                {'module': 'dashboard', 'canView': True, 'canAdd': False, 'canEdit': False, 'canDelete': False},
+                {'module': 'customers', 'canView': True, 'canAdd': True, 'canEdit': True, 'canDelete': False},
+                {'module': 'suppliers', 'canView': True, 'canAdd': True, 'canEdit': True, 'canDelete': False},
+                {'module': 'invoices', 'canView': True, 'canAdd': True, 'canEdit': True, 'canDelete': False},
+                {'module': 'accounting', 'canView': True, 'canAdd': True, 'canEdit': True, 'canDelete': False},
+                {'module': 'reports', 'canView': True, 'canAdd': False, 'canEdit': False, 'canDelete': False}
+            ],
+            'status': 'active'
+        },
+        {
+            'id': '3',
+            'name': 'موظف مبيعات',
+            'nameEn': 'Sales Employee',
+            'description': 'صلاحيات المبيعات والعملاء فقط',
+            'permissions': [
+                {'module': 'dashboard', 'canView': True, 'canAdd': False, 'canEdit': False, 'canDelete': False},
+                {'module': 'customers', 'canView': True, 'canAdd': True, 'canEdit': True, 'canDelete': False},
+                {'module': 'products', 'canView': True, 'canAdd': False, 'canEdit': False, 'canDelete': False},
+                {'module': 'invoices', 'canView': True, 'canAdd': True, 'canEdit': False, 'canDelete': False}
+            ],
+            'status': 'active'
+        }
+    ]
+    await db.roles.insert_many(roles)
+    print(f"Added {len(roles)} roles")
+    
+    # Add default company
+    await db.companies.delete_many({})
+    companies = [
+        {
+            'id': '1',
+            'name': 'شركة النجاح التجارية',
+            'nameEn': 'Success Trading Company',
+            'commercialRegister': '1234567890',
+            'taxNumber': '300123456789003',
+            'email': 'info@success.com',
+            'phone': '+966501234567',
+            'address': 'شارع الملك فهد',
+            'city': 'الرياض',
+            'country': 'السعودية',
+            'status': 'active'
+        }
+    ]
+    await db.companies.insert_many(companies)
+    print(f"Added {len(companies)} companies")
