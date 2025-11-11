@@ -120,7 +120,6 @@ class Invoice(BaseModel):
     createdAt: datetime = Field(default_factory=datetime.utcnow)
 
 class InvoiceCreate(BaseModel):
-    invoiceNumber: str
     type: str
     customer: str
     date: str
