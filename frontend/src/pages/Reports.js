@@ -116,7 +116,10 @@ const Reports = () => {
               : 'Create custom reports according to your needs'
             }
           </p>
-          <Button className="bg-[#1e5a8e] hover:bg-[#16486f]">
+          <Button 
+            onClick={() => handleDownloadReport(language === 'ar' ? 'تقرير مخصص' : 'Custom Report')}
+            className="bg-[#1e5a8e] hover:bg-[#16486f]"
+          >
             {language === 'ar' ? 'إنشاء تقرير مخصص' : 'Create Custom Report'}
           </Button>
         </CardContent>
