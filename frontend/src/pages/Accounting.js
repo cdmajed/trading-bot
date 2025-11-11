@@ -13,6 +13,8 @@ const Accounting = () => {
   const [accounts, setAccounts] = useState([]);
   const [entries, setEntries] = useState([]);
   const [trialBalance, setTrialBalance] = useState(null);
+  const [incomeStatement, setIncomeStatement] = useState(null);
+  const [balanceSheet, setBalanceSheet] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
