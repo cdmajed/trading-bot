@@ -143,12 +143,18 @@ const Accounting = () => {
             <CardHeader>
               <div className="flex items-center justify-between">
                 <CardTitle>{t('journalEntries')}</CardTitle>
-                <Button className="bg-[#1e5a8e] hover:bg-[#16486f] gap-2">
+                <Button onClick={() => setEntryDialogOpen(true)} className="bg-[#1e5a8e] hover:bg-[#16486f] gap-2">
                   <Plus size={16} />
                   {t('addEntry')}
                 </Button>
               </div>
             </CardHeader>
+            
+            <AddJournalEntryDialog 
+              open={entryDialogOpen} 
+              onOpenChange={setEntryDialogOpen}
+              onSuccess={loadData}
+            />
             <CardContent className="overflow-x-auto">
               <Table>
                 <TableHeader>
