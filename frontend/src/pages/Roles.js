@@ -47,11 +47,20 @@ const Roles = () => {
             {language === 'ar' ? 'إدارة الصلاحيات والأدوار' : 'Roles & Permissions Management'}
           </h1>
         </div>
-        <Button className="bg-[#1e5a8e] hover:bg-[#16486f] gap-2 w-full sm:w-auto">
+        <Button 
+          onClick={() => setDialogOpen(true)}
+          className="bg-[#1e5a8e] hover:bg-[#16486f] gap-2 w-full sm:w-auto"
+        >
           <Plus size={20} />
           <span className="hidden sm:inline">{language === 'ar' ? 'إضافة دور' : 'Add Role'}</span>
         </Button>
       </div>
+
+      <AddRoleDialog 
+        open={dialogOpen}
+        onOpenChange={setDialogOpen}
+        onSuccess={loadRoles}
+      />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {roles.map((role) => (
