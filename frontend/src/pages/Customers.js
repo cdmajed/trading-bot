@@ -60,6 +60,14 @@ const Customers = () => {
     customer.email.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
+  if (loading) {
+    return (
+      <div className="p-6 flex items-center justify-center">
+        <div className="text-lg">{language === 'ar' ? 'جاري التحميل...' : 'Loading...'}</div>
+      </div>
+    );
+  }
+
   return (
     <div className="p-6 space-y-6">
       <div className="flex items-center justify-between">
@@ -117,7 +125,7 @@ const Customers = () => {
                       <Button variant="ghost" size="icon" className="hover:bg-blue-50 hover:text-blue-600">
                         <Edit size={16} />
                       </Button>
-                      <Button variant="ghost" size="icon" className="hover:bg-red-50 hover:text-red-600">
+                      <Button variant="ghost" size="icon" className="hover:bg-red-50 hover:text-red-600" onClick={() => handleDelete(customer.id)}>
                         <Trash2 size={16} />
                       </Button>
                     </div>
