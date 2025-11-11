@@ -8,12 +8,14 @@ import { Badge } from '../components/ui/badge';
 import { getCustomers, deleteCustomer } from '../services/api';
 import { Plus, Search, Edit, Trash2 } from 'lucide-react';
 import { toast } from '../hooks/use-toast';
+import AddCustomerDialog from '../components/dialogs/AddCustomerDialog';
 
 const Customers = () => {
   const { t, language } = useLanguage();
   const [searchTerm, setSearchTerm] = useState('');
   const [customers, setCustomers] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [dialogOpen, setDialogOpen] = useState(false);
 
   useEffect(() => {
     loadCustomers();
