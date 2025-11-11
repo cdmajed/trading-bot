@@ -101,3 +101,48 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+user_problem_statement: "إصلاح صفحة تسجيل الدخول - تغيير حقل البريد الإلكتروني إلى اسم المستخدم وإصلاح زر تسجيل الدخول الذي لا يعمل"
+
+backend:
+  - task: "تحديث نظام المصادقة لدعم اسم المستخدم بدلاً من البريد الإلكتروني"
+    implemented: true
+    working: true
+    file: "/app/backend/routes/auth.py, /app/backend/models.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "تم تحديث UserLogin model لقبول username بدلاً من email. تم تحديث auth.py للمصادقة باستخدام username. تم إضافة مستخدمين تجريبيين (admin/admin123 و accountant/acc123) في قاعدة البيانات."
+
+frontend:
+  - task: "تحديث صفحة تسجيل الدخول لاستخدام اسم المستخدم"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/pages/Login.js, /app/frontend/src/services/api.js, /app/frontend/src/contexts/AuthContext.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "تم تحديث Login.js لعرض حقل 'اسم المستخدم' بدلاً من 'البريد الإلكتروني'. تم تحديث api.js و AuthContext.js لإرسال username بدلاً من email إلى الباك-إند. تم اختبار العملية بنجاح باستخدام screenshot tool - تسجيل الدخول يعمل لكل من admin و accountant."
+
+metadata:
+  created_by: "main_agent"
+  version: "1.0"
+  test_sequence: 1
+  run_ui: true
+
+test_plan:
+  current_focus:
+    - "تسجيل الدخول باسم المستخدم"
+  stuck_tasks: []
+  test_all: false
+  test_priority: "high_first"
+
+agent_communication:
+  - agent: "main"
+    message: "تم إصلاح مشكلة تسجيل الدخول بالكامل. تم تغيير نظام المصادقة من email إلى username في كل من الباك-إند والفرونت-إند. تم اختبار النظام باستخدام screenshot tool وتأكيد أن: 1) صفحة تسجيل الدخول تعرض بشكل صحيح 2) تسجيل الدخول بمستخدم admin يعمل 3) تسجيل الدخول بمستخدم accountant يعمل 4) رسالة خطأ تظهر عند استخدام كلمة مرور خاطئة. النظام جاهز للاستخدام."
