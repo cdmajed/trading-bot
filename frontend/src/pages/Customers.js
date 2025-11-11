@@ -1,0 +1,93 @@
+import React, { useState } from 'react';
+import { useLanguage } from '../contexts/LanguageContext';
+import { Button } from '../components/ui/button';
+import { Input } from '../components/ui/input';
+import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../components/ui/table';
+import { Badge } from '../components/ui/badge';
+import { mockCustomers } from '../mock/mockData';
+import { Plus, Search, Edit, Trash2 } from 'lucide-react';
+
+const Customers = () => {
+  const { t, language } = useLanguage();
+  const [searchTerm, setSearchTerm] = useState('');
+  const [customers] = useState(mockCustomers);
+
+  const filteredCustomers = customers.filter(customer =>
+    customer.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    customer.email.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
+  return (
+    <div className="p-6 space-y-6">
+      <div className="flex items-center justify-between">
+        <h1 className="text-3xl font-bold text-gray-900">{t('customers')}</h1>
+        <Button className="bg-[#1e5a8e] hover:bg-[#16486f] gap-2">
+          <Plus size={20} />
+          {t('addCustomer')}
+        </Button>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <div className="flex items-center gap-4">
+            <div className="relative flex-1">
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={20} />
+              <Input
+                placeholder={t('search')}
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="pl-10"
+              />
+            </div>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>{t('customerName')}</TableHead>
+                <TableHead>{t('email')}</TableHead>
+                <TableHead>{t('phone')}</TableHead>
+                <TableHead>{t('balance')}</TableHead>
+                <TableHead>{t('status')}</TableHead>
+                <TableHead className="text-center">{t('actions')}</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {filteredCustomers.map((customer) => (
+                <TableRow key={customer.id} className="hover:bg-gray-50">
+                  <TableCell className="font-medium">{customer.name}</TableCell>
+                  <TableCell>{customer.email}</TableCell>
+                  <TableCell>{customer.phone}</TableCell>
+                  <TableCell>
+                    <span className={customer.balance >= 0 ? 'text-green-600 font-semibold' : 'text-red-600 font-semibold'}>
+                      {customer.balance.toLocaleString()} {language === 'ar' ? 'ريال' : 'SAR'}
+                    </span>
+                  </TableCell>
+                  <TableCell>
+                    <Badge variant={customer.status === 'active' ? 'default' : 'secondary'}>
+                      {t(customer.status)}
+                    </Badge>
+                  </TableCell>
+                  <TableCell>
+                    <div className="flex items-center justify-center gap-2">
+                      <Button variant="ghost" size="icon" className="hover:bg-blue-50 hover:text-blue-600">
+                        <Edit size={16} />
+                      </Button>
+                      <Button variant="ghost" size="icon" className="hover:bg-red-50 hover:text-red-600">
+                        <Trash2 size={16} />
+                      </Button>
+                    </div>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </CardContent>
+      </Card>
+    </div>
+  );
+};
+
+export default Customers;
