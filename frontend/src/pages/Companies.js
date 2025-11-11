@@ -67,6 +67,13 @@ const Companies = () => {
         onSuccess={loadCompanies}
       />
 
+      <EditCompanyDialog 
+        open={editDialogOpen}
+        onOpenChange={setEditDialogOpen}
+        company={selectedCompany}
+        onSuccess={loadCompanies}
+      />
+
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {companies.map((company) => (
           <Card key={company.id} className="hover:shadow-lg transition-shadow">
