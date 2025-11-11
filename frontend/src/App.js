@@ -14,6 +14,8 @@ import Assets from "./pages/Assets";
 import Accounting from "./pages/Accounting";
 import Reports from "./pages/Reports";
 import Settings from "./pages/Settings";
+import Roles from "./pages/Roles";
+import Companies from "./pages/Companies";
 import Sidebar from "./components/layout/Sidebar";
 import Header from "./components/layout/Header";
 import { Toaster } from "./components/ui/toaster";
