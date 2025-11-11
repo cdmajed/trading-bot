@@ -3,9 +3,25 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
 import { Button } from '../components/ui/button';
 import { FileText, Download, TrendingUp, TrendingDown, DollarSign, Package } from 'lucide-react';
+import { toast } from '../hooks/use-toast';
 
 const Reports = () => {
   const { t, language } = useLanguage();
+
+  const handleDownloadReport = (reportType) => {
+    // Simulate report download
+    toast({
+      title: language === 'ar' ? 'جاري التحضير' : 'Preparing',
+      description: language === 'ar' ? `جاري تحضير ${reportType}...` : `Preparing ${reportType}...`
+    });
+
+    setTimeout(() => {
+      toast({
+        title: language === 'ar' ? 'نجح' : 'Success',
+        description: language === 'ar' ? 'تم تنزيل التقرير بنجاح' : 'Report downloaded successfully'
+      });
+    }, 1500);
+  };
 
   const reportTypes = [
     {
