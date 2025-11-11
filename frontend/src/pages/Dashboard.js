@@ -42,8 +42,8 @@ const Dashboard = () => {
   }
 
   return (
-    <div className="p-6 space-y-6">
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div className="p-4 lg:p-6 space-y-4 lg:space-y-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
         <StatCard
           title={t('totalRevenue')}
           value={`${stats.totalRevenue.toLocaleString()} ${language === 'ar' ? 'ريال' : 'SAR'}`}
