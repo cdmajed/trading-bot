@@ -43,7 +43,7 @@ const Login = () => {
       <Card className="w-full max-w-md shadow-2xl">
         <CardHeader className="space-y-1 text-center">
           <div className="mx-auto w-16 h-16 bg-[#1e5a8e] rounded-2xl flex items-center justify-center mb-4">
-            <span className="text-white font-bold text-3xl">S</span>
+            <span className="text-white font-bold text-3xl">D</span>
           </div>
           <CardTitle className="text-3xl font-bold">{t('welcomeBack')}</CardTitle>
           <CardDescription>{t('loginSubtitle')}</CardDescription>
@@ -51,14 +51,15 @@ const Login = () => {
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="email">{t('email')}</Label>
+              <Label htmlFor="username">{language === 'ar' ? 'اسم المستخدم' : 'Username'}</Label>
               <Input
-                id="email"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder={t('email')}
+                id="username"
+                type="text"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                placeholder={language === 'ar' ? 'اسم المستخدم' : 'Username'}
                 required
+                autoComplete="username"
               />
             </div>
             <div className="space-y-2">
@@ -70,6 +71,7 @@ const Login = () => {
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder={t('password')}
                 required
+                autoComplete="current-password"
               />
             </div>
             <div className="flex items-center space-x-2">
