@@ -1,0 +1,109 @@
+from fastapi import APIRouter, HTTPException, Depends
+from motor.motor_asyncio import AsyncIOMotorDatabase
+from pydantic import BaseModel, EmailStr
+from typing import Optional
+import logging
+import uuid
+from datetime import datetime
+
+logger = logging.getLogger(__name__)
+router = APIRouter(prefix='/api/employees', tags=['employees'])
+
+class Employee(BaseModel):
+    id: str = None
+    name: str
+    email: EmailStr
+    phone: str
+    position: str
+    department: str
+    salary: float
+    hireDate: str
+    status: str = 'active'
+
+class EmployeeCreate(BaseModel):
+    name: str
+    email: EmailStr
+    phone: str
+    position: str
+    department: str
+    salary: float
+    hireDate: str
+    status: str = 'active'
+
+class EmployeeUpdate(BaseModel):
+    name: Optional[str] = None
+    email: Optional[EmailStr] = None
+    phone: Optional[str] = None
+    position: Optional[str] = None
+    department: Optional[str] = None
+    salary: Optional[float] = None
+    hireDate: Optional[str] = None
+    status: Optional[str] = None
+
+async def get_db():
+    from server import db
+    return db
+
+@router.get('', response_model=dict)
+async def get_employees(db: AsyncIOMotorDatabase = Depends(get_db)):
+    try:
+        employees = await db.employees.find().to_list(1000)
+        for employee in employees:
+            if '_id' in employee:
+                employee['_id'] = str(employee['_id'])
+        return {'employees': employees}
+    except Exception as e:
+        logger.error(f"Error fetching employees: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@router.post('', response_model=dict)
+async def create_employee(employee: EmployeeCreate, db: AsyncIOMotorDatabase = Depends(get_db)):
+    try:
+        employee_dict = employee.dict()
+        employee_dict['id'] = str(uuid.uuid4())
+        employee_dict['createdAt'] = datetime.utcnow().isoformat()
+        result = await db.employees.insert_one(employee_dict)
+        employee_dict['_id'] = str(result.inserted_id)
+        return {'success': True, 'employee': employee_dict}
+    except Exception as e:
+        logger.error(f"Error creating employee: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@router.put('/{employee_id}', response_model=dict)
+async def update_employee(employee_id: str, employee_update: EmployeeUpdate, db: AsyncIOMotorDatabase = Depends(get_db)):
+    try:
+        update_data = {k: v for k, v in employee_update.dict().items() if v is not None}
+        if not update_data:
+            raise HTTPException(status_code=400, detail='No data to update')
+        
+        result = await db.employees.update_one(
+            {'id': employee_id},
+            {'$set': update_data}
+        )
+        
+        if result.modified_count == 0:
+            raise HTTPException(status_code=404, detail='Employee not found')
+        
+        updated_employee = await db.employees.find_one({'id': employee_id})
+        if '_id' in updated_employee:
+            updated_employee['_id'] = str(updated_employee['_id'])
+        
+        return {'success': True, 'employee': updated_employee}
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error updating employee: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@router.delete('/{employee_id}', response_model=dict)
+async def delete_employee(employee_id: str, db: AsyncIOMotorDatabase = Depends(get_db)):
+    try:
+        result = await db.employees.delete_one({'id': employee_id})
+        if result.deleted_count == 0:
+            raise HTTPException(status_code=404, detail='Employee not found')
+        return {'success': True}
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error deleting employee: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
