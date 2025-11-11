@@ -2,10 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { Button } from '../components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../components/ui/table';
 import { Badge } from '../components/ui/badge';
 import axios from 'axios';
 import { Plus, Edit, Trash2, Shield } from 'lucide-react';
+import AddRoleDialog from '../components/dialogs/AddRoleDialog';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 
@@ -13,6 +13,7 @@ const Roles = () => {
   const { t, language } = useLanguage();
   const [roles, setRoles] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [dialogOpen, setDialogOpen] = useState(false);
 
   useEffect(() => {
     loadRoles();
