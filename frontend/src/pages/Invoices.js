@@ -48,12 +48,13 @@ const Invoices = () => {
   }
 
   return (
-    <div className="p-6 space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-bold text-gray-900">{t('invoices')}</h1>
-        <Button className="bg-[#1e5a8e] hover:bg-[#16486f] gap-2">
+    <div className="p-4 lg:p-6 space-y-4 lg:space-y-6">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <h1 className="text-2xl lg:text-3xl font-bold text-gray-900">{t('invoices')}</h1>
+        <Button className="bg-[#1e5a8e] hover:bg-[#16486f] gap-2 w-full sm:w-auto">
           <Plus size={20} />
-          {t('addInvoice')}
+          <span className="hidden sm:inline">{t('addInvoice')}</span>
+          <span className="sm:hidden">{language === 'ar' ? 'إضافة' : 'Add'}</span>
         </Button>
       </div>
 
@@ -61,17 +62,17 @@ const Invoices = () => {
         <CardHeader>
           <div className="flex items-center gap-4">
             <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={20} />
+              <Search className={`absolute ${language === 'ar' ? 'right-3' : 'left-3'} top-1/2 transform -translate-y-1/2 text-gray-400`} size={20} />
               <Input
                 placeholder={t('search')}
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-10"
+                className={language === 'ar' ? 'pr-10' : 'pl-10'}
               />
             </div>
           </div>
         </CardHeader>
-        <CardContent>
+        <CardContent className="overflow-x-auto">
           <Tabs value={activeTab} onValueChange={setActiveTab}>
             <TabsList className="mb-4">
               <TabsTrigger value="all">{language === 'ar' ? 'الكل' : 'All'}</TabsTrigger>
