@@ -10,7 +10,7 @@ import { Checkbox } from '../components/ui/checkbox';
 import { Globe } from 'lucide-react';
 
 const Login = () => {
-  const [email, setEmail] = useState('admin@doos.com');
+  const [username, setUsername] = useState('admin');
   const [password, setPassword] = useState('admin123');
   const { login } = useAuth();
   const { t, language, toggleLanguage } = useLanguage();
@@ -18,7 +18,7 @@ const Login = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const success = await login(email, password);
+    const success = await login(username, password);
     if (success) {
       navigate('/dashboard');
     } else {
