@@ -273,6 +273,7 @@ class Company(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     name: str
     nameEn: str
+    logo: Optional[str] = None
     commercialRegister: str
     taxNumber: str
     email: EmailStr
@@ -280,12 +281,15 @@ class Company(BaseModel):
     address: str
     city: str
     country: str
+    zatcaIntegrated: bool = False
+    zatcaConfig: Optional[dict] = None
     status: str = 'active'
     createdAt: datetime = Field(default_factory=datetime.utcnow)
 
 class CompanyCreate(BaseModel):
     name: str
     nameEn: str
+    logo: Optional[str] = None
     commercialRegister: str
     taxNumber: str
     email: EmailStr
@@ -293,11 +297,14 @@ class CompanyCreate(BaseModel):
     address: str
     city: str
     country: str
+    zatcaIntegrated: bool = False
+    zatcaConfig: Optional[dict] = None
     status: str = 'active'
 
 class CompanyUpdate(BaseModel):
     name: Optional[str] = None
     nameEn: Optional[str] = None
+    logo: Optional[str] = None
     commercialRegister: Optional[str] = None
     taxNumber: Optional[str] = None
     email: Optional[EmailStr] = None
@@ -305,4 +312,6 @@ class CompanyUpdate(BaseModel):
     address: Optional[str] = None
     city: Optional[str] = None
     country: Optional[str] = None
+    zatcaIntegrated: Optional[bool] = None
+    zatcaConfig: Optional[dict] = None
     status: Optional[str] = None
