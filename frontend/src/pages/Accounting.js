@@ -70,6 +70,14 @@ const Accounting = () => {
             <Scale size={16} />
             {t('trialBalance')}
           </TabsTrigger>
+          <TabsTrigger value="income" className="gap-2">
+            <FileText size={16} />
+            {language === 'ar' ? 'قائمة الدخل' : 'Income Statement'}
+          </TabsTrigger>
+          <TabsTrigger value="balance" className="gap-2">
+            <BookOpen size={16} />
+            {language === 'ar' ? 'الميزانية' : 'Balance Sheet'}
+          </TabsTrigger>
         </TabsList>
 
         <TabsContent value="accounts">
