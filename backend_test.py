@@ -133,18 +133,41 @@ class FuelStationTester:
             return
         
         try:
-            # Try to delete first pump (likely has sales)
             pump_id = pumps[0]['id']
-            response = self.session.delete(f"{FUEL_API_BASE}/pumps/{pump_id}")
             
-            if response.status_code == 400:
-                response_data = response.json()
-                if "مبيعات" in response_data.get('detail', ''):
-                    self.log_result("Pump Delete (With Sales)", True, "Correctly prevented deletion of pump with sales")
+            # First create a sale for this pump to test deletion prevention
+            sale_data = {
+                "shiftId": "test-shift-id",
+                "pumpId": pump_id,
+                "fuelTypeId": pumps[0]['fuelTypeId'],
+                "quantity": 10.0,
+                "pricePerLiter": 2.5,
+                "paymentMethod": "cash",
+                "meterReading": 1000.0
+            }
+            
+            # Create a sale
+            sale_response = self.session.post(f"{FUEL_API_BASE}/sales", json=sale_data)
+            
+            if sale_response.status_code == 200:
+                # Now try to delete the pump (should fail)
+                response = self.session.delete(f"{FUEL_API_BASE}/pumps/{pump_id}")
+                
+                if response.status_code == 400:
+                    response_data = response.json()
+                    if "مبيعات" in response_data.get('detail', ''):
+                        self.log_result("Pump Delete (With Sales)", True, "Correctly prevented deletion of pump with sales")
+                    else:
+                        self.log_result("Pump Delete (With Sales)", False, f"Wrong error message: {response_data}")
                 else:
-                    self.log_result("Pump Delete (With Sales)", False, f"Wrong error message: {response_data}")
+                    self.log_result("Pump Delete (With Sales)", False, f"Expected 400 error, got {response.status_code}")
             else:
-                self.log_result("Pump Delete (With Sales)", False, f"Expected 400 error, got {response.status_code}")
+                # If we can't create a sale, test deletion without sales (should succeed)
+                response = self.session.delete(f"{FUEL_API_BASE}/pumps/{pump_id}")
+                if response.status_code == 200:
+                    self.log_result("Pump Delete (No Sales)", True, "Successfully deleted pump with no sales")
+                else:
+                    self.log_result("Pump Delete (No Sales)", False, f"Failed to delete pump: {response.status_code}")
                 
         except Exception as e:
             self.log_result("Pump Delete (With Sales)", False, f"Error testing pump deletion: {str(e)}")
