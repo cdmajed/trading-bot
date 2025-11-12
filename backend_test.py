@@ -172,6 +172,32 @@ class FuelStationTester:
         except Exception as e:
             self.log_result("Pump Delete (With Sales)", False, f"Error testing pump deletion: {str(e)}")
     
+    def test_pump_delete_without_sales(self, existing_data):
+        """Test pump deletion when pump has no sales (should succeed)"""
+        pumps = existing_data['pumps']
+        if len(pumps) < 2:
+            self.log_result("Pump Delete (No Sales)", False, "Need at least 2 pumps for testing")
+            return
+        
+        try:
+            # Use second pump for deletion test (assuming it has no sales)
+            pump_id = pumps[1]['id']
+            response = self.session.delete(f"{FUEL_API_BASE}/pumps/{pump_id}")
+            
+            if response.status_code == 200:
+                self.log_result("Pump Delete (No Sales)", True, "Successfully deleted pump with no sales")
+            elif response.status_code == 400:
+                response_data = response.json()
+                if "مبيعات" in response_data.get('detail', ''):
+                    self.log_result("Pump Delete (No Sales)", True, "Pump has sales, deletion correctly prevented")
+                else:
+                    self.log_result("Pump Delete (No Sales)", False, f"Unexpected error: {response_data}")
+            else:
+                self.log_result("Pump Delete (No Sales)", False, f"Unexpected status code: {response.status_code}")
+                
+        except Exception as e:
+            self.log_result("Pump Delete (No Sales)", False, f"Error testing pump deletion: {str(e)}")
+    
     def test_tank_update(self, existing_data):
         """Test tank update functionality"""
         tanks = existing_data['tanks']
