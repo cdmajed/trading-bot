@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 
 const PrintableInvoice = ({ invoiceData, qrCodeUrl, onClose }) => {
