@@ -19,6 +19,7 @@ import Companies from "./pages/Companies";
 import Integrations from "./pages/Integrations";
 import FuelStation from "./pages/FuelStation";
 import FuelPumps from "./pages/FuelPumps";
+import FuelTanks from "./pages/FuelTanks";
 import FuelSales from "./pages/FuelSales";
 import FuelPurchases from "./pages/FuelPurchases";
 import FuelShifts from "./pages/FuelShifts";
