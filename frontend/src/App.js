@@ -25,6 +25,8 @@ import FuelPurchases from "./pages/FuelPurchases";
 import FuelShifts from "./pages/FuelShifts";
 import CustomerCreditReport from "./pages/CustomerCreditReport";
 import IssueInvoice from "./pages/IssueInvoice";
+import InvoicesHistory from "./pages/InvoicesHistory";
+import FuelStationReports from "./pages/FuelStationReports";
 import Sidebar from "./components/layout/Sidebar";
 import Header from "./components/layout/Header";
 import { Toaster } from "./components/ui/toaster";
