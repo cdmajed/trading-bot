@@ -527,6 +527,48 @@ async def create_fuel_sale(sale_data: FuelSaleCreate, db: AsyncIOMotorDatabase =
         logger.error(f"Error creating fuel sale: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
+# ============ Customer Credit Report ============
+
+@router.get('/customers/{customer_id}/report', response_model=dict)
+async def get_customer_credit_report(customer_id: str, db: AsyncIOMotorDatabase = Depends(get_db)):
+    try:
+        customer = await db.customers.find_one({'id': customer_id}, {'_id': 0})
+        if not customer:
+            raise HTTPException(status_code=404, detail='العميل غير موجود')
+        
+        # الحصول على جميع فواتير العميل
+        sales = await db.fuel_sales.find(
+            {'customerId': customer_id, 'paymentMethod': 'credit'}, 
+            {'_id': 0}
+        ).sort('date', -1).to_list(1000)
+        
+        # حساب الإحصائيات
+        total_amount = sum(sale['totalAmount'] for sale in sales)
+        total_count = len(sales)
+        
+        # إضافة تفاصيل نوع الوقود لكل فاتورة
+        for sale in sales:
+            fuel_type = await db.fuel_types.find_one({'id': sale['fuelTypeId']}, {'_id': 0})
+            if fuel_type:
+                sale['fuelTypeName'] = fuel_type['name']
+        
+        return {
+            'customer': customer,
+            'sales': sales,
+            'summary': {
+                'totalAmount': total_amount,
+                'totalCount': total_count,
+                'currentBalance': customer.get('currentBalance', 0),
+                'creditLimit': customer.get('creditLimit', 0),
+                'availableCredit': customer.get('creditLimit', 0) - customer.get('currentBalance', 0)
+            }
+        }
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error getting customer report: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
 # ============ Reports ============
 
 @router.get('/reports/summary', response_model=dict)
