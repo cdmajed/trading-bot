@@ -144,13 +144,18 @@ const FuelStation = () => {
                 {language === 'ar' ? 'إدارة المضخات' : 'Manage Pumps'}
               </Button>
             </Link>
+            <Link to="/fuel-station/tanks">
+              <Button className="w-full bg-blue-600">
+                {language === 'ar' ? 'إدارة الخزانات' : 'Manage Tanks'}
+              </Button>
+            </Link>
             <Link to="/fuel-station/sales">
               <Button className="w-full bg-green-600">
                 {language === 'ar' ? 'تسجيل مبيعات' : 'Record Sales'}
               </Button>
             </Link>
             <Link to="/fuel-station/purchases">
-              <Button className="w-full bg-blue-600">
+              <Button className="w-full bg-orange-600">
                 {language === 'ar' ? 'مشتريات الوقود' : 'Fuel Purchases'}
               </Button>
             </Link>
