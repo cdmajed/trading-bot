@@ -198,7 +198,7 @@ const PrintableInvoice = ({ invoiceData, qrCodeUrl, onClose }) => {
                     <tr className="bg-green-600 text-white">
                       <td className="py-4 text-right font-bold text-xl">{language === 'ar' ? 'الإجمالي النهائي:' : 'Total Amount:'}</td>
                       <td className="py-4 text-left font-mono font-bold text-2xl">
-                        {invoiceData.totalAmount.toFixed(3)} {language === 'ar' ? 'ر.س' : 'SAR'}
+                        {(invoiceData.totalAmount || 0).toFixed(3)} {language === 'ar' ? 'ر.س' : 'SAR'}
                       </td>
                     </tr>
                   </tbody>
