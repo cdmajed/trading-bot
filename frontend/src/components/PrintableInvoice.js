@@ -102,25 +102,56 @@ const PrintableInvoice = ({ invoiceData, qrCodeUrl, onClose }) => {
       <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
         <div className="bg-white rounded-lg shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
           {/* أزرار التحكم - لن تظهر في الطباعة */}
-          <div className="no-print sticky top-0 bg-white border-b p-4 flex justify-between items-center z-10">
-            <h2 className="text-xl font-bold">{language === 'ar' ? 'معاينة الفاتورة' : 'Invoice Preview'}</h2>
-            <div className="flex gap-2">
-              <button
-                onClick={handlePrint}
-                className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center gap-2"
-              >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
-                </svg>
-                {language === 'ar' ? 'طباعة' : 'Print'}
-              </button>
+          <div className="no-print sticky top-0 bg-white border-b p-4 z-10">
+            <div className="flex justify-between items-center mb-4">
+              <h2 className="text-xl font-bold">{language === 'ar' ? 'معاينة الفاتورة' : 'Invoice Preview'}</h2>
               <button
                 onClick={onClose}
-                className="px-6 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700"
+                className="px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700"
               >
-                {language === 'ar' ? 'إغلاق' : 'Close'}
+                {language === 'ar' ? 'إغلاق ✕' : 'Close ✕'}
               </button>
             </div>
+            
+            {/* اختيار نوع الطباعة */}
+            <div className="flex items-center gap-4 mb-4">
+              <span className="font-semibold">{language === 'ar' ? 'نوع الطباعة:' : 'Print Type:'}</span>
+              <button
+                onClick={() => setPrintType('a4')}
+                className={`px-6 py-2 rounded-lg border-2 transition-all ${
+                  printType === 'a4' 
+                    ? 'bg-blue-600 text-white border-blue-600' 
+                    : 'bg-white text-gray-700 border-gray-300 hover:border-blue-400'
+                }`}
+              >
+                📄 A4
+              </button>
+              <button
+                onClick={() => setPrintType('thermal')}
+                className={`px-6 py-2 rounded-lg border-2 transition-all ${
+                  printType === 'thermal' 
+                    ? 'bg-green-600 text-white border-green-600' 
+                    : 'bg-white text-gray-700 border-gray-300 hover:border-green-400'
+                }`}
+              >
+                🧾 {language === 'ar' ? 'حراري كاشير (80mm)' : 'Thermal Receipt (80mm)'}
+              </button>
+            </div>
+            
+            {/* زر الطباعة */}
+            <button
+              onClick={handlePrint}
+              className="w-full px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center justify-center gap-2 text-lg font-bold"
+            >
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+              </svg>
+              {language === 'ar' ? '🖨️ طباعة الآن' : '🖨️ Print Now'}
+            </button>
+            
+            <p className="text-xs text-gray-500 mt-2 text-center">
+              {language === 'ar' ? 'أو استخدم Ctrl+P (Windows) / Cmd+P (Mac)' : 'Or use Ctrl+P (Windows) / Cmd+P (Mac)'}
+            </p>
           </div>
 
           {/* محتوى الفاتورة القابل للطباعة */}
