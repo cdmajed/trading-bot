@@ -20,7 +20,7 @@ import Integrations from "./pages/Integrations";
 import FuelStation from "./pages/FuelStation";
 import FuelPumps from "./pages/FuelPumps";
 import FuelTanks from "./pages/FuelTanks";
-import FuelSales from "./pages/FuelSales";
+import FuelSales from "./pages/FuelSalesNew";
 import FuelPurchases from "./pages/FuelPurchases";
 import FuelShifts from "./pages/FuelShifts";
 import Sidebar from "./components/layout/Sidebar";
