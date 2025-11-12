@@ -112,10 +112,12 @@ class FuelSale(BaseModel):
     pumpId: str  # المضخة
     fuelTypeId: str  # نوع الوقود
     quantity: float  # الكمية (لتر)
-    pricePerLiter: float  # السعر لكل لتر
-    totalAmount: float  # المبلغ الإجمالي
-    paymentMethod: str  # cash, card, account
-    customerId: Optional[str] = None  # للمبيعات بالآجل
+    pricePerLiter: float  # السعر لكل لتر (شامل الضريبة)
+    totalAmount: float  # المبلغ الإجمالي (شامل الضريبة)
+    taxAmount: float = 0.0  # قيمة الضريبة
+    paymentMethod: str  # cash, card, credit (آجل)
+    customerId: Optional[str] = None  # مطلوب للمبيعات بالآجل
+    customerName: Optional[str] = None  # اسم العميل
     vehicleNumber: Optional[str] = None  # رقم المركبة
     meterReading: float  # قراءة العداد
     status: str = "completed"  # completed, pending
@@ -129,7 +131,7 @@ class FuelSaleCreate(BaseModel):
     fuelTypeId: str
     quantity: float
     pricePerLiter: float
-    paymentMethod: str = "cash"
+    paymentMethod: str = "cash"  # cash, card, credit
     customerId: Optional[str] = None
     vehicleNumber: Optional[str] = None
     meterReading: float
