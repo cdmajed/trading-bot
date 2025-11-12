@@ -240,10 +240,20 @@ const FuelPumps = () => {
                   </TableCell>
                   <TableCell>
                     <div className="flex gap-2 justify-center">
-                      <Button variant="ghost" size="sm" className="hover:bg-blue-50 hover:text-blue-600">
+                      <Button 
+                        variant="ghost" 
+                        size="sm" 
+                        className="hover:bg-blue-50 hover:text-blue-600"
+                        onClick={() => setEditingPump(pump)}
+                      >
                         <Edit size={16} />
                       </Button>
-                      <Button variant="ghost" size="sm" className="hover:bg-red-50 hover:text-red-600">
+                      <Button 
+                        variant="ghost" 
+                        size="sm" 
+                        className="hover:bg-red-50 hover:text-red-600"
+                        onClick={() => handleDelete(pump.id)}
+                      >
                         <Trash2 size={16} />
                       </Button>
                     </div>
