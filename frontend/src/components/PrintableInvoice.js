@@ -162,7 +162,7 @@ const PrintableInvoice = ({ invoiceData, qrCodeUrl, onClose }) => {
             margin: '0 auto'
           }}>
             {/* الرأس */}
-            <div className="border-b-4 border-blue-600 pb-6 mb-6">
+            <div className={`border-b-4 border-blue-600 ${printType === 'thermal' ? 'pb-2 mb-2' : 'pb-6 mb-6'}`}>
               <div className="flex justify-between items-start">
                 {/* معلومات الشركة */}
                 <div>
