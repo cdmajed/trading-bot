@@ -164,6 +164,30 @@ async def get_purchases(db: AsyncIOMotorDatabase = Depends(get_db)):
         logger.error(f"Error fetching purchases: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
+@router.delete('/purchases/{purchase_id}', response_model=dict)
+async def delete_purchase(purchase_id: str, db: AsyncIOMotorDatabase = Depends(get_db)):
+    try:
+        existing = await db.tank_refills.find_one({'id': purchase_id}, {'_id': 0})
+        if not existing:
+            raise HTTPException(status_code=404, detail='عملية الشراء غير موجودة')
+        
+        # Reverse the tank level update
+        tank = await db.fuel_tanks.find_one({'id': existing['tankId']}, {'_id': 0})
+        if tank:
+            new_level = tank['currentLevel'] - existing['quantity']
+            await db.fuel_tanks.update_one(
+                {'id': existing['tankId']},
+                {'$set': {'currentLevel': max(0, new_level)}}
+            )
+        
+        await db.tank_refills.delete_one({'id': purchase_id})
+        return {'success': True, 'message': 'تم حذف عملية الشراء وتم تحديث مستوى الخزان'}
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error deleting purchase: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
 # ============ Pumps ============
 
 @router.get('/pumps', response_model=dict)
