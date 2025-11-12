@@ -13,6 +13,7 @@ import AddCustomerDialog from '../components/dialogs/AddCustomerDialog';
 
 const Customers = () => {
   const { t, language } = useLanguage();
+  const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState('');
   const [customers, setCustomers] = useState([]);
   const [loading, setLoading] = useState(true);
