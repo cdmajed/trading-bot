@@ -32,7 +32,12 @@ async def get_fuel_types(db: AsyncIOMotorDatabase = Depends(get_db)):
 @router.post('/types', response_model=dict)
 async def create_fuel_type(fuel_type: FuelTypeCreate, db: AsyncIOMotorDatabase = Depends(get_db)):
     try:
-        fuel_type_obj = FuelType(**fuel_type.dict())
+        # حساب السعر والتكلفة للتوافق مع الكود القديم
+        fuel_type_data = fuel_type.dict()
+        fuel_type_data['price'] = fuel_type_data['sellingPrice']
+        fuel_type_data['cost'] = fuel_type_data['purchasePrice']
+        
+        fuel_type_obj = FuelType(**fuel_type_data)
         await db.fuel_types.insert_one(fuel_type_obj.dict())
         return {'success': True, 'fuelType': fuel_type_obj.dict()}
     except Exception as e:
