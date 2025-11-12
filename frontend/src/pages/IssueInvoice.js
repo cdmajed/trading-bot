@@ -1,0 +1,449 @@
+import React, { useState, useEffect } from 'react';
+import { useLanguage } from '../contexts/LanguageContext';
+import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
+import { Button } from '../components/ui/button';
+import { Input } from '../components/ui/input';
+import { Label } from '../components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
+import { Badge } from '../components/ui/badge';
+import axios from 'axios';
+import { FileText, Printer, Save, AlertCircle } from 'lucide-react';
+import { toast } from '../hooks/use-toast';
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+
+const IssueInvoice = () => {
+  const { language } = useLanguage();
+  const [currentShift, setCurrentShift] = useState(null);
+  const [fuelTypes, setFuelTypes] = useState([]);
+  const [customers, setCustomers] = useState([]);
+  const [pumps, setPumps] = useState([]);
+  
+  const [invoiceData, setInvoiceData] = useState({
+    pumpId: '',
+    fuelTypeId: '',
+    quantity: 0,
+    pricePerLiter: 0,
+    paymentMethod: 'cash', // cash, card, credit
+    customerId: '',
+    customerName: '',
+    vehicleNumber: '',
+    notes: ''
+  });
+
+  const [selectedCustomer, setSelectedCustomer] = useState(null);
+
+  useEffect(() => {
+    loadData();
+  }, []);
+
+  const loadData = async () => {
+    try {
+      const [shiftRes, fuelTypesRes, customersRes, pumpsRes] = await Promise.all([
+        axios.get(`${BACKEND_URL}/api/fuel/shifts/current`),
+        axios.get(`${BACKEND_URL}/api/fuel/types`),
+        axios.get(`${BACKEND_URL}/api/customers`),
+        axios.get(`${BACKEND_URL}/api/fuel/pumps`)
+      ]);
+      
+      setCurrentShift(shiftRes.data.shift);
+      setFuelTypes(fuelTypesRes.data.fuelTypes);
+      setPumps(pumpsRes.data.pumps);
+      
+      // جميع العملاء (للعملاء الآجل)
+      setCustomers(customersRes.data.customers);
+    } catch (error) {
+      console.error('Error loading data:', error);
+      toast({
+        title: language === 'ar' ? 'خطأ' : 'Error',
+        description: language === 'ar' ? 'فشل تحميل البيانات' : 'Failed to load data',
+        variant: 'destructive'
+      });
+    }
+  };
+
+  // تحديث السعر عند اختيار نوع الوقود
+  const handleFuelTypeChange = (fuelTypeId) => {
+    const fuelType = fuelTypes.find(ft => ft.id === fuelTypeId);
+    setInvoiceData({
+      ...invoiceData,
+      fuelTypeId,
+      pricePerLiter: fuelType?.sellingPrice || fuelType?.price || 0
+    });
+  };
+
+  // تحديث بيانات العميل عند اختياره
+  const handleCustomerChange = (customerId) => {
+    const customer = customers.find(c => c.id === customerId);
+    setSelectedCustomer(customer);
+    setInvoiceData({
+      ...invoiceData,
+      customerId,
+      customerName: customer?.name || ''
+    });
+  };
+
+  // حساب الإجماليات
+  const calculateTotals = () => {
+    const subtotal = invoiceData.quantity * invoiceData.pricePerLiter;
+    const taxRate = fuelTypes.find(ft => ft.id === invoiceData.fuelTypeId)?.taxRate || 15;
+    const taxAmount = subtotal - (subtotal / (1 + (taxRate / 100)));
+    const totalBeforeTax = subtotal - taxAmount;
+    
+    return {
+      subtotal: totalBeforeTax,
+      taxAmount,
+      total: subtotal
+    };
+  };
+
+  // حفظ الفاتورة
+  const handleSaveInvoice = async () => {
+    if (!currentShift) {
+      toast({
+        title: language === 'ar' ? 'خطأ' : 'Error',
+        description: language === 'ar' ? 'لا توجد وردية مفتوحة' : 'No open shift',
+        variant: 'destructive'
+      });
+      return;
+    }
+
+    if (!invoiceData.pumpId || !invoiceData.fuelTypeId || invoiceData.quantity <= 0) {
+      toast({
+        title: language === 'ar' ? 'خطأ' : 'Error',
+        description: language === 'ar' ? 'يرجى إكمال جميع البيانات المطلوبة' : 'Please complete all required fields',
+        variant: 'destructive'
+      });
+      return;
+    }
+
+    if (invoiceData.paymentMethod === 'credit' && !invoiceData.customerId) {
+      toast({
+        title: language === 'ar' ? 'خطأ' : 'Error',
+        description: language === 'ar' ? 'يرجى اختيار عميل آجل' : 'Please select a credit customer',
+        variant: 'destructive'
+      });
+      return;
+    }
+
+    try {
+      const pump = pumps.find(p => p.id === invoiceData.pumpId);
+      const response = await axios.post(`${BACKEND_URL}/api/fuel/sales`, {
+        shiftId: currentShift.id,
+        pumpId: invoiceData.pumpId,
+        fuelTypeId: invoiceData.fuelTypeId,
+        quantity: parseFloat(invoiceData.quantity),
+        pricePerLiter: parseFloat(invoiceData.pricePerLiter),
+        paymentMethod: invoiceData.paymentMethod,
+        customerId: invoiceData.paymentMethod === 'credit' ? invoiceData.customerId : null,
+        vehicleNumber: invoiceData.vehicleNumber || null,
+        meterReading: pump?.currentReading || 0
+      });
+
+      toast({
+        title: language === 'ar' ? 'نجح' : 'Success',
+        description: language === 'ar' ? 'تم إصدار الفاتورة بنجاح' : 'Invoice issued successfully'
+      });
+
+      // إعادة تعيين النموذج
+      setInvoiceData({
+        pumpId: '',
+        fuelTypeId: '',
+        quantity: 0,
+        pricePerLiter: 0,
+        paymentMethod: 'cash',
+        customerId: '',
+        customerName: '',
+        vehicleNumber: '',
+        notes: ''
+      });
+      setSelectedCustomer(null);
+
+    } catch (error) {
+      console.error('Error issuing invoice:', error);
+      toast({
+        title: language === 'ar' ? 'خطأ' : 'Error',
+        description: error.response?.data?.detail || (language === 'ar' ? 'فشل إصدار الفاتورة' : 'Failed to issue invoice'),
+        variant: 'destructive'
+      });
+    }
+  };
+
+  const totals = calculateTotals();
+
+  if (!currentShift) {
+    return (
+      <div className="p-6 text-center">
+        <AlertCircle size={48} className="mx-auto text-red-500 mb-4" />
+        <h2 className="text-xl font-bold mb-2">
+          {language === 'ar' ? 'لا توجد وردية مفتوحة' : 'No Open Shift'}
+        </h2>
+        <p className="text-gray-600">
+          {language === 'ar' ? 'يجب فتح وردية أولاً لإصدار فاتورة' : 'You must open a shift first to issue an invoice'}
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="p-4 lg:p-6 space-y-6">
+      {/* Header */}
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <FileText className="text-blue-600" size={32} />
+          <div>
+            <h1 className="text-2xl lg:text-3xl font-bold">
+              {language === 'ar' ? 'إصدار فاتورة' : 'Issue Invoice'}
+            </h1>
+            <p className="text-sm text-gray-600 mt-1">
+              {language === 'ar' ? `الوردية: ${currentShift.shiftNumber}` : `Shift: ${currentShift.shiftNumber}`}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* نموذج الفاتورة */}
+        <Card>
+          <CardHeader>
+            <CardTitle>{language === 'ar' ? 'بيانات الفاتورة' : 'Invoice Details'}</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            {/* نوع الدفع */}
+            <div className="space-y-2">
+              <Label>{language === 'ar' ? 'نوع الدفع' : 'Payment Method'} *</Label>
+              <Select value={invoiceData.paymentMethod} onValueChange={(value) => setInvoiceData({...invoiceData, paymentMethod: value, customerId: '', customerName: ''})}>
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="cash">
+                    <div className="flex items-center gap-2">
+                      <Badge variant="default" className="bg-green-600">{language === 'ar' ? 'نقدي' : 'Cash'}</Badge>
+                    </div>
+                  </SelectItem>
+                  <SelectItem value="card">
+                    <div className="flex items-center gap-2">
+                      <Badge variant="default" className="bg-blue-600">{language === 'ar' ? 'شبكة' : 'Card'}</Badge>
+                    </div>
+                  </SelectItem>
+                  <SelectItem value="credit">
+                    <div className="flex items-center gap-2">
+                      <Badge variant="default" className="bg-orange-600">{language === 'ar' ? 'آجل' : 'Credit'}</Badge>
+                    </div>
+                  </SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            {/* العميل الآجل */}
+            {invoiceData.paymentMethod === 'credit' && (
+              <div className="space-y-2">
+                <Label>{language === 'ar' ? 'العميل الآجل' : 'Credit Customer'} *</Label>
+                <Select value={invoiceData.customerId} onValueChange={handleCustomerChange}>
+                  <SelectTrigger>
+                    <SelectValue placeholder={language === 'ar' ? 'اختر عميل' : 'Select customer'} />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {customers.filter(c => c.customerType === 'credit').map(customer => (
+                      <SelectItem key={customer.id} value={customer.id}>
+                        {customer.name} 
+                        <span className="text-xs text-gray-500 mr-2">
+                          ({language === 'ar' ? 'الحد:' : 'Limit:'} {customer.creditLimit?.toLocaleString() || 0})
+                        </span>
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                
+                {selectedCustomer && (
+                  <div className="bg-blue-50 p-3 rounded-lg text-sm">
+                    <div className="flex justify-between">
+                      <span>{language === 'ar' ? 'الرصيد الحالي:' : 'Current Balance:'}</span>
+                      <span className="font-bold">{selectedCustomer.currentBalance?.toLocaleString() || 0} {language === 'ar' ? 'ر.س' : 'SAR'}</span>
+                    </div>
+                    <div className="flex justify-between mt-1">
+                      <span>{language === 'ar' ? 'الحد المتاح:' : 'Available Limit:'}</span>
+                      <span className="font-bold text-green-600">
+                        {((selectedCustomer.creditLimit || 0) - (selectedCustomer.currentBalance || 0)).toLocaleString()} {language === 'ar' ? 'ر.س' : 'SAR'}
+                      </span>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* المضخة */}
+            <div className="space-y-2">
+              <Label>{language === 'ar' ? 'المضخة' : 'Pump'} *</Label>
+              <Select value={invoiceData.pumpId} onValueChange={(value) => setInvoiceData({...invoiceData, pumpId: value})}>
+                <SelectTrigger>
+                  <SelectValue placeholder={language === 'ar' ? 'اختر المضخة' : 'Select pump'} />
+                </SelectTrigger>
+                <SelectContent>
+                  {pumps.map(pump => (
+                    <SelectItem key={pump.id} value={pump.id}>
+                      {language === 'ar' ? 'مضخة' : 'Pump'} {pump.pumpNumber} - {pump.fuelTypeName}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+
+            {/* نوع الوقود */}
+            <div className="space-y-2">
+              <Label>{language === 'ar' ? 'نوع الوقود' : 'Fuel Type'} *</Label>
+              <Select value={invoiceData.fuelTypeId} onValueChange={handleFuelTypeChange}>
+                <SelectTrigger>
+                  <SelectValue placeholder={language === 'ar' ? 'اختر نوع الوقود' : 'Select fuel type'} />
+                </SelectTrigger>
+                <SelectContent>
+                  {fuelTypes.map(ft => (
+                    <SelectItem key={ft.id} value={ft.id}>
+                      {ft.name} - {(ft.sellingPrice || ft.price).toFixed(2)} {language === 'ar' ? 'ر.س/لتر' : 'SAR/L'}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+
+            {/* الكمية */}
+            <div className="space-y-2">
+              <Label>{language === 'ar' ? 'الكمية (لتر)' : 'Quantity (L)'} *</Label>
+              <Input
+                type="number"
+                step="0.01"
+                value={invoiceData.quantity}
+                onChange={(e) => setInvoiceData({...invoiceData, quantity: parseFloat(e.target.value) || 0})}
+                placeholder="0.00"
+              />
+            </div>
+
+            {/* السعر */}
+            <div className="space-y-2">
+              <Label>{language === 'ar' ? 'السعر/لتر' : 'Price/L'} *</Label>
+              <Input
+                type="number"
+                step="0.01"
+                value={invoiceData.pricePerLiter}
+                onChange={(e) => setInvoiceData({...invoiceData, pricePerLiter: parseFloat(e.target.value) || 0})}
+                className="font-mono"
+              />
+            </div>
+
+            {/* رقم المركبة */}
+            <div className="space-y-2">
+              <Label>{language === 'ar' ? 'رقم المركبة (اختياري)' : 'Vehicle Number (Optional)'}</Label>
+              <Input
+                value={invoiceData.vehicleNumber}
+                onChange={(e) => setInvoiceData({...invoiceData, vehicleNumber: e.target.value})}
+                placeholder={language === 'ar' ? 'مثال: أ ب ج 1234' : 'Example: ABC 1234'}
+              />
+            </div>
+
+            {/* ملاحظات */}
+            <div className="space-y-2">
+              <Label>{language === 'ar' ? 'ملاحظات (اختياري)' : 'Notes (Optional)'}</Label>
+              <Input
+                value={invoiceData.notes}
+                onChange={(e) => setInvoiceData({...invoiceData, notes: e.target.value})}
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* معاينة الفاتورة */}
+        <Card>
+          <CardHeader>
+            <CardTitle>{language === 'ar' ? 'معاينة الفاتورة' : 'Invoice Preview'}</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            {/* نوع الدفع */}
+            <div className="flex justify-between items-center p-3 bg-gray-50 rounded">
+              <span className="font-semibold">{language === 'ar' ? 'نوع الدفع:' : 'Payment Method:'}</span>
+              <Badge 
+                variant="default" 
+                className={
+                  invoiceData.paymentMethod === 'cash' ? 'bg-green-600' :
+                  invoiceData.paymentMethod === 'card' ? 'bg-blue-600' :
+                  'bg-orange-600'
+                }
+              >
+                {invoiceData.paymentMethod === 'cash' ? (language === 'ar' ? 'نقدي' : 'Cash') :
+                 invoiceData.paymentMethod === 'card' ? (language === 'ar' ? 'شبكة' : 'Card') :
+                 (language === 'ar' ? 'آجل' : 'Credit')}
+              </Badge>
+            </div>
+
+            {/* معلومات العميل */}
+            {invoiceData.paymentMethod === 'credit' && invoiceData.customerName && (
+              <div className="p-3 bg-orange-50 rounded">
+                <p className="text-sm text-gray-600">{language === 'ar' ? 'العميل:' : 'Customer:'}</p>
+                <p className="font-bold">{invoiceData.customerName}</p>
+              </div>
+            )}
+
+            {/* تفاصيل المنتج */}
+            <div className="border-t pt-4 space-y-3">
+              <div className="flex justify-between">
+                <span className="text-gray-600">{language === 'ar' ? 'نوع الوقود:' : 'Fuel Type:'}</span>
+                <span className="font-bold">
+                  {fuelTypes.find(ft => ft.id === invoiceData.fuelTypeId)?.name || '-'}
+                </span>
+              </div>
+              
+              <div className="flex justify-between">
+                <span className="text-gray-600">{language === 'ar' ? 'الكمية:' : 'Quantity:'}</span>
+                <span className="font-bold">{invoiceData.quantity.toFixed(2)} {language === 'ar' ? 'لتر' : 'L'}</span>
+              </div>
+
+              <div className="flex justify-between">
+                <span className="text-gray-600">{language === 'ar' ? 'السعر/لتر:' : 'Price/L:'}</span>
+                <span className="font-mono">{invoiceData.pricePerLiter.toFixed(2)} {language === 'ar' ? 'ر.س' : 'SAR'}</span>
+              </div>
+
+              {invoiceData.vehicleNumber && (
+                <div className="flex justify-between">
+                  <span className="text-gray-600">{language === 'ar' ? 'رقم المركبة:' : 'Vehicle #:'}</span>
+                  <span className="font-bold">{invoiceData.vehicleNumber}</span>
+                </div>
+              )}
+            </div>
+
+            {/* الإجماليات */}
+            <div className="border-t pt-4 space-y-2">
+              <div className="flex justify-between">
+                <span>{language === 'ar' ? 'المجموع قبل الضريبة:' : 'Subtotal:'}</span>
+                <span className="font-mono">{totals.subtotal.toFixed(2)} {language === 'ar' ? 'ر.س' : 'SAR'}</span>
+              </div>
+
+              <div className="flex justify-between text-sm text-gray-600">
+                <span>{language === 'ar' ? 'ضريبة القيمة المضافة (15%):' : 'VAT (15%):'}</span>
+                <span className="font-mono">{totals.taxAmount.toFixed(2)} {language === 'ar' ? 'ر.س' : 'SAR'}</span>
+              </div>
+
+              <div className="flex justify-between text-lg font-bold border-t pt-2">
+                <span>{language === 'ar' ? 'الإجمالي:' : 'Total:'}</span>
+                <span className="text-green-600 text-xl">{totals.total.toFixed(2)} {language === 'ar' ? 'ر.س' : 'SAR'}</span>
+              </div>
+            </div>
+
+            {/* أزرار الإجراءات */}
+            <div className="flex gap-2 pt-4">
+              <Button onClick={handleSaveInvoice} className="flex-1 bg-green-600">
+                <Save size={20} className="mr-2" />
+                {language === 'ar' ? 'حفظ الفاتورة' : 'Save Invoice'}
+              </Button>
+              <Button variant="outline" className="flex-1">
+                <Printer size={20} className="mr-2" />
+                {language === 'ar' ? 'طباعة' : 'Print'}
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+};
+
+export default IssueInvoice;
