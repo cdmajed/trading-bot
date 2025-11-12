@@ -10,8 +10,11 @@ class FuelType(BaseModel):
     name: str  # بنزين 91، بنزين 95، ديزل
     nameEn: str
     code: str  # 91, 95, D
-    price: float  # السعر الحالي
-    cost: float  # التكلفة
+    purchasePrice: float  # سعر الشراء (شامل الضريبة)
+    sellingPrice: float  # سعر البيع (شامل الضريبة)
+    taxRate: float = 15.0  # نسبة الضريبة (%)
+    price: float  # السعر الحالي (للتوافق مع الكود القديم)
+    cost: float  # التكلفة (للتوافق مع الكود القديم)
     color: str = "#000000"  # لون مميز للعرض
     active: bool = True
     createdAt: datetime = Field(default_factory=datetime.utcnow)
@@ -20,8 +23,9 @@ class FuelTypeCreate(BaseModel):
     name: str
     nameEn: str
     code: str
-    price: float
-    cost: float
+    purchasePrice: float
+    sellingPrice: float
+    taxRate: float = 15.0
     color: str = "#000000"
     active: bool = True
 
