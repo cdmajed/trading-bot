@@ -244,31 +244,79 @@ const IssueInvoice = () => {
             <CardTitle>{language === 'ar' ? 'بيانات الفاتورة' : 'Invoice Details'}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
-            {/* نوع الدفع */}
-            <div className="space-y-2">
-              <Label>{language === 'ar' ? 'نوع الدفع' : 'Payment Method'} *</Label>
-              <Select value={invoiceData.paymentMethod} onValueChange={(value) => setInvoiceData({...invoiceData, paymentMethod: value, customerId: '', customerName: ''})}>
-                <SelectTrigger>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="cash">
-                    <div className="flex items-center gap-2">
-                      <Badge variant="default" className="bg-green-600">{language === 'ar' ? 'نقدي' : 'Cash'}</Badge>
-                    </div>
-                  </SelectItem>
-                  <SelectItem value="card">
-                    <div className="flex items-center gap-2">
-                      <Badge variant="default" className="bg-blue-600">{language === 'ar' ? 'شبكة' : 'Card'}</Badge>
-                    </div>
-                  </SelectItem>
-                  <SelectItem value="credit">
-                    <div className="flex items-center gap-2">
-                      <Badge variant="default" className="bg-orange-600">{language === 'ar' ? 'آجل' : 'Credit'}</Badge>
-                    </div>
-                  </SelectItem>
-                </SelectContent>
-              </Select>
+            {/* نوع الدفع - أزرار اختيار */}
+            <div className="space-y-3">
+              <Label className="text-lg font-semibold">{language === 'ar' ? 'نوع الدفع' : 'Payment Method'} *</Label>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                {/* نقدي */}
+                <button
+                  type="button"
+                  onClick={() => setInvoiceData({...invoiceData, paymentMethod: 'cash', customerId: '', customerName: ''})}
+                  className={`p-4 border-2 rounded-lg transition-all ${
+                    invoiceData.paymentMethod === 'cash' 
+                      ? 'border-green-600 bg-green-50 shadow-md' 
+                      : 'border-gray-300 hover:border-green-400'
+                  }`}
+                >
+                  <div className="flex flex-col items-center gap-2">
+                    <Banknote size={32} className={invoiceData.paymentMethod === 'cash' ? 'text-green-600' : 'text-gray-600'} />
+                    <span className={`font-bold ${invoiceData.paymentMethod === 'cash' ? 'text-green-600' : 'text-gray-700'}`}>
+                      {language === 'ar' ? 'نقدي' : 'Cash'}
+                    </span>
+                    {invoiceData.paymentMethod === 'cash' && (
+                      <div className="w-5 h-5 bg-green-600 rounded-full flex items-center justify-center">
+                        <span className="text-white text-xs">✓</span>
+                      </div>
+                    )}
+                  </div>
+                </button>
+
+                {/* شبكة */}
+                <button
+                  type="button"
+                  onClick={() => setInvoiceData({...invoiceData, paymentMethod: 'card', customerId: '', customerName: ''})}
+                  className={`p-4 border-2 rounded-lg transition-all ${
+                    invoiceData.paymentMethod === 'card' 
+                      ? 'border-blue-600 bg-blue-50 shadow-md' 
+                      : 'border-gray-300 hover:border-blue-400'
+                  }`}
+                >
+                  <div className="flex flex-col items-center gap-2">
+                    <CreditCard size={32} className={invoiceData.paymentMethod === 'card' ? 'text-blue-600' : 'text-gray-600'} />
+                    <span className={`font-bold ${invoiceData.paymentMethod === 'card' ? 'text-blue-600' : 'text-gray-700'}`}>
+                      {language === 'ar' ? 'شبكة' : 'Card'}
+                    </span>
+                    {invoiceData.paymentMethod === 'card' && (
+                      <div className="w-5 h-5 bg-blue-600 rounded-full flex items-center justify-center">
+                        <span className="text-white text-xs">✓</span>
+                      </div>
+                    )}
+                  </div>
+                </button>
+
+                {/* آجل */}
+                <button
+                  type="button"
+                  onClick={() => setInvoiceData({...invoiceData, paymentMethod: 'credit', customerId: '', customerName: ''})}
+                  className={`p-4 border-2 rounded-lg transition-all ${
+                    invoiceData.paymentMethod === 'credit' 
+                      ? 'border-orange-600 bg-orange-50 shadow-md' 
+                      : 'border-gray-300 hover:border-orange-400'
+                  }`}
+                >
+                  <div className="flex flex-col items-center gap-2">
+                    <Clock size={32} className={invoiceData.paymentMethod === 'credit' ? 'text-orange-600' : 'text-gray-600'} />
+                    <span className={`font-bold ${invoiceData.paymentMethod === 'credit' ? 'text-orange-600' : 'text-gray-700'}`}>
+                      {language === 'ar' ? 'آجل' : 'Credit'}
+                    </span>
+                    {invoiceData.paymentMethod === 'credit' && (
+                      <div className="w-5 h-5 bg-orange-600 rounded-full flex items-center justify-center">
+                        <span className="text-white text-xs">✓</span>
+                      </div>
+                    )}
+                  </div>
+                </button>
+              </div>
             </div>
 
             {/* العميل الآجل */}
