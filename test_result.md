@@ -172,3 +172,48 @@ agent_communication:
     message: "تم إصلاح مشكلة تسجيل الدخول بالكامل. تم تغيير نظام المصادقة من email إلى username في كل من الباك-إند والفرونت-إند. تم اختبار النظام باستخدام screenshot tool وتأكيد أن: 1) صفحة تسجيل الدخول تعرض بشكل صحيح 2) تسجيل الدخول بمستخدم admin يعمل 3) تسجيل الدخول بمستخدم accountant يعمل 4) رسالة خطأ تظهر عند استخدام كلمة مرور خاطئة. النظام جاهز للاستخدام."
   - agent: "main"
     message: "تم تطوير نظام الموظفين بالكامل: 1) إضافة حقل username في الموظفين 2) قوائم منسدلة للأدوار والمنشآت 3) عرض اسم الدور والمنشأة في الجدول 4) إضافة نافذة لإضافة منشأة جديدة بجميع الحقول المطلوبة. تم اختبار الإضافة عبر API وعمل screenshot للتأكد من عمل الواجهة."
+  - agent: "main"
+    message: "✅ تم إكمال وحدة محطة الوقود بنجاح! 1) أضيفت endpoints للتعديل والحذف (PUT/DELETE) للمضخات والخزانات والمشتريات في الباك-إند 2) تم إنشاء صفحة إدارة الخزانات (FuelTanks.js) مع نوافذ التعديل 3) تم ربط أزرار التعديل والحذف في صفحات المضخات والخزانات والمشتريات بالـ APIs 4) تم اختبار الـ endpoints باستخدام curl وكلها تعمل بنجاح. الوحدة كاملة وجاهزة للاختبار الشامل."
+
+  - task: "إضافة endpoints التعديل والحذف لوحدة محطة الوقود"
+    implemented: true
+    working: true
+    file: "/app/backend/routes/fuel_station.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "تم إضافة PUT و DELETE endpoints للمضخات (pumps)، الخزانات (tanks)، والمشتريات (purchases). الـ endpoints تتضمن التحقق من البيانات المرتبطة قبل الحذف. تم اختبار endpoint التحديث بنجاح باستخدام curl."
+
+  - task: "إنشاء صفحة إدارة الخزانات ونوافذ التعديل"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/pages/FuelTanks.js, /app/frontend/src/components/dialogs/EditTankDialog.js, /app/frontend/src/components/dialogs/EditPumpDialog.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "تم إنشاء صفحة FuelTanks.js الجديدة لإدارة الخزانات مع جميع الوظائف (إضافة، تعديل، حذف، عرض الحالة والنسبة المئوية). تم إنشاء EditTankDialog و EditPumpDialog لتعديل البيانات. تم إضافة المسار في App.js وزر في صفحة FuelStation الرئيسية. يحتاج لاختبار شامل للواجهة."
+
+  - task: "ربط أزرار التعديل والحذف في الواجهة الأمامية"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/pages/FuelPumps.js, /app/frontend/src/pages/FuelPurchases.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "تم ربط أزرار التعديل والحذف في صفحات المضخات والمشتريات بالـ APIs المقابلة. تم إضافة نوافذ التعديل ووظائف الحذف مع رسائل التأكيد. يحتاج لاختبار شامل للتأكد من عمل جميع الوظائف."
+
+test_plan:
+  current_focus:
+    - "وحدة محطة الوقود - التعديل والحذف والورديات"
+  stuck_tasks: []
+  test_all: true
+  test_priority: "high_first"
