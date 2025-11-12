@@ -9,9 +9,14 @@ const PrintableInvoice = ({ invoiceData, qrCodeUrl, onClose }) => {
     window.print();
   };
 
+  // التحقق من البيانات
+  if (!invoiceData) {
+    return null;
+  }
+
   const currentDate = new Date();
-  const formattedDate = currentDate.toLocaleDateString('ar-SA');
-  const formattedTime = currentDate.toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' });
+  const formattedDate = invoiceData.date || currentDate.toLocaleDateString('ar-SA');
+  const formattedTime = invoiceData.time || currentDate.toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' });
 
   return (
     <>
