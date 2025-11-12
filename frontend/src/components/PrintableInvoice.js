@@ -6,7 +6,10 @@ const PrintableInvoice = ({ invoiceData, qrCodeUrl, onClose }) => {
   const printRef = useRef();
 
   const handlePrint = () => {
-    window.print();
+    // إعطاء وقت للمتصفح لتحميل المحتوى
+    setTimeout(() => {
+      window.print();
+    }, 100);
   };
 
   // التحقق من البيانات
