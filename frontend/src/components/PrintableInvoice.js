@@ -254,8 +254,8 @@ const convertNumberToArabicWords = (num) => {
   const tens = ['', 'عشرة', 'عشرون', 'ثلاثون', 'أربعون', 'خمسون', 'ستون', 'سبعون', 'ثمانون', 'تسعون'];
   const hundreds = ['', 'مائة', 'مئتان', 'ثلاثمائة', 'أربعمائة', 'خمسمائة', 'ستمائة', 'سبعمائة', 'ثمانمائة', 'تسعمائة'];
   
-  const intPart = Math.floor(num);
-  const decimalPart = Math.round((num - intPart) * 1000);
+  let intPart = Math.floor(num);
+  const decimalPart = Math.round((num - Math.floor(num)) * 1000);
   
   if (intPart === 0) return 'صفر ريال سعودي';
   
