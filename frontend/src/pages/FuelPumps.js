@@ -73,6 +73,49 @@ const FuelPumps = () => {
     }
   };
 
+  const handleUpdate = async (updatedData) => {
+    try {
+      await axios.put(`${BACKEND_URL}/api/fuel/pumps/${editingPump.id}`, {
+        ...updatedData,
+        pumpNumber: parseInt(updatedData.pumpNumber),
+        currentReading: parseFloat(updatedData.currentReading)
+      });
+      toast({
+        title: language === 'ar' ? 'نجح' : 'Success',
+        description: language === 'ar' ? 'تم تحديث المضخة بنجاح' : 'Pump updated successfully'
+      });
+      setEditingPump(null);
+      loadData();
+    } catch (error) {
+      toast({
+        title: language === 'ar' ? 'خطأ' : 'Error',
+        description: language === 'ar' ? 'فشل تحديث المضخة' : 'Failed to update pump',
+        variant: 'destructive'
+      });
+    }
+  };
+
+  const handleDelete = async (pumpId) => {
+    if (!window.confirm(language === 'ar' ? 'هل أنت متأكد من حذف هذه المضخة؟' : 'Are you sure you want to delete this pump?')) {
+      return;
+    }
+    
+    try {
+      await axios.delete(`${BACKEND_URL}/api/fuel/pumps/${pumpId}`);
+      toast({
+        title: language === 'ar' ? 'نجح' : 'Success',
+        description: language === 'ar' ? 'تم حذف المضخة بنجاح' : 'Pump deleted successfully'
+      });
+      loadData();
+    } catch (error) {
+      toast({
+        title: language === 'ar' ? 'خطأ' : 'Error',
+        description: error.response?.data?.detail || (language === 'ar' ? 'فشل حذف المضخة' : 'Failed to delete pump'),
+        variant: 'destructive'
+      });
+    }
+  };
+
   return (
     <div className="p-4 lg:p-6 space-y-6">
       <div className="flex items-center justify-between">
