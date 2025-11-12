@@ -40,7 +40,7 @@ const FuelPurchases = () => {
         axios.get(`${BACKEND_URL}/api/fuel/types`),
         axios.get(`${BACKEND_URL}/api/fuel/tanks`),
         axios.get(`${BACKEND_URL}/api/suppliers`),
-        axios.get(`${BACKEND_URL}/api/tank-refills`).catch(() => ({ data: { refills: [] } }))
+        axios.get(`${BACKEND_URL}/api/fuel/purchases`).catch(() => ({ data: { refills: [] } }))
       ]);
       setFuelTypes(fuelTypesRes.data.fuelTypes);
       setTanks(tanksRes.data.tanks);
