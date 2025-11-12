@@ -6,10 +6,17 @@ const PrintableInvoice = ({ invoiceData, qrCodeUrl, onClose }) => {
   const printRef = useRef();
 
   const handlePrint = () => {
-    // إعطاء وقت للمتصفح لتحميل المحتوى
-    setTimeout(() => {
-      window.print();
-    }, 100);
+    console.log('Print button clicked');
+    try {
+      // إعطاء وقت للمتصفح لتحميل المحتوى
+      setTimeout(() => {
+        console.log('Calling window.print()');
+        window.print();
+      }, 100);
+    } catch (error) {
+      console.error('Print error:', error);
+      alert(language === 'ar' ? 'حدث خطأ أثناء الطباعة' : 'Error while printing');
+    }
   };
 
   // التحقق من البيانات
