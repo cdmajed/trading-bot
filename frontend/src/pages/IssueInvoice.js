@@ -570,13 +570,25 @@ const IssueInvoice = () => {
 
             {/* QR Code */}
             {qrCodeUrl && (
-              <div className="border-t pt-4">
-                <div className="flex flex-col items-center gap-2">
-                  <Label className="text-sm text-gray-600">{language === 'ar' ? 'رمز الاستجابة السريع (QR)' : 'QR Code'}</Label>
-                  <img src={qrCodeUrl} alt="QR Code" className="w-32 h-32 border-2 border-gray-300 rounded" />
-                  <p className="text-xs text-gray-500 text-center">
-                    {language === 'ar' ? 'متوافق مع متطلبات هيئة الزكاة والضريبة' : 'ZATCA Compliant'}
-                  </p>
+              <div className="bg-gradient-to-br from-purple-50 to-blue-50 border-2 border-purple-300 rounded-lg p-4">
+                <div className="flex flex-col items-center gap-3">
+                  <div className="flex items-center gap-2">
+                    <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                    <Label className="text-sm font-bold text-gray-700">
+                      {language === 'ar' ? 'رمز الاستجابة السريع (QR Code)' : 'QR Code'}
+                    </Label>
+                  </div>
+                  <div className="bg-white p-3 rounded-lg shadow-md">
+                    <img src={qrCodeUrl} alt="QR Code" className="w-32 h-32" />
+                  </div>
+                  <div className="text-center">
+                    <p className="text-xs text-purple-700 font-semibold">
+                      ✓ {language === 'ar' ? 'متوافق مع هيئة الزكاة والضريبة والجمارك' : 'ZATCA Compliant'}
+                    </p>
+                    <p className="text-xs text-gray-500 mt-1">
+                      {language === 'ar' ? 'امسح الرمز للتحقق من الفاتورة' : 'Scan to verify invoice'}
+                    </p>
+                  </div>
                 </div>
               </div>
             )}
