@@ -149,14 +149,14 @@ const PrintableInvoice = ({ invoiceData, qrCodeUrl, onClose }) => {
                       <p className="text-xs text-gray-600">{language === 'ar' ? 'وقود' : 'Fuel'}</p>
                     </td>
                     <td className="border border-gray-300 p-3 text-center">
-                      <span className="font-bold">{invoiceData.quantity.toFixed(3)}</span>
+                      <span className="font-bold">{(invoiceData.quantity || 0).toFixed(3)}</span>
                       <span className="text-sm text-gray-600"> {language === 'ar' ? 'لتر' : 'L'}</span>
                     </td>
                     <td className="border border-gray-300 p-3 text-center font-mono">
-                      {invoiceData.pricePerLiter.toFixed(3)}
+                      {(invoiceData.pricePerLiter || 0).toFixed(3)}
                     </td>
                     <td className="border border-gray-300 p-3 text-center font-bold text-lg">
-                      {(invoiceData.quantity * invoiceData.pricePerLiter).toFixed(3)}
+                      {((invoiceData.quantity || 0) * (invoiceData.pricePerLiter || 0)).toFixed(3)}
                     </td>
                   </tr>
                 </tbody>
