@@ -272,6 +272,7 @@ const FuelPurchases = () => {
                 <TableHead>{language === 'ar' ? 'الكمية' : 'Quantity'}</TableHead>
                 <TableHead>{language === 'ar' ? 'التكلفة' : 'Cost'}</TableHead>
                 <TableHead>{language === 'ar' ? 'رقم الفاتورة' : 'Invoice #'}</TableHead>
+                <TableHead className="text-center">{language === 'ar' ? 'الإجراءات' : 'Actions'}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
