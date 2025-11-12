@@ -7,8 +7,9 @@ import { Label } from '../components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
 import { Badge } from '../components/ui/badge';
 import axios from 'axios';
-import { FileText, Printer, Save, AlertCircle } from 'lucide-react';
+import { FileText, Printer, Save, AlertCircle, Banknote, CreditCard, Clock } from 'lucide-react';
 import { toast } from '../hooks/use-toast';
+import QRCode from 'qrcode';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 
