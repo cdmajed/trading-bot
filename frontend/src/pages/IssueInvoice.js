@@ -445,20 +445,40 @@ const IssueInvoice = () => {
             <p className="text-sm opacity-90 mt-1">{language === 'ar' ? 'نظام Doos المحاسبي' : 'Doos Accounting System'}</p>
           </CardHeader>
           <CardContent className="space-y-4 pt-6">
+            {/* معلومات الفاتورة */}
+            <div className="grid grid-cols-2 gap-3 text-sm border-b pb-3">
+              <div>
+                <p className="text-gray-600">{language === 'ar' ? 'التاريخ:' : 'Date:'}</p>
+                <p className="font-bold">{new Date().toLocaleDateString('ar-SA')}</p>
+              </div>
+              <div>
+                <p className="text-gray-600">{language === 'ar' ? 'الوقت:' : 'Time:'}</p>
+                <p className="font-bold">{new Date().toLocaleTimeString('ar-SA')}</p>
+              </div>
+              <div>
+                <p className="text-gray-600">{language === 'ar' ? 'الوردية:' : 'Shift:'}</p>
+                <p className="font-bold">{currentShift?.shiftNumber || '-'}</p>
+              </div>
+              <div>
+                <p className="text-gray-600">{language === 'ar' ? 'الرقم الضريبي:' : 'Tax ID:'}</p>
+                <p className="font-bold">300000000000003</p>
+              </div>
+            </div>
+
             {/* نوع الدفع */}
-            <div className="flex justify-between items-center p-3 bg-gray-50 rounded">
-              <span className="font-semibold">{language === 'ar' ? 'نوع الدفع:' : 'Payment Method:'}</span>
+            <div className="flex justify-between items-center p-3 bg-gradient-to-r from-gray-50 to-gray-100 rounded-lg border">
+              <span className="font-semibold">{language === 'ar' ? 'طريقة الدفع:' : 'Payment Method:'}</span>
               <Badge 
                 variant="default" 
-                className={
+                className={`text-sm px-3 py-1 ${
                   invoiceData.paymentMethod === 'cash' ? 'bg-green-600' :
                   invoiceData.paymentMethod === 'card' ? 'bg-blue-600' :
                   'bg-orange-600'
-                }
+                }`}
               >
-                {invoiceData.paymentMethod === 'cash' ? (language === 'ar' ? 'نقدي' : 'Cash') :
-                 invoiceData.paymentMethod === 'card' ? (language === 'ar' ? 'شبكة' : 'Card') :
-                 (language === 'ar' ? 'آجل' : 'Credit')}
+                {invoiceData.paymentMethod === 'cash' ? (language === 'ar' ? '💵 نقدي' : '💵 Cash') :
+                 invoiceData.paymentMethod === 'card' ? (language === 'ar' ? '💳 شبكة' : '💳 Card') :
+                 (language === 'ar' ? '⏰ آجل' : '⏰ Credit')}
               </Badge>
             </div>
 
