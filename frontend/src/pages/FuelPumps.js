@@ -264,6 +264,16 @@ const FuelPumps = () => {
           </Table>
         </CardContent>
       </Card>
+
+      {editingPump && (
+        <EditPumpDialog
+          pump={editingPump}
+          fuelTypes={fuelTypes}
+          tanks={tanks}
+          onClose={() => setEditingPump(null)}
+          onUpdate={handleUpdate}
+        />
+      )}
     </div>
   );
 };
