@@ -165,13 +165,19 @@ const PrintableInvoice = ({ invoiceData, qrCodeUrl, onClose }) => {
             <div className={`border-b-4 border-blue-600 ${printType === 'thermal' ? 'pb-2 mb-2' : 'pb-6 mb-6'}`}>
               <div className="flex justify-between items-start">
                 {/* معلومات الشركة */}
-                <div>
-                  <h1 className="text-4xl font-bold text-blue-600 mb-2">Doos</h1>
-                  <p className="text-gray-700 font-semibold text-lg">{language === 'ar' ? 'نظام محاسبي متكامل' : 'Integrated Accounting System'}</p>
-                  <div className="mt-3 text-sm text-gray-600 space-y-1">
-                    <p>{language === 'ar' ? '📍 الرياض، المملكة العربية السعودية' : '📍 Riyadh, Saudi Arabia'}</p>
-                    <p>{language === 'ar' ? '📞 هاتف: +966 50 123 4567' : '📞 Phone: +966 50 123 4567'}</p>
-                    <p>{language === 'ar' ? '✉️ info@doos.sa' : '✉️ info@doos.sa'}</p>
+                <div className={printType === 'thermal' ? 'text-center' : ''}>
+                  <h1 className={`font-bold text-blue-600 ${printType === 'thermal' ? 'text-xl mb-1' : 'text-4xl mb-2'}`}>Doos</h1>
+                  <p className={`text-gray-700 font-semibold ${printType === 'thermal' ? 'text-xs' : 'text-lg'}`}>
+                    {language === 'ar' ? 'نظام محاسبي متكامل' : 'Integrated Accounting System'}
+                  </p>
+                  <div className={`${printType === 'thermal' ? 'mt-1 text-xs' : 'mt-3 text-sm'} text-gray-600 space-y-1`}>
+                    <p>{language === 'ar' ? '📞 +966 50 123 4567' : '📞 +966 50 123 4567'}</p>
+                    {printType === 'a4' && (
+                      <>
+                        <p>{language === 'ar' ? '📍 الرياض، السعودية' : '📍 Riyadh, Saudi Arabia'}</p>
+                        <p>{language === 'ar' ? '✉️ info@doos.sa' : '✉️ info@doos.sa'}</p>
+                      </>
+                    )}
                   </div>
                 </div>
 
