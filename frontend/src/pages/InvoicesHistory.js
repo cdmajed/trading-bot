@@ -116,8 +116,11 @@ const InvoicesHistory = () => {
         pricePerLiter: invoice.pricePerLiter || 0,
         quantity: invoice.quantity || 0,
         totalAmount: invoice.totalAmount || 0,
-        taxAmount: invoice.taxAmount || 0
+        taxAmount: invoice.taxAmount || 0,
+        saleNumber: invoice.saleNumber || 'INV-XXXX'
       };
+
+      console.log('Complete Invoice Data:', completeInvoice);
 
       const qrCode = await generateQRCode(completeInvoice.saleNumber, completeInvoice.totalAmount, completeInvoice.taxAmount);
       setQrCodeUrl(qrCode);
