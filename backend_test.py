@@ -431,6 +431,7 @@ class FuelStationTester:
         print("\n📝 Testing Pump Operations...")
         self.test_pump_update(existing_data)
         self.test_pump_delete_with_sales(existing_data)
+        self.test_pump_delete_without_sales(existing_data)
         
         print("\n🛢️ Testing Tank Operations...")
         self.test_tank_update(existing_data)
