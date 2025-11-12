@@ -181,11 +181,14 @@ agent_communication:
     file: "/app/backend/routes/fuel_station.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: true
         agent: "main"
         comment: "تم إضافة PUT و DELETE endpoints للمضخات (pumps)، الخزانات (tanks)، والمشتريات (purchases). الـ endpoints تتضمن التحقق من البيانات المرتبطة قبل الحذف. تم اختبار endpoint التحديث بنجاح باستخدام curl."
+      - working: true
+        agent: "testing"
+        comment: "✅ اختبار شامل مكتمل بنجاح 100%! تم اختبار جميع endpoints: 1) PUT/DELETE للمضخات - يعمل بشكل صحيح مع منع حذف المضخات التي لديها مبيعات 2) PUT/DELETE للخزانات - يعمل بشكل صحيح مع منع حذف الخزانات المرتبطة بمضخات 3) DELETE للمشتريات - يعمل بشكل صحيح مع تحديث مستوى الخزان عند الحذف 4) عمليات الورديات - فتح وإغلاق الورديات يعمل بشكل صحيح مع منع فتح وردية مكررة 5) معالجة الأخطاء - جميع حالات الخطأ (404 للموارد غير الموجودة) تعمل بشكل صحيح. تم إنشاء ملف اختبار شامل في /app/backend_test.py مع 15 اختبار جميعها نجحت."
 
   - task: "إنشاء صفحة إدارة الخزانات ونوافذ التعديل"
     implemented: true
