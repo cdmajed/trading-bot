@@ -10,6 +10,7 @@ import { Badge } from '../components/ui/badge';
 import axios from 'axios';
 import { Plus, Edit, Gauge, Trash2 } from 'lucide-react';
 import { toast } from '../hooks/use-toast';
+import EditPumpDialog from '../components/dialogs/EditPumpDialog';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 
