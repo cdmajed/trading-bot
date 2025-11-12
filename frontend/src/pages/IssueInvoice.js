@@ -170,9 +170,14 @@ const IssueInvoice = () => {
         meterReading: pump?.currentReading || 0
       });
 
+      const saleData = response.data.sale;
+      
+      // إنشاء QR Code للفاتورة
+      await generateQRCode(saleData.saleNumber, saleData.totalAmount);
+      
       toast({
         title: language === 'ar' ? 'نجح' : 'Success',
-        description: language === 'ar' ? 'تم إصدار الفاتورة بنجاح' : 'Invoice issued successfully'
+        description: language === 'ar' ? `تم إصدار الفاتورة ${saleData.saleNumber} بنجاح` : `Invoice ${saleData.saleNumber} issued successfully`
       });
 
       // إعادة تعيين النموذج
