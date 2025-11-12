@@ -6,7 +6,8 @@ import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../components/ui/table';
 import { Badge } from '../components/ui/badge';
 import { getCustomers, deleteCustomer } from '../services/api';
-import { Plus, Search, Edit, Trash2 } from 'lucide-react';
+import { Plus, Search, Edit, Trash2, FileText } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { toast } from '../hooks/use-toast';
 import AddCustomerDialog from '../components/dialogs/AddCustomerDialog';
 
