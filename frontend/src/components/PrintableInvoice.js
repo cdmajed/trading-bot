@@ -7,15 +7,21 @@ const PrintableInvoice = ({ invoiceData, qrCodeUrl, onClose }) => {
 
   const handlePrint = () => {
     console.log('Print button clicked');
-    try {
-      // إعطاء وقت للمتصفح لتحميل المحتوى
-      setTimeout(() => {
-        console.log('Calling window.print()');
-        window.print();
-      }, 100);
-    } catch (error) {
-      console.error('Print error:', error);
-      alert(language === 'ar' ? 'حدث خطأ أثناء الطباعة' : 'Error while printing');
+    
+    // طريقة 1: استخدام window.print مباشرة
+    if (window.print) {
+      try {
+        setTimeout(() => {
+          console.log('Calling window.print()');
+          window.print();
+        }, 300);
+      } catch (error) {
+        console.error('Print error:', error);
+        alert(language === 'ar' ? 'حدث خطأ أثناء الطباعة. جرب Ctrl+P' : 'Print error. Try Ctrl+P');
+      }
+    } else {
+      // طريقة بديلة
+      alert(language === 'ar' ? 'استخدم Ctrl+P أو Cmd+P للطباعة' : 'Use Ctrl+P or Cmd+P to print');
     }
   };
 
