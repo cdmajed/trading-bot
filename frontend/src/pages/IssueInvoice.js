@@ -522,26 +522,49 @@ const IssueInvoice = () => {
               </div>
             </div>
 
-            {/* الإجماليات */}
-            <div className="border-t pt-4 space-y-3">
-              <div className="flex justify-between text-lg">
-                <span className="font-semibold">{language === 'ar' ? 'المجموع قبل الضريبة:' : 'Subtotal (Before Tax):'}</span>
+            {/* الإجماليات والضريبة */}
+            <div className="border-2 border-gray-300 rounded-lg p-4 space-y-3">
+              <h3 className="font-bold text-gray-700 border-b pb-2">
+                {language === 'ar' ? 'ملخص الفاتورة' : 'Invoice Summary'}
+              </h3>
+              
+              <div className="flex justify-between text-lg bg-gray-100 p-2 rounded">
+                <span className="font-semibold">{language === 'ar' ? 'المجموع قبل الضريبة:' : 'Subtotal:'}</span>
                 <span className="font-mono font-bold">{totals.subtotal.toFixed(2)} {language === 'ar' ? 'ر.س' : 'SAR'}</span>
               </div>
 
-              <div className="bg-blue-50 p-3 rounded-lg">
-                <div className="flex justify-between items-center">
-                  <div>
-                    <span className="font-semibold text-blue-900">{language === 'ar' ? 'ضريبة القيمة المضافة:' : 'VAT:'}</span>
-                    <span className="text-sm text-blue-700 mr-2">({totals.taxRate}%)</span>
+              {/* الضريبة - مميزة */}
+              <div className="bg-gradient-to-r from-blue-50 to-blue-100 p-3 rounded-lg border-2 border-blue-300">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <div className="bg-blue-600 text-white text-xs font-bold px-2 py-1 rounded">
+                      {totals.taxRate}%
+                    </div>
+                    <span className="font-bold text-blue-900">
+                      {language === 'ar' ? 'ضريبة القيمة المضافة' : 'Value Added Tax (VAT)'}
+                    </span>
                   </div>
-                  <span className="font-mono font-bold text-blue-900">{totals.taxAmount.toFixed(2)} {language === 'ar' ? 'ر.س' : 'SAR'}</span>
+                  <span className="font-mono font-bold text-blue-900 text-lg">
+                    {totals.taxAmount.toFixed(2)} {language === 'ar' ? 'ر.س' : 'SAR'}
+                  </span>
                 </div>
+                <p className="text-xs text-blue-700 mt-1">
+                  {language === 'ar' ? 'شاملة وفقاً لنظام ضريبة القيمة المضافة' : 'Inclusive per VAT regulations'}
+                </p>
               </div>
 
-              <div className="flex justify-between text-xl font-bold border-t-2 border-green-600 pt-3">
-                <span>{language === 'ar' ? 'الإجمالي النهائي:' : 'Total Amount:'}</span>
-                <span className="text-green-600 text-2xl">{totals.total.toFixed(2)} {language === 'ar' ? 'ر.س' : 'SAR'}</span>
+              {/* الإجمالي النهائي - مميز */}
+              <div className="bg-gradient-to-r from-green-600 to-green-700 p-4 rounded-lg shadow-lg">
+                <div className="flex justify-between items-center text-white">
+                  <div>
+                    <p className="text-sm opacity-90">{language === 'ar' ? 'المبلغ الإجمالي' : 'Total Amount'}</p>
+                    <p className="text-2xl font-bold">{language === 'ar' ? 'شامل الضريبة' : 'Tax Inclusive'}</p>
+                  </div>
+                  <div className="text-left">
+                    <p className="text-3xl font-bold">{totals.total.toFixed(2)}</p>
+                    <p className="text-sm opacity-90">{language === 'ar' ? 'ريال سعودي' : 'SAR'}</p>
+                  </div>
+                </div>
               </div>
             </div>
 
