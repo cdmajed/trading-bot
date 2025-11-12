@@ -158,6 +158,44 @@ async def create_pump(pump: PumpCreate, db: AsyncIOMotorDatabase = Depends(get_d
         logger.error(f"Error creating pump: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
+@router.put('/pumps/{pump_id}', response_model=dict)
+async def update_pump(pump_id: str, pump: PumpCreate, db: AsyncIOMotorDatabase = Depends(get_db)):
+    try:
+        existing = await db.fuel_pumps.find_one({'id': pump_id}, {'_id': 0})
+        if not existing:
+            raise HTTPException(status_code=404, detail='المضخة غير موجودة')
+        
+        await db.fuel_pumps.update_one(
+            {'id': pump_id},
+            {'$set': pump.dict()}
+        )
+        return {'success': True, 'message': 'تم تحديث المضخة بنجاح'}
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error updating pump: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@router.delete('/pumps/{pump_id}', response_model=dict)
+async def delete_pump(pump_id: str, db: AsyncIOMotorDatabase = Depends(get_db)):
+    try:
+        existing = await db.fuel_pumps.find_one({'id': pump_id}, {'_id': 0})
+        if not existing:
+            raise HTTPException(status_code=404, detail='المضخة غير موجودة')
+        
+        # Check if pump has any sales
+        sales_count = await db.fuel_sales.count_documents({'pumpId': pump_id})
+        if sales_count > 0:
+            raise HTTPException(status_code=400, detail='لا يمكن حذف مضخة لديها مبيعات مسجلة')
+        
+        await db.fuel_pumps.delete_one({'id': pump_id})
+        return {'success': True, 'message': 'تم حذف المضخة بنجاح'}
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error deleting pump: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
 # ============ Shifts ============
 
 @router.get('/shifts', response_model=dict)
