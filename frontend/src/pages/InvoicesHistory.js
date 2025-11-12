@@ -96,9 +96,40 @@ const InvoicesHistory = () => {
   };
 
   const handlePrintInvoice = async (invoice) => {
-    const qrCode = await generateQRCode(invoice.saleNumber, invoice.totalAmount, invoice.taxAmount || 0);
-    setQrCodeUrl(qrCode);
-    setSelectedInvoice(invoice);
+    try {
+      // تحميل البيانات الكاملة للفاتورة
+      const [fuelTypesRes, pumpsRes] = await Promise.all([
+        axios.get(`${BACKEND_URL}/api/fuel/types`),
+        axios.get(`${BACKEND_URL}/api/fuel/pumps`)
+      ]);
+
+      const fuelTypes = fuelTypesRes.data.fuelTypes || [];
+      const pumps = pumpsRes.data.pumps || [];
+
+      // إضافة البيانات المفقودة
+      const fuelType = fuelTypes.find(ft => ft.id === invoice.fuelTypeId);
+      const pump = pumps.find(p => p.id === invoice.pumpId);
+
+      const completeInvoice = {
+        ...invoice,
+        fuelTypeName: fuelType?.name || invoice.fuelTypeName || 'Unknown',
+        pricePerLiter: invoice.pricePerLiter || 0,
+        quantity: invoice.quantity || 0,
+        totalAmount: invoice.totalAmount || 0,
+        taxAmount: invoice.taxAmount || 0
+      };
+
+      const qrCode = await generateQRCode(completeInvoice.saleNumber, completeInvoice.totalAmount, completeInvoice.taxAmount);
+      setQrCodeUrl(qrCode);
+      setSelectedInvoice(completeInvoice);
+    } catch (error) {
+      console.error('Error loading invoice details:', error);
+      toast({
+        title: language === 'ar' ? 'خطأ' : 'Error',
+        description: language === 'ar' ? 'فشل تحميل تفاصيل الفاتورة' : 'Failed to load invoice details',
+        variant: 'destructive'
+      });
+    }
   };
 
   const exportToCSV = () => {
