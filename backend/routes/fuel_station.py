@@ -68,6 +68,44 @@ async def create_tank(tank: TankCreate, db: AsyncIOMotorDatabase = Depends(get_d
         logger.error(f"Error creating tank: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
+@router.put('/tanks/{tank_id}', response_model=dict)
+async def update_tank(tank_id: str, tank: TankCreate, db: AsyncIOMotorDatabase = Depends(get_db)):
+    try:
+        existing = await db.fuel_tanks.find_one({'id': tank_id}, {'_id': 0})
+        if not existing:
+            raise HTTPException(status_code=404, detail='الخزان غير موجود')
+        
+        await db.fuel_tanks.update_one(
+            {'id': tank_id},
+            {'$set': tank.dict()}
+        )
+        return {'success': True, 'message': 'تم تحديث الخزان بنجاح'}
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error updating tank: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@router.delete('/tanks/{tank_id}', response_model=dict)
+async def delete_tank(tank_id: str, db: AsyncIOMotorDatabase = Depends(get_db)):
+    try:
+        existing = await db.fuel_tanks.find_one({'id': tank_id}, {'_id': 0})
+        if not existing:
+            raise HTTPException(status_code=404, detail='الخزان غير موجود')
+        
+        # Check if tank is linked to any pumps
+        pumps_count = await db.fuel_pumps.count_documents({'tankId': tank_id})
+        if pumps_count > 0:
+            raise HTTPException(status_code=400, detail='لا يمكن حذف خزان مرتبط بمضخات')
+        
+        await db.fuel_tanks.delete_one({'id': tank_id})
+        return {'success': True, 'message': 'تم حذف الخزان بنجاح'}
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error deleting tank: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
 @router.post('/tanks/refill', response_model=dict)
 async def refill_tank(refill: TankRefill, db: AsyncIOMotorDatabase = Depends(get_db)):
     try:
