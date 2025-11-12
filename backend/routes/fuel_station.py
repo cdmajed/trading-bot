@@ -384,23 +384,71 @@ async def get_fuel_sales(db: AsyncIOMotorDatabase = Depends(get_db)):
 @router.post('/sales', response_model=dict)
 async def create_fuel_sale(sale_data: FuelSaleCreate, db: AsyncIOMotorDatabase = Depends(get_db)):
     try:
+        # التحقق من العميل الآجل والحد الائتماني
+        customer_name = None
+        if sale_data.paymentMethod == 'credit':
+            if not sale_data.customerId:
+                raise HTTPException(status_code=400, detail='يجب اختيار عميل للمبيعات الآجلة')
+            
+            customer = await db.customers.find_one({'id': sale_data.customerId}, {'_id': 0})
+            if not customer:
+                raise HTTPException(status_code=404, detail='العميل غير موجود')
+            
+            if customer.get('customerType') != 'credit':
+                raise HTTPException(status_code=400, detail='هذا العميل ليس عميل آجل')
+            
+            customer_name = customer['name']
+            
+            # حساب المبلغ الإجمالي
+            total_amount = sale_data.quantity * sale_data.pricePerLiter
+            
+            # التحقق من الحد الائتماني
+            current_balance = customer.get('currentBalance', 0.0)
+            new_balance = current_balance + total_amount
+            credit_limit = customer.get('creditLimit', 0.0)
+            
+            if new_balance > credit_limit:
+                raise HTTPException(
+                    status_code=400, 
+                    detail=f'تجاوز الحد الائتماني! الرصيد الحالي: {current_balance:.2f} + المبلغ الجديد: {total_amount:.2f} = {new_balance:.2f} > الحد الائتماني: {credit_limit:.2f}'
+                )
+            
+            # تحذير إذا اقترب من الحد (80%)
+            if new_balance > (credit_limit * 0.8):
+                logger.warning(f"Customer {customer_name} approaching credit limit: {new_balance}/{credit_limit}")
+        
+        # الحصول على نسبة الضريبة من نوع الوقود
+        fuel_type = await db.fuel_types.find_one({'id': sale_data.fuelTypeId}, {'_id': 0})
+        tax_rate = fuel_type.get('taxRate', 15.0) if fuel_type else 15.0
+        
         # Generate sale number
         count = await db.fuel_sales.count_documents({})
         sale_number = f"FS-{str(count + 1).zfill(6)}"
         
-        # Calculate total
+        # Calculate total and tax
         total_amount = sale_data.quantity * sale_data.pricePerLiter
+        # السعر شامل الضريبة، نحسب قيمة الضريبة
+        tax_amount = total_amount - (total_amount / (1 + (tax_rate / 100)))
         
         now = datetime.utcnow()
         sale = FuelSale(
             saleNumber=sale_number,
             totalAmount=total_amount,
+            taxAmount=tax_amount,
+            customerName=customer_name,
             date=now.strftime('%Y-%m-%d'),
             time=now.strftime('%H:%M:%S'),
             **sale_data.dict()
         )
         
         await db.fuel_sales.insert_one(sale.dict())
+        
+        # تحديث رصيد العميل الآجل
+        if sale_data.paymentMethod == 'credit' and sale_data.customerId:
+            await db.customers.update_one(
+                {'id': sale_data.customerId},
+                {'$inc': {'currentBalance': total_amount}}
+            )
         
         # Update tank level
         pump = await db.fuel_pumps.find_one({'id': sale_data.pumpId}, {'_id': 0})
@@ -420,6 +468,8 @@ async def create_fuel_sale(sale_data: FuelSaleCreate, db: AsyncIOMotorDatabase =
         )
         
         return {'success': True, 'sale': sale.dict()}
+    except HTTPException:
+        raise
     except Exception as e:
         logger.error(f"Error creating fuel sale: {e}")
         raise HTTPException(status_code=500, detail=str(e))
