@@ -333,6 +333,59 @@ async def close_shift(close_data: ShiftClose, db: AsyncIOMotorDatabase = Depends
         sales = await db.fuel_sales.find({'shiftId': close_data.shiftId}, {'_id': 0}).to_list(1000)
         total_sales = sum(sale['totalAmount'] for sale in sales)
         total_liters = sum(sale['quantity'] for sale in sales)
+        total_tax = sum(sale.get('taxAmount', 0) for sale in sales)
+        
+        # تقرير حسب نوع الوقود
+        sales_by_fuel = {}
+        for sale in sales:
+            fuel_id = sale['fuelTypeId']
+            if fuel_id not in sales_by_fuel:
+                fuel_type = await db.fuel_types.find_one({'id': fuel_id}, {'_id': 0})
+                sales_by_fuel[fuel_id] = {
+                    'fuelTypeName': fuel_type['name'] if fuel_type else 'Unknown',
+                    'totalQuantity': 0,
+                    'totalAmount': 0,
+                    'salesCount': 0
+                }
+            sales_by_fuel[fuel_id]['totalQuantity'] += sale['quantity']
+            sales_by_fuel[fuel_id]['totalAmount'] += sale['totalAmount']
+            sales_by_fuel[fuel_id]['salesCount'] += 1
+        
+        # تقرير حسب طريقة الدفع
+        sales_by_payment = {
+            'cash': {'amount': 0, 'count': 0},
+            'card': {'amount': 0, 'count': 0},
+            'credit': {'amount': 0, 'count': 0}
+        }
+        for sale in sales:
+            payment_method = sale.get('paymentMethod', 'cash')
+            sales_by_payment[payment_method]['amount'] += sale['totalAmount']
+            sales_by_payment[payment_method]['count'] += 1
+        
+        # تقرير العملاء الآجل
+        credit_customers = {}
+        for sale in sales:
+            if sale.get('paymentMethod') == 'credit' and sale.get('customerId'):
+                customer_id = sale['customerId']
+                if customer_id not in credit_customers:
+                    credit_customers[customer_id] = {
+                        'customerName': sale.get('customerName', 'Unknown'),
+                        'totalAmount': 0,
+                        'salesCount': 0
+                    }
+                credit_customers[customer_id]['totalAmount'] += sale['totalAmount']
+                credit_customers[customer_id]['salesCount'] += 1
+        
+        # إنشاء التقرير المفصل
+        detailed_report = {
+            'totalSales': total_sales,
+            'totalLiters': total_liters,
+            'totalTax': total_tax,
+            'salesByFuelType': list(sales_by_fuel.values()),
+            'salesByPaymentMethod': sales_by_payment,
+            'creditCustomers': list(credit_customers.values()),
+            'totalSalesCount': len(sales)
+        }
         
         await db.fuel_shifts.update_one(
             {'id': close_data.shiftId},
@@ -344,15 +397,15 @@ async def close_shift(close_data: ShiftClose, db: AsyncIOMotorDatabase = Depends
                     'closingReadings': close_data.closingReadings,
                     'closingCash': close_data.closingCash,
                     'totalSales': total_sales,
-                    'totalLiters': total_liters
+                    'totalLiters': total_liters,
+                    'detailedReport': detailed_report
                 }
             }
         )
         
         return {
             'success': True,
-            'totalSales': total_sales,
-            'totalLiters': total_liters
+            'report': detailed_report
         }
     except HTTPException:
         raise
