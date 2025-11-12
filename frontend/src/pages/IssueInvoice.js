@@ -632,6 +632,15 @@ const IssueInvoice = () => {
           </CardContent>
         </Card>
       </div>
+
+      {/* معاينة الطباعة */}
+      {showPrintPreview && lastInvoice && (
+        <PrintableInvoice
+          invoiceData={lastInvoice}
+          qrCodeUrl={qrCodeUrl}
+          onClose={() => setShowPrintPreview(false)}
+        />
+      )}
     </div>
   );
 };
