@@ -24,6 +24,9 @@ class Customer(BaseModel):
     name: str
     email: EmailStr
     phone: str
+    customerType: str = 'cash'  # 'cash' or 'credit'
+    creditLimit: float = 0.0  # للعملاء الآجل فقط
+    currentBalance: float = 0.0  # المبلغ المستحق على العميل
     balance: float = 0.0
     status: str = 'active'
     createdAt: datetime = Field(default_factory=datetime.utcnow)
@@ -32,6 +35,9 @@ class CustomerCreate(BaseModel):
     name: str
     email: EmailStr
     phone: str
+    customerType: str = 'cash'
+    creditLimit: float = 0.0
+    currentBalance: float = 0.0
     balance: float = 0.0
     status: str = 'active'
 
@@ -39,6 +45,9 @@ class CustomerUpdate(BaseModel):
     name: Optional[str] = None
     email: Optional[EmailStr] = None
     phone: Optional[str] = None
+    customerType: Optional[str] = None
+    creditLimit: Optional[float] = None
+    currentBalance: Optional[float] = None
     balance: Optional[float] = None
     status: Optional[str] = None
 
