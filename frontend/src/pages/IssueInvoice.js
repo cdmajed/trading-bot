@@ -35,6 +35,8 @@ const IssueInvoice = () => {
 
   const [selectedCustomer, setSelectedCustomer] = useState(null);
   const [qrCodeUrl, setQrCodeUrl] = useState('');
+  const [showPrintPreview, setShowPrintPreview] = useState(false);
+  const [lastInvoice, setLastInvoice] = useState(null);
 
   useEffect(() => {
     loadData();
