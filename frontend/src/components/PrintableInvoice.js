@@ -155,7 +155,12 @@ const PrintableInvoice = ({ invoiceData, qrCodeUrl, onClose }) => {
           </div>
 
           {/* محتوى الفاتورة القابل للطباعة */}
-          <div ref={printRef} className="printable-invoice p-8 bg-white" style={{ fontFamily: 'Arial, sans-serif' }}>
+          <div ref={printRef} className="printable-invoice bg-white" style={{ 
+            fontFamily: 'Arial, sans-serif',
+            padding: printType === 'thermal' ? '10px' : '32px',
+            maxWidth: printType === 'thermal' ? '80mm' : '100%',
+            margin: '0 auto'
+          }}>
             {/* الرأس */}
             <div className="border-b-4 border-blue-600 pb-6 mb-6">
               <div className="flex justify-between items-start">
