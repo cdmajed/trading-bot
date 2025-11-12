@@ -175,13 +175,29 @@ const IssueInvoice = () => {
 
       const saleData = response.data.sale;
       
+      // إضافة معلومات إضافية للفاتورة
+      const fullInvoiceData = {
+        ...saleData,
+        fuelTypeName: fuelTypes.find(ft => ft.id === invoiceData.fuelTypeId)?.name || '',
+        pricePerLiter: invoiceData.pricePerLiter,
+        quantity: invoiceData.quantity,
+        customerName: invoiceData.customerName,
+        vehicleNumber: invoiceData.vehicleNumber
+      };
+      
       // إنشاء QR Code للفاتورة
       await generateQRCode(saleData.saleNumber, saleData.totalAmount);
+      
+      // حفظ الفاتورة الأخيرة
+      setLastInvoice(fullInvoiceData);
       
       toast({
         title: language === 'ar' ? 'نجح' : 'Success',
         description: language === 'ar' ? `تم إصدار الفاتورة ${saleData.saleNumber} بنجاح` : `Invoice ${saleData.saleNumber} issued successfully`
       });
+      
+      // فتح معاينة الطباعة
+      setShowPrintPreview(true);
 
       // إعادة تعيين النموذج
       setInvoiceData({
