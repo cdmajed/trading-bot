@@ -13,6 +13,9 @@ const AddCustomerDialog = ({ open, onOpenChange, onSuccess }) => {
     name: '',
     email: '',
     phone: '',
+    customerType: 'cash',
+    creditLimit: 0,
+    currentBalance: 0,
     balance: 0,
     status: 'active'
   });
