@@ -77,6 +77,16 @@ function App() {
               }
             />
             <Route
+              path="/customers/:customerId/report"
+              element={
+                <ProtectedRoute>
+                  <MainLayout>
+                    <CustomerCreditReport />
+                  </MainLayout>
+                </ProtectedRoute>
+              }
+            />
+            <Route
               path="/suppliers"
               element={
                 <ProtectedRoute>
