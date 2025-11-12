@@ -35,46 +35,67 @@ const PrintableInvoice = ({ invoiceData, qrCodeUrl, onClose }) => {
       {/* CSS للطباعة */}
       <style>{`
         @media print {
-          /* إخفاء كل شيء */
+          /* إخفاء كل شيء عدا الفاتورة */
           body * {
             visibility: hidden !important;
           }
           
-          /* إظهار الفاتورة فقط */
           .printable-invoice,
           .printable-invoice * {
             visibility: visible !important;
           }
           
-          /* وضع الفاتورة في الأعلى */
           .printable-invoice {
             position: absolute !important;
             left: 0 !important;
             top: 0 !important;
             width: 100% !important;
             margin: 0 !important;
-            padding: 15mm !important;
+            padding: ${printType === 'thermal' ? '5mm' : '15mm'} !important;
+            background: white !important;
           }
           
-          /* إخفاء أزرار التحكم */
           .no-print {
             display: none !important;
           }
           
-          /* تحسين الطباعة */
-          table {
+          /* منع تقسيم المحتوى */
+          table, tr, td, th {
             page-break-inside: avoid !important;
           }
           
-          tr {
-            page-break-inside: avoid !important;
+          /* إخفاء overflow */
+          body {
+            overflow: visible !important;
           }
         }
         
         @page {
-          size: A4 portrait;
-          margin: 0;
+          size: ${printType === 'thermal' ? '80mm auto' : 'A4 portrait'};
+          margin: ${printType === 'thermal' ? '0' : '0'};
         }
+        
+        /* تنسيق خاص للطباعة الحرارية */
+        ${printType === 'thermal' ? `
+          @media print {
+            .printable-invoice {
+              max-width: 80mm !important;
+              font-size: 11px !important;
+            }
+            
+            .thermal-hide {
+              display: none !important;
+            }
+            
+            h1, h2 {
+              font-size: 16px !important;
+            }
+            
+            table {
+              font-size: 10px !important;
+            }
+          }
+        ` : ''}
       `}</style>
 
       {/* خلفية الشاشة */}
