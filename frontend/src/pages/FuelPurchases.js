@@ -71,6 +71,27 @@ const FuelPurchases = () => {
     });
   };
 
+  const handleDelete = async (purchaseId) => {
+    if (!window.confirm(language === 'ar' ? 'هل أنت متأكد من حذف عملية الشراء هذه؟ سيتم تحديث مستوى الخزان.' : 'Are you sure you want to delete this purchase? Tank level will be updated.')) {
+      return;
+    }
+    
+    try {
+      await axios.delete(`${BACKEND_URL}/api/fuel/purchases/${purchaseId}`);
+      toast({
+        title: language === 'ar' ? 'نجح' : 'Success',
+        description: language === 'ar' ? 'تم حذف عملية الشراء بنجاح' : 'Purchase deleted successfully'
+      });
+      loadData();
+    } catch (error) {
+      toast({
+        title: language === 'ar' ? 'خطأ' : 'Error',
+        description: error.response?.data?.detail || (language === 'ar' ? 'فشل حذف عملية الشراء' : 'Failed to delete purchase'),
+        variant: 'destructive'
+      });
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
