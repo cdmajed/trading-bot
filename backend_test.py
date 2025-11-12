@@ -277,6 +277,38 @@ class FuelStationTester:
         except Exception as e:
             self.log_result("Tank Delete (With Pumps)", False, f"Error testing tank deletion: {str(e)}")
     
+    def test_tank_delete_without_pumps(self, existing_data):
+        """Test tank deletion when tank is not linked to pumps (should succeed)"""
+        try:
+            # Create a new tank for deletion testing
+            new_tank_data = {
+                "name": "خزان للحذف",
+                "fuelTypeId": "fuel1",  # Assuming this exists
+                "capacity": 10000,
+                "currentLevel": 5000,
+                "minLevel": 1000,
+                "status": "active"
+            }
+            
+            create_response = self.session.post(f"{FUEL_API_BASE}/tanks", json=new_tank_data)
+            
+            if create_response.status_code == 200:
+                created_tank = create_response.json().get('tank')
+                tank_id = created_tank['id']
+                
+                # Now delete this tank (should succeed as it has no linked pumps)
+                delete_response = self.session.delete(f"{FUEL_API_BASE}/tanks/{tank_id}")
+                
+                if delete_response.status_code == 200:
+                    self.log_result("Tank Delete (No Pumps)", True, "Successfully deleted tank with no linked pumps")
+                else:
+                    self.log_result("Tank Delete (No Pumps)", False, f"Failed to delete tank: {delete_response.status_code}")
+            else:
+                self.log_result("Tank Delete (No Pumps)", False, "Could not create test tank for deletion")
+                
+        except Exception as e:
+            self.log_result("Tank Delete (No Pumps)", False, f"Error testing tank deletion: {str(e)}")
+    
     def test_purchase_delete_and_tank_level(self, existing_data):
         """Test purchase deletion and tank level update"""
         purchases = existing_data['purchases']
