@@ -15,7 +15,7 @@ FUEL_API_BASE = f"{BASE_URL}/fuel"
 
 # Test credentials
 TEST_USERNAME = "admin"
-TEST_PASSWORD = "adminpassword"
+TEST_PASSWORD = "admin123"
 
 class FuelStationTester:
     def __init__(self):
