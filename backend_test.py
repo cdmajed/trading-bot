@@ -48,7 +48,7 @@ class FuelStationTester:
             
             if response.status_code == 200:
                 data = response.json()
-                self.auth_token = data.get('access_token')
+                self.auth_token = data.get('token')
                 self.session.headers.update({'Authorization': f'Bearer {self.auth_token}'})
                 self.log_result("Authentication", True, "Successfully authenticated")
                 return True
