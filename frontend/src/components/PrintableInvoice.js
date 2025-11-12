@@ -26,30 +26,44 @@ const PrintableInvoice = ({ invoiceData, qrCodeUrl, onClose }) => {
       {/* CSS للطباعة */}
       <style>{`
         @media print {
+          /* إخفاء كل شيء */
           body * {
-            visibility: hidden;
+            visibility: hidden !important;
           }
-          .printable-invoice, .printable-invoice * {
-            visibility: visible;
+          
+          /* إظهار الفاتورة فقط */
+          .printable-invoice,
+          .printable-invoice * {
+            visibility: visible !important;
           }
+          
+          /* وضع الفاتورة في الأعلى */
           .printable-invoice {
-            position: absolute;
-            left: 0;
-            top: 0;
-            width: 100%;
-            margin: 0;
-            padding: 20mm;
+            position: absolute !important;
+            left: 0 !important;
+            top: 0 !important;
+            width: 100% !important;
+            margin: 0 !important;
+            padding: 15mm !important;
           }
+          
+          /* إخفاء أزرار التحكم */
           .no-print {
             display: none !important;
           }
-          .page-break {
-            page-break-after: always;
+          
+          /* تحسين الطباعة */
+          table {
+            page-break-inside: avoid !important;
+          }
+          
+          tr {
+            page-break-inside: avoid !important;
           }
         }
         
         @page {
-          size: A4;
+          size: A4 portrait;
           margin: 0;
         }
       `}</style>
