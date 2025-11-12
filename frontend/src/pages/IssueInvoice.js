@@ -436,11 +436,15 @@ const IssueInvoice = () => {
         </Card>
 
         {/* معاينة الفاتورة */}
-        <Card>
-          <CardHeader>
-            <CardTitle>{language === 'ar' ? 'معاينة الفاتورة' : 'Invoice Preview'}</CardTitle>
+        <Card className="border-2">
+          <CardHeader className="bg-gradient-to-r from-blue-600 to-blue-800 text-white">
+            <div className="flex items-center justify-between">
+              <CardTitle className="text-2xl">{language === 'ar' ? 'فاتورة ضريبية' : 'Tax Invoice'}</CardTitle>
+              <FileText size={32} />
+            </div>
+            <p className="text-sm opacity-90 mt-1">{language === 'ar' ? 'نظام Doos المحاسبي' : 'Doos Accounting System'}</p>
           </CardHeader>
-          <CardContent className="space-y-4">
+          <CardContent className="space-y-4 pt-6">
             {/* نوع الدفع */}
             <div className="flex justify-between items-center p-3 bg-gray-50 rounded">
               <span className="font-semibold">{language === 'ar' ? 'نوع الدفع:' : 'Payment Method:'}</span>
