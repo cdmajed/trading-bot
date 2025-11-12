@@ -21,6 +21,7 @@ import FuelStation from "./pages/FuelStation";
 import FuelPumps from "./pages/FuelPumps";
 import FuelSales from "./pages/FuelSales";
 import FuelPurchases from "./pages/FuelPurchases";
+import FuelShifts from "./pages/FuelShifts";
 import Sidebar from "./components/layout/Sidebar";
 import Header from "./components/layout/Header";
 import { Toaster } from "./components/ui/toaster";
