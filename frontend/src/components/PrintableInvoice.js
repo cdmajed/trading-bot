@@ -4,24 +4,20 @@ import { useLanguage } from '../contexts/LanguageContext';
 const PrintableInvoice = ({ invoiceData, qrCodeUrl, onClose }) => {
   const { language } = useLanguage();
   const printRef = useRef();
+  const [printType, setPrintType] = useState('a4'); // 'a4' or 'thermal'
 
   const handlePrint = () => {
-    console.log('Print button clicked');
+    console.log('Print button clicked, type:', printType);
     
-    // طريقة 1: استخدام window.print مباشرة
-    if (window.print) {
-      try {
-        setTimeout(() => {
-          console.log('Calling window.print()');
-          window.print();
-        }, 300);
-      } catch (error) {
-        console.error('Print error:', error);
-        alert(language === 'ar' ? 'حدث خطأ أثناء الطباعة. جرب Ctrl+P' : 'Print error. Try Ctrl+P');
-      }
-    } else {
-      // طريقة بديلة
-      alert(language === 'ar' ? 'استخدم Ctrl+P أو Cmd+P للطباعة' : 'Use Ctrl+P or Cmd+P to print');
+    try {
+      // إعداد الطباعة
+      setTimeout(() => {
+        console.log('Opening print dialog...');
+        window.print();
+      }, 500);
+    } catch (error) {
+      console.error('Print error:', error);
+      alert(language === 'ar' ? 'حدث خطأ أثناء الطباعة' : 'Print error occurred');
     }
   };
 
