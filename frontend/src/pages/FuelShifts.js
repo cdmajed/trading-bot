@@ -376,10 +376,10 @@ const FuelShifts = () => {
                     {shift.endDate && ` - ${shift.endDate} ${shift.endTime}`}
                   </TableCell>
                   <TableCell className="text-green-600 font-bold">
-                    {shift.totalSales?.toFixed(2) || '0.00'} {language === 'ar' ? 'ر.س' : 'SAR'}
+                    {shift.totalSales?.toFixed(3) || '0.00'} {language === 'ar' ? 'ر.س' : 'SAR'}
                   </TableCell>
                   <TableCell className="text-blue-600 font-bold">
-                    {shift.totalLiters?.toFixed(2) || '0.00'}
+                    {shift.totalLiters?.toFixed(3) || '0.00'}
                   </TableCell>
                   <TableCell>
                     <Badge variant={shift.status === 'open' ? 'default' : 'secondary'}>

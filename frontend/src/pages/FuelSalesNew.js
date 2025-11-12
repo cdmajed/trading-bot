@@ -347,7 +347,7 @@ const FuelSalesNew = () => {
                   <TableRow key={reading.pumpId}>
                     <TableCell className="font-bold">{reading.pumpNumber}</TableCell>
                     <TableCell>{reading.fuelTypeName}</TableCell>
-                    <TableCell className="text-blue-600 font-mono">{reading.openingReading.toFixed(2)}</TableCell>
+                    <TableCell className="text-blue-600 font-mono">{reading.openingReading.toFixed(3)}</TableCell>
                     <TableCell>
                       <Input
                         type="number"
@@ -357,7 +357,7 @@ const FuelSalesNew = () => {
                         className="w-32 font-mono"
                       />
                     </TableCell>
-                    <TableCell className="text-green-600 font-bold">{reading.quantity.toFixed(2)}</TableCell>
+                    <TableCell className="text-green-600 font-bold">{reading.quantity.toFixed(3)}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>
@@ -391,10 +391,10 @@ const FuelSalesNew = () => {
                 {fuelSummary.map(item => (
                   <TableRow key={item.fuelTypeId}>
                     <TableCell className="font-bold">{item.fuelTypeName}</TableCell>
-                    <TableCell className="text-blue-600 font-bold">{item.totalQuantity.toFixed(2)}</TableCell>
-                    <TableCell className="font-mono">{item.pricePerLiter.toFixed(2)}</TableCell>
+                    <TableCell className="text-blue-600 font-bold">{item.totalQuantity.toFixed(3)}</TableCell>
+                    <TableCell className="font-mono">{item.pricePerLiter.toFixed(3)}</TableCell>
                     <TableCell className="text-green-600 font-bold text-lg">
-                      {item.totalAmount.toFixed(2)} {language === 'ar' ? 'ر.س' : 'SAR'}
+                      {item.totalAmount.toFixed(3)} {language === 'ar' ? 'ر.س' : 'SAR'}
                     </TableCell>
                   </TableRow>
                 ))}
@@ -403,7 +403,7 @@ const FuelSalesNew = () => {
                     {language === 'ar' ? 'الإجمالي الكلي' : 'Grand Total'}
                   </TableCell>
                   <TableCell className="text-green-600 font-bold text-xl">
-                    {getTotalAmount().toFixed(2)} {language === 'ar' ? 'ر.س' : 'SAR'}
+                    {getTotalAmount().toFixed(3)} {language === 'ar' ? 'ر.س' : 'SAR'}
                   </TableCell>
                 </TableRow>
               </TableBody>
@@ -433,7 +433,7 @@ const FuelSalesNew = () => {
                 <div className="flex justify-between items-center">
                   <span className="text-lg font-semibold">{language === 'ar' ? 'الإجمالي المطلوب:' : 'Total Required:'}</span>
                   <span className="text-2xl font-bold text-blue-600">
-                    {getTotalAmount().toFixed(2)} {language === 'ar' ? 'ر.س' : 'SAR'}
+                    {getTotalAmount().toFixed(3)} {language === 'ar' ? 'ر.س' : 'SAR'}
                   </span>
                 </div>
               </div>
@@ -534,7 +534,7 @@ const FuelSalesNew = () => {
                     <div className="flex justify-between">
                       <span className="font-semibold">{language === 'ar' ? 'إجمالي الآجل:' : 'Total Credit:'}</span>
                       <span className="font-bold text-orange-600">
-                        {creditCustomers.reduce((sum, c) => sum + c.amount, 0).toFixed(2)} {language === 'ar' ? 'ر.س' : 'SAR'}
+                        {creditCustomers.reduce((sum, c) => sum + c.amount, 0).toFixed(3)} {language === 'ar' ? 'ر.س' : 'SAR'}
                       </span>
                     </div>
                   </div>
@@ -545,29 +545,29 @@ const FuelSalesNew = () => {
               <div className="bg-gray-50 p-4 rounded-lg space-y-2">
                 <div className="flex justify-between text-sm">
                   <span>{language === 'ar' ? 'النقد:' : 'Cash:'}</span>
-                  <span className="font-bold">{payments.cash.toFixed(2)}</span>
+                  <span className="font-bold">{payments.cash.toFixed(3)}</span>
                 </div>
                 <div className="flex justify-between text-sm">
                   <span>{language === 'ar' ? 'الشبكة:' : 'Card:'}</span>
-                  <span className="font-bold">{payments.card.toFixed(2)}</span>
+                  <span className="font-bold">{payments.card.toFixed(3)}</span>
                 </div>
                 <div className="flex justify-between text-sm">
                   <span>{language === 'ar' ? 'الآجل:' : 'Credit:'}</span>
                   <span className="font-bold">
-                    {creditCustomers.reduce((sum, c) => sum + c.amount, 0).toFixed(2)}
+                    {creditCustomers.reduce((sum, c) => sum + c.amount, 0).toFixed(3)}
                   </span>
                 </div>
                 <hr className="my-2" />
                 <div className="flex justify-between text-lg font-bold">
                   <span>{language === 'ar' ? 'إجمالي المدفوعات:' : 'Total Payments:'}</span>
                   <span className={getTotalPayments() === getTotalAmount() ? 'text-green-600' : 'text-red-600'}>
-                    {getTotalPayments().toFixed(2)} {language === 'ar' ? 'ر.س' : 'SAR'}
+                    {getTotalPayments().toFixed(3)} {language === 'ar' ? 'ر.س' : 'SAR'}
                   </span>
                 </div>
                 <div className="flex justify-between text-sm">
                   <span>{language === 'ar' ? 'الفرق:' : 'Difference:'}</span>
                   <span className={Math.abs(getTotalAmount() - getTotalPayments()) < 0.01 ? 'text-green-600' : 'text-red-600'}>
-                    {(getTotalAmount() - getTotalPayments()).toFixed(2)}
+                    {(getTotalAmount() - getTotalPayments()).toFixed(3)}
                   </span>
                 </div>
               </div>

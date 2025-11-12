@@ -83,7 +83,7 @@ const FuelStation = () => {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-gray-600">{language === 'ar' ? 'مبيعات اليوم' : 'Today Sales'}</p>
-                <p className="text-2xl font-bold text-green-600">{stats.todaySales.toFixed(2)} {language === 'ar' ? 'ر.س' : 'SAR'}</p>
+                <p className="text-2xl font-bold text-green-600">{stats.todaySales.toFixed(3)} {language === 'ar' ? 'ر.س' : 'SAR'}</p>
               </div>
               <TrendingUp className="text-green-600" size={32} />
             </div>
@@ -95,7 +95,7 @@ const FuelStation = () => {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-gray-600">{language === 'ar' ? 'اللترات المباعة' : 'Liters Sold'}</p>
-                <p className="text-2xl font-bold text-blue-600">{stats.todayLiters.toFixed(2)} {language === 'ar' ? 'لتر' : 'L'}</p>
+                <p className="text-2xl font-bold text-blue-600">{stats.todayLiters.toFixed(3)} {language === 'ar' ? 'لتر' : 'L'}</p>
               </div>
               <Droplet className="text-blue-600" size={32} />
             </div>

@@ -210,7 +210,7 @@ const FuelSales = () => {
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <div className="space-y-2">
                   <Label>{language === 'ar' ? 'عداد الافتتاح' : 'Opening Reading'}</Label>
-                  <Input value={sale.openingReading.toFixed(2)} disabled className="font-mono" />
+                  <Input value={sale.openingReading.toFixed(3)} disabled className="font-mono" />
                 </div>
                 <div className="space-y-2">
                   <Label className="text-green-600 font-bold">{language === 'ar' ? 'عداد الإغلاق ✍️' : 'Closing Reading ✍️'}</Label>
@@ -224,11 +224,11 @@ const FuelSales = () => {
                 </div>
                 <div className="space-y-2">
                   <Label>{language === 'ar' ? 'اللترات المباعة' : 'Liters Sold'}</Label>
-                  <Input value={sale.liters.toFixed(2)} disabled className="font-mono bg-blue-50 text-blue-600 font-bold" />
+                  <Input value={sale.liters.toFixed(3)} disabled className="font-mono bg-blue-50 text-blue-600 font-bold" />
                 </div>
                 <div className="space-y-2">
                   <Label>{language === 'ar' ? 'المبلغ الإجمالي' : 'Total Amount'}</Label>
-                  <Input value={sale.totalAmount.toFixed(2)} disabled className="font-mono bg-green-50 text-green-600 font-bold" />
+                  <Input value={sale.totalAmount.toFixed(3)} disabled className="font-mono bg-green-50 text-green-600 font-bold" />
                 </div>
               </div>
               
@@ -237,7 +237,7 @@ const FuelSales = () => {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className="space-y-2">
                     <Label>{language === 'ar' ? '💵 نقد (تلقائي)' : '💵 Cash (Auto)'}</Label>
-                    <Input value={sale.cashAmount.toFixed(2)} disabled className="font-mono bg-yellow-50" />
+                    <Input value={sale.cashAmount.toFixed(3)} disabled className="font-mono bg-yellow-50" />
                   </div>
                   <div className="space-y-2">
                     <Label>{language === 'ar' ? '💳 شبكة' : '💳 Card'}</Label>
@@ -292,23 +292,23 @@ const FuelSales = () => {
           <div className="grid grid-cols-2 md:grid-cols-5 gap-4 text-center">
             <div>
               <p className="text-sm text-gray-600">{language === 'ar' ? 'إجمالي اللترات' : 'Total Liters'}</p>
-              <p className="text-2xl font-bold text-blue-600">{totals.totalLiters.toFixed(2)}</p>
+              <p className="text-2xl font-bold text-blue-600">{totals.totalLiters.toFixed(3)}</p>
             </div>
             <div>
               <p className="text-sm text-gray-600">{language === 'ar' ? 'الإجمالي' : 'Total'}</p>
-              <p className="text-2xl font-bold text-green-600">{totals.totalAmount.toFixed(2)}</p>
+              <p className="text-2xl font-bold text-green-600">{totals.totalAmount.toFixed(3)}</p>
             </div>
             <div>
               <p className="text-sm text-gray-600">{language === 'ar' ? 'نقد' : 'Cash'}</p>
-              <p className="text-2xl font-bold text-yellow-600">{totals.totalCash.toFixed(2)}</p>
+              <p className="text-2xl font-bold text-yellow-600">{totals.totalCash.toFixed(3)}</p>
             </div>
             <div>
               <p className="text-sm text-gray-600">{language === 'ar' ? 'شبكة' : 'Card'}</p>
-              <p className="text-2xl font-bold text-purple-600">{totals.totalCard.toFixed(2)}</p>
+              <p className="text-2xl font-bold text-purple-600">{totals.totalCard.toFixed(3)}</p>
             </div>
             <div>
               <p className="text-sm text-gray-600">{language === 'ar' ? 'آجل' : 'Credit'}</p>
-              <p className="text-2xl font-bold text-red-600">{totals.totalCredit.toFixed(2)}</p>
+              <p className="text-2xl font-bold text-red-600">{totals.totalCredit.toFixed(3)}</p>
             </div>
           </div>
           <div className="mt-6 flex justify-center">

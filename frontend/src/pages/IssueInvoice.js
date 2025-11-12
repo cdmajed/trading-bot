@@ -108,8 +108,8 @@ const IssueInvoice = () => {
         { tag: 1, value: 'Doos System' }, // اسم البائع
         { tag: 2, value: '300000000000003' }, // رقم التسجيل الضريبي
         { tag: 3, value: new Date().toISOString() }, // التاريخ
-        { tag: 4, value: total.toFixed(2) }, // الإجمالي مع الضريبة
-        { tag: 5, value: calculateTotals().taxAmount.toFixed(2) } // قيمة الضريبة
+        { tag: 4, value: total.toFixed(3) }, // الإجمالي مع الضريبة
+        { tag: 5, value: calculateTotals().taxAmount.toFixed(3) } // قيمة الضريبة
       ];
       
       // تحويل إلى Base64 حسب معيار ZATCA
@@ -383,7 +383,7 @@ const IssueInvoice = () => {
                 <SelectContent>
                   {fuelTypes.map(ft => (
                     <SelectItem key={ft.id} value={ft.id}>
-                      {ft.name} - {(ft.sellingPrice || ft.price).toFixed(2)} {language === 'ar' ? 'ر.س/لتر' : 'SAR/L'}
+                      {ft.name} - {(ft.sellingPrice || ft.price).toFixed(3)} {language === 'ar' ? 'ر.س/لتر' : 'SAR/L'}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -505,12 +505,12 @@ const IssueInvoice = () => {
                 
                 <div className="flex justify-between bg-white p-2 rounded">
                   <span className="text-gray-600">{language === 'ar' ? 'الكمية:' : 'Quantity:'}</span>
-                  <span className="font-bold text-lg">{invoiceData.quantity.toFixed(2)} {language === 'ar' ? 'لتر' : 'L'}</span>
+                  <span className="font-bold text-lg">{invoiceData.quantity.toFixed(3)} {language === 'ar' ? 'لتر' : 'L'}</span>
                 </div>
 
                 <div className="flex justify-between bg-white p-2 rounded">
                   <span className="text-gray-600">{language === 'ar' ? 'السعر/لتر:' : 'Price/L:'}</span>
-                  <span className="font-mono font-bold">{invoiceData.pricePerLiter.toFixed(2)} {language === 'ar' ? 'ر.س' : 'SAR'}</span>
+                  <span className="font-mono font-bold">{invoiceData.pricePerLiter.toFixed(3)} {language === 'ar' ? 'ر.س' : 'SAR'}</span>
                 </div>
 
                 {invoiceData.vehicleNumber && (
@@ -530,7 +530,7 @@ const IssueInvoice = () => {
               
               <div className="flex justify-between text-lg bg-gray-100 p-2 rounded">
                 <span className="font-semibold">{language === 'ar' ? 'المجموع قبل الضريبة:' : 'Subtotal:'}</span>
-                <span className="font-mono font-bold">{totals.subtotal.toFixed(2)} {language === 'ar' ? 'ر.س' : 'SAR'}</span>
+                <span className="font-mono font-bold">{totals.subtotal.toFixed(3)} {language === 'ar' ? 'ر.س' : 'SAR'}</span>
               </div>
 
               {/* الضريبة - مميزة */}
@@ -545,7 +545,7 @@ const IssueInvoice = () => {
                     </span>
                   </div>
                   <span className="font-mono font-bold text-blue-900 text-lg">
-                    {totals.taxAmount.toFixed(2)} {language === 'ar' ? 'ر.س' : 'SAR'}
+                    {totals.taxAmount.toFixed(3)} {language === 'ar' ? 'ر.س' : 'SAR'}
                   </span>
                 </div>
                 <p className="text-xs text-blue-700 mt-1">
@@ -561,7 +561,7 @@ const IssueInvoice = () => {
                     <p className="text-2xl font-bold">{language === 'ar' ? 'شامل الضريبة' : 'Tax Inclusive'}</p>
                   </div>
                   <div className="text-left">
-                    <p className="text-3xl font-bold">{totals.total.toFixed(2)}</p>
+                    <p className="text-3xl font-bold">{totals.total.toFixed(3)}</p>
                     <p className="text-sm opacity-90">{language === 'ar' ? 'ريال سعودي' : 'SAR'}</p>
                   </div>
                 </div>

@@ -213,10 +213,10 @@ const CustomerCreditReport = () => {
                     <TableCell className="font-bold">{sale.saleNumber}</TableCell>
                     <TableCell>{sale.date} {sale.time}</TableCell>
                     <TableCell>{sale.fuelTypeName}</TableCell>
-                    <TableCell className="text-blue-600 font-bold">{sale.quantity.toFixed(2)}</TableCell>
-                    <TableCell className="font-mono">{sale.pricePerLiter.toFixed(2)}</TableCell>
+                    <TableCell className="text-blue-600 font-bold">{sale.quantity.toFixed(3)}</TableCell>
+                    <TableCell className="font-mono">{sale.pricePerLiter.toFixed(3)}</TableCell>
                     <TableCell className="text-green-600 font-bold">
-                      {sale.totalAmount.toFixed(2)} {language === 'ar' ? 'ر.س' : 'SAR'}
+                      {sale.totalAmount.toFixed(3)} {language === 'ar' ? 'ر.س' : 'SAR'}
                     </TableCell>
                     <TableCell>
                       <Badge variant="default">{sale.status === 'completed' ? (language === 'ar' ? 'مكتمل' : 'Completed') : sale.status}</Badge>

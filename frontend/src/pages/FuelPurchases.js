@@ -222,7 +222,7 @@ const FuelPurchases = () => {
                 <div className="space-y-2">
                   <Label>{language === 'ar' ? 'التكلفة الإجمالية' : 'Total Cost'}</Label>
                   <Input 
-                    value={formData.totalCost.toFixed(2)}
+                    value={formData.totalCost.toFixed(3)}
                     disabled
                     className="bg-green-50 text-green-600 font-bold"
                   />

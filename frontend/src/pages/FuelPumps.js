@@ -231,8 +231,8 @@ const FuelPumps = () => {
                   <TableCell>{pump.name}</TableCell>
                   <TableCell>{pump.fuelTypeName}</TableCell>
                   <TableCell>{pump.tankName}</TableCell>
-                  <TableCell className="text-blue-600 font-mono">{pump.currentReading.toFixed(2)}</TableCell>
-                  <TableCell className="text-green-600 font-mono">{pump.currentReading.toFixed(2)}</TableCell>
+                  <TableCell className="text-blue-600 font-mono">{pump.currentReading.toFixed(3)}</TableCell>
+                  <TableCell className="text-green-600 font-mono">{pump.currentReading.toFixed(3)}</TableCell>
                   <TableCell>
                     <Badge variant={pump.status === 'active' ? 'default' : 'secondary'}>
                       {pump.status === 'active' ? (language === 'ar' ? 'نشط' : 'Active') : (language === 'ar' ? 'معطل' : 'Inactive')}
