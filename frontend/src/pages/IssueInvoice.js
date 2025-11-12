@@ -494,22 +494,40 @@ const IssueInvoice = () => {
             </div>
 
             {/* الإجماليات */}
-            <div className="border-t pt-4 space-y-2">
-              <div className="flex justify-between">
-                <span>{language === 'ar' ? 'المجموع قبل الضريبة:' : 'Subtotal:'}</span>
-                <span className="font-mono">{totals.subtotal.toFixed(2)} {language === 'ar' ? 'ر.س' : 'SAR'}</span>
+            <div className="border-t pt-4 space-y-3">
+              <div className="flex justify-between text-lg">
+                <span className="font-semibold">{language === 'ar' ? 'المجموع قبل الضريبة:' : 'Subtotal (Before Tax):'}</span>
+                <span className="font-mono font-bold">{totals.subtotal.toFixed(2)} {language === 'ar' ? 'ر.س' : 'SAR'}</span>
               </div>
 
-              <div className="flex justify-between text-sm text-gray-600">
-                <span>{language === 'ar' ? 'ضريبة القيمة المضافة (15%):' : 'VAT (15%):'}</span>
-                <span className="font-mono">{totals.taxAmount.toFixed(2)} {language === 'ar' ? 'ر.س' : 'SAR'}</span>
+              <div className="bg-blue-50 p-3 rounded-lg">
+                <div className="flex justify-between items-center">
+                  <div>
+                    <span className="font-semibold text-blue-900">{language === 'ar' ? 'ضريبة القيمة المضافة:' : 'VAT:'}</span>
+                    <span className="text-sm text-blue-700 mr-2">({totals.taxRate}%)</span>
+                  </div>
+                  <span className="font-mono font-bold text-blue-900">{totals.taxAmount.toFixed(2)} {language === 'ar' ? 'ر.س' : 'SAR'}</span>
+                </div>
               </div>
 
-              <div className="flex justify-between text-lg font-bold border-t pt-2">
-                <span>{language === 'ar' ? 'الإجمالي:' : 'Total:'}</span>
-                <span className="text-green-600 text-xl">{totals.total.toFixed(2)} {language === 'ar' ? 'ر.س' : 'SAR'}</span>
+              <div className="flex justify-between text-xl font-bold border-t-2 border-green-600 pt-3">
+                <span>{language === 'ar' ? 'الإجمالي النهائي:' : 'Total Amount:'}</span>
+                <span className="text-green-600 text-2xl">{totals.total.toFixed(2)} {language === 'ar' ? 'ر.س' : 'SAR'}</span>
               </div>
             </div>
+
+            {/* QR Code */}
+            {qrCodeUrl && (
+              <div className="border-t pt-4">
+                <div className="flex flex-col items-center gap-2">
+                  <Label className="text-sm text-gray-600">{language === 'ar' ? 'رمز الاستجابة السريع (QR)' : 'QR Code'}</Label>
+                  <img src={qrCodeUrl} alt="QR Code" className="w-32 h-32 border-2 border-gray-300 rounded" />
+                  <p className="text-xs text-gray-500 text-center">
+                    {language === 'ar' ? 'متوافق مع متطلبات هيئة الزكاة والضريبة' : 'ZATCA Compliant'}
+                  </p>
+                </div>
+              </div>
+            )}
 
             {/* أزرار الإجراءات */}
             <div className="flex gap-2 pt-4">
