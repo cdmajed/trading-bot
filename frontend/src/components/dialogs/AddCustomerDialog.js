@@ -31,7 +31,7 @@ const AddCustomerDialog = ({ open, onOpenChange, onSuccess }) => {
         title: language === 'ar' ? 'نجح' : 'Success',
         description: language === 'ar' ? 'تم إضافة العميل بنجاح' : 'Customer added successfully'
       });
-      setFormData({ name: '', email: '', phone: '', balance: 0, status: 'active' });
+      setFormData({ name: '', email: '', phone: '', customerType: 'cash', creditLimit: 0, currentBalance: 0, balance: 0, status: 'active' });
       onOpenChange(false);
       if (onSuccess) onSuccess();
     } catch (error) {
