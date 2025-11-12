@@ -108,7 +108,9 @@ const Customers = () => {
                 <TableHead>{t('customerName')}</TableHead>
                 <TableHead>{t('email')}</TableHead>
                 <TableHead>{t('phone')}</TableHead>
-                <TableHead>{t('balance')}</TableHead>
+                <TableHead>{language === 'ar' ? 'النوع' : 'Type'}</TableHead>
+                <TableHead>{language === 'ar' ? 'الحد الائتماني' : 'Credit Limit'}</TableHead>
+                <TableHead>{language === 'ar' ? 'الرصيد المستحق' : 'Balance Due'}</TableHead>
                 <TableHead>{t('status')}</TableHead>
                 <TableHead className="text-center">{t('actions')}</TableHead>
               </TableRow>
@@ -120,9 +122,23 @@ const Customers = () => {
                   <TableCell>{customer.email}</TableCell>
                   <TableCell>{customer.phone}</TableCell>
                   <TableCell>
-                    <span className={customer.balance >= 0 ? 'text-green-600 font-semibold' : 'text-red-600 font-semibold'}>
-                      {customer.balance.toLocaleString()} {language === 'ar' ? 'ريال' : 'SAR'}
-                    </span>
+                    <Badge variant={customer.customerType === 'credit' ? 'default' : 'secondary'}>
+                      {customer.customerType === 'credit' ? (language === 'ar' ? 'آجل' : 'Credit') : (language === 'ar' ? 'نقدي' : 'Cash')}
+                    </Badge>
+                  </TableCell>
+                  <TableCell>
+                    {customer.customerType === 'credit' ? (
+                      <span className="font-semibold">
+                        {(customer.creditLimit || 0).toLocaleString()} {language === 'ar' ? 'ريال' : 'SAR'}
+                      </span>
+                    ) : '-'}
+                  </TableCell>
+                  <TableCell>
+                    {customer.customerType === 'credit' ? (
+                      <span className={customer.currentBalance > (customer.creditLimit * 0.8) ? 'text-red-600 font-semibold' : 'text-orange-600 font-semibold'}>
+                        {(customer.currentBalance || 0).toLocaleString()} {language === 'ar' ? 'ريال' : 'SAR'}
+                      </span>
+                    ) : '-'}
                   </TableCell>
                   <TableCell>
                     <Badge variant={customer.status === 'active' ? 'default' : 'secondary'}>
