@@ -83,14 +83,31 @@ const AddCustomerDialog = ({ open, onOpenChange, onSuccess }) => {
               />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="balance">{t('balance')}</Label>
-              <Input
-                id="balance"
-                type="number"
-                value={formData.balance}
-                onChange={(e) => setFormData({ ...formData, balance: parseFloat(e.target.value) })}
-              />
+              <Label htmlFor="customerType">{language === 'ar' ? 'نوع العميل' : 'Customer Type'}</Label>
+              <select
+                id="customerType"
+                value={formData.customerType}
+                onChange={(e) => setFormData({ ...formData, customerType: e.target.value })}
+                className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+              >
+                <option value="cash">{language === 'ar' ? 'نقدي' : 'Cash'}</option>
+                <option value="credit">{language === 'ar' ? 'آجل' : 'Credit'}</option>
+              </select>
             </div>
+            {formData.customerType === 'credit' && (
+              <div className="grid gap-2">
+                <Label htmlFor="creditLimit">{language === 'ar' ? 'الحد الائتماني' : 'Credit Limit'}</Label>
+                <Input
+                  id="creditLimit"
+                  type="number"
+                  step="0.01"
+                  value={formData.creditLimit}
+                  onChange={(e) => setFormData({ ...formData, creditLimit: parseFloat(e.target.value) || 0 })}
+                  placeholder={language === 'ar' ? 'مثال: 10000' : 'Example: 10000'}
+                  required
+                />
+              </div>
+            )}
           </div>
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
