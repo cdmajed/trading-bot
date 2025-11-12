@@ -176,6 +176,7 @@ const FuelPumps = () => {
                 <TableHead>{language === 'ar' ? 'عداد الافتتاح' : 'Opening Reading'}</TableHead>
                 <TableHead>{language === 'ar' ? 'القراءة الحالية' : 'Current Reading'}</TableHead>
                 <TableHead>{language === 'ar' ? 'الحالة' : 'Status'}</TableHead>
+                <TableHead className="text-center">{language === 'ar' ? 'الإجراءات' : 'Actions'}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -191,6 +192,16 @@ const FuelPumps = () => {
                     <Badge variant={pump.status === 'active' ? 'default' : 'secondary'}>
                       {pump.status === 'active' ? (language === 'ar' ? 'نشط' : 'Active') : (language === 'ar' ? 'معطل' : 'Inactive')}
                     </Badge>
+                  </TableCell>
+                  <TableCell>
+                    <div className="flex gap-2 justify-center">
+                      <Button variant="ghost" size="sm" className="hover:bg-blue-50 hover:text-blue-600">
+                        <Edit size={16} />
+                      </Button>
+                      <Button variant="ghost" size="sm" className="hover:bg-red-50 hover:text-red-600">
+                        <Trash2 size={16} />
+                      </Button>
+                    </div>
                   </TableCell>
                 </TableRow>
               ))}
