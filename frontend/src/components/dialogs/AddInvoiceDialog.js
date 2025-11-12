@@ -217,7 +217,7 @@ const AddInvoiceDialog = ({ open, onOpenChange, onSuccess }) => {
             <div className="flex justify-between items-center pt-4 border-t">
               <span className="font-semibold">{t('total')}:</span>
               <span className="text-2xl font-bold text-[#1e5a8e]">
-                {calculateTotal().toFixed(2)} {language === 'ar' ? 'ريال' : 'SAR'}
+                {calculateTotal().toFixed(3)} {language === 'ar' ? 'ريال' : 'SAR'}
               </span>
             </div>
           </div>

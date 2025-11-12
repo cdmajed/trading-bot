@@ -176,11 +176,11 @@ const AddJournalEntryDialog = ({ open, onOpenChange, onSuccess }) => {
             <div className="flex justify-between items-center pt-4 border-t">
               <div className="space-y-1">
                 <div className="flex gap-4">
-                  <span className="font-semibold">{t('debit')}: {totalDebit.toFixed(2)}</span>
-                  <span className="font-semibold">{t('credit')}: {totalCredit.toFixed(2)}</span>
+                  <span className="font-semibold">{t('debit')}: {totalDebit.toFixed(3)}</span>
+                  <span className="font-semibold">{t('credit')}: {totalCredit.toFixed(3)}</span>
                 </div>
                 {difference > 0.01 && (
-                  <p className="text-red-600 text-sm">{language === 'ar' ? 'الفرق' : 'Difference'}: {difference.toFixed(2)}</p>
+                  <p className="text-red-600 text-sm">{language === 'ar' ? 'الفرق' : 'Difference'}: {difference.toFixed(3)}</p>
                 )}
               </div>
               {difference < 0.01 && (
