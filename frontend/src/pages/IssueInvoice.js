@@ -491,30 +491,35 @@ const IssueInvoice = () => {
             )}
 
             {/* تفاصيل المنتج */}
-            <div className="border-t pt-4 space-y-3">
-              <div className="flex justify-between">
-                <span className="text-gray-600">{language === 'ar' ? 'نوع الوقود:' : 'Fuel Type:'}</span>
-                <span className="font-bold">
-                  {fuelTypes.find(ft => ft.id === invoiceData.fuelTypeId)?.name || '-'}
-                </span>
-              </div>
-              
-              <div className="flex justify-between">
-                <span className="text-gray-600">{language === 'ar' ? 'الكمية:' : 'Quantity:'}</span>
-                <span className="font-bold">{invoiceData.quantity.toFixed(2)} {language === 'ar' ? 'لتر' : 'L'}</span>
-              </div>
-
-              <div className="flex justify-between">
-                <span className="text-gray-600">{language === 'ar' ? 'السعر/لتر:' : 'Price/L:'}</span>
-                <span className="font-mono">{invoiceData.pricePerLiter.toFixed(2)} {language === 'ar' ? 'ر.س' : 'SAR'}</span>
-              </div>
-
-              {invoiceData.vehicleNumber && (
+            <div className="border rounded-lg p-4 bg-gray-50">
+              <h3 className="font-bold text-sm text-gray-700 mb-3 border-b pb-2">
+                {language === 'ar' ? 'تفاصيل المنتج' : 'Product Details'}
+              </h3>
+              <div className="space-y-2.5">
                 <div className="flex justify-between">
-                  <span className="text-gray-600">{language === 'ar' ? 'رقم المركبة:' : 'Vehicle #:'}</span>
-                  <span className="font-bold">{invoiceData.vehicleNumber}</span>
+                  <span className="text-gray-600">{language === 'ar' ? 'نوع الوقود:' : 'Fuel Type:'}</span>
+                  <span className="font-bold text-blue-700">
+                    {fuelTypes.find(ft => ft.id === invoiceData.fuelTypeId)?.name || '-'}
+                  </span>
                 </div>
-              )}
+                
+                <div className="flex justify-between bg-white p-2 rounded">
+                  <span className="text-gray-600">{language === 'ar' ? 'الكمية:' : 'Quantity:'}</span>
+                  <span className="font-bold text-lg">{invoiceData.quantity.toFixed(2)} {language === 'ar' ? 'لتر' : 'L'}</span>
+                </div>
+
+                <div className="flex justify-between bg-white p-2 rounded">
+                  <span className="text-gray-600">{language === 'ar' ? 'السعر/لتر:' : 'Price/L:'}</span>
+                  <span className="font-mono font-bold">{invoiceData.pricePerLiter.toFixed(2)} {language === 'ar' ? 'ر.س' : 'SAR'}</span>
+                </div>
+
+                {invoiceData.vehicleNumber && (
+                  <div className="flex justify-between bg-yellow-50 p-2 rounded border border-yellow-200">
+                    <span className="text-gray-600">{language === 'ar' ? '🚗 رقم المركبة:' : '🚗 Vehicle #:'}</span>
+                    <span className="font-bold">{invoiceData.vehicleNumber}</span>
+                  </div>
+                )}
+              </div>
             </div>
 
             {/* الإجماليات */}
