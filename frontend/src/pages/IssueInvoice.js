@@ -616,12 +616,18 @@ const IssueInvoice = () => {
             <div className="flex gap-2 pt-4">
               <Button onClick={handleSaveInvoice} className="flex-1 bg-green-600">
                 <Save size={20} className="mr-2" />
-                {language === 'ar' ? 'حفظ الفاتورة' : 'Save Invoice'}
+                {language === 'ar' ? 'حفظ وطباعة' : 'Save & Print'}
               </Button>
-              <Button variant="outline" className="flex-1">
-                <Printer size={20} className="mr-2" />
-                {language === 'ar' ? 'طباعة' : 'Print'}
-              </Button>
+              {lastInvoice && (
+                <Button 
+                  variant="outline" 
+                  className="flex-1"
+                  onClick={() => setShowPrintPreview(true)}
+                >
+                  <Printer size={20} className="mr-2" />
+                  {language === 'ar' ? 'طباعة الأخيرة' : 'Print Last'}
+                </Button>
+              )}
             </div>
           </CardContent>
         </Card>
