@@ -95,8 +95,36 @@ const IssueInvoice = () => {
     return {
       subtotal: totalBeforeTax,
       taxAmount,
+      taxRate,
       total: subtotal
     };
+  };
+
+  // إنشاء QR Code
+  const generateQRCode = async (invoiceNumber, total) => {
+    try {
+      // تنسيق ZATCA (هيئة الزكاة والضريبة والجمارك)
+      const qrData = [
+        { tag: 1, value: 'Doos System' }, // اسم البائع
+        { tag: 2, value: '300000000000003' }, // رقم التسجيل الضريبي
+        { tag: 3, value: new Date().toISOString() }, // التاريخ
+        { tag: 4, value: total.toFixed(2) }, // الإجمالي مع الضريبة
+        { tag: 5, value: calculateTotals().taxAmount.toFixed(2) } // قيمة الضريبة
+      ];
+      
+      // تحويل إلى Base64 حسب معيار ZATCA
+      const tlvString = qrData.map(item => {
+        const tagHex = item.tag.toString(16).padStart(2, '0');
+        const valueBytes = new TextEncoder().encode(item.value);
+        const lengthHex = valueBytes.length.toString(16).padStart(2, '0');
+        return tagHex + lengthHex + item.value;
+      }).join('');
+      
+      const qrCodeDataUrl = await QRCode.toDataURL(tlvString);
+      setQrCodeUrl(qrCodeDataUrl);
+    } catch (error) {
+      console.error('Error generating QR code:', error);
+    }
   };
 
   // حفظ الفاتورة
