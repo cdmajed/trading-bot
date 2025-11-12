@@ -257,6 +257,16 @@ function App() {
                 </ProtectedRoute>
               }
             />
+            <Route
+              path="/fuel-station/issue-invoice"
+              element={
+                <ProtectedRoute>
+                  <MainLayout>
+                    <IssueInvoice />
+                  </MainLayout>
+                </ProtectedRoute>
+              }
+            />
             <Route path="/" element={<Navigate to="/login" />} />
           </Routes>
           <Toaster />
