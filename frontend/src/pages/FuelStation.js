@@ -134,6 +134,11 @@ const FuelStation = () => {
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <Link to="/fuel-station/shifts">
+              <Button className="w-full bg-purple-600">
+                {language === 'ar' ? 'إدارة الورديات' : 'Manage Shifts'}
+              </Button>
+            </Link>
             <Link to="/fuel-station/pumps">
               <Button className="w-full bg-[#1e5a8e]">
                 {language === 'ar' ? 'إدارة المضخات' : 'Manage Pumps'}
@@ -147,11 +152,6 @@ const FuelStation = () => {
             <Link to="/fuel-station/purchases">
               <Button className="w-full bg-blue-600">
                 {language === 'ar' ? 'مشتريات الوقود' : 'Fuel Purchases'}
-              </Button>
-            </Link>
-            <Link to="/fuel-station/reports">
-              <Button className="w-full bg-purple-600">
-                {language === 'ar' ? 'التقارير' : 'Reports'}
               </Button>
             </Link>
           </div>
