@@ -20,6 +20,7 @@ const FuelPumps = () => {
   const [fuelTypes, setFuelTypes] = useState([]);
   const [tanks, setTanks] = useState([]);
   const [showDialog, setShowDialog] = useState(false);
+  const [editingPump, setEditingPump] = useState(null);
   const [formData, setFormData] = useState({
     name: '',
     pumpNumber: '',
