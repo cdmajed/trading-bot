@@ -206,6 +206,16 @@ function App() {
               }
             />
             <Route
+              path="/fuel-station/tanks"
+              element={
+                <ProtectedRoute>
+                  <MainLayout>
+                    <FuelTanks />
+                  </MainLayout>
+                </ProtectedRoute>
+              }
+            />
+            <Route
               path="/fuel-station/sales"
               element={
                 <ProtectedRoute>
