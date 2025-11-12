@@ -33,6 +33,7 @@ const IssueInvoice = () => {
   });
 
   const [selectedCustomer, setSelectedCustomer] = useState(null);
+  const [qrCodeUrl, setQrCodeUrl] = useState('');
 
   useEffect(() => {
     loadData();
