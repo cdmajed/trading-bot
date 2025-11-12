@@ -278,18 +278,30 @@ const FuelPurchases = () => {
             <TableBody>
               {purchases.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={5} className="text-center text-gray-500">
+                  <TableCell colSpan={6} className="text-center text-gray-500">
                     {language === 'ar' ? 'لا توجد مشتريات مسجلة' : 'No purchases recorded'}
                   </TableCell>
                 </TableRow>
               ) : (
                 purchases.map((purchase, idx) => (
-                  <TableRow key={idx}>
+                  <TableRow key={purchase.id || idx}>
                     <TableCell>{purchase.date}</TableCell>
                     <TableCell>{purchase.tankName || purchase.tankId}</TableCell>
                     <TableCell className="text-blue-600 font-bold">{purchase.quantity} {language === 'ar' ? 'لتر' : 'L'}</TableCell>
                     <TableCell className="text-green-600 font-bold">{purchase.cost} {language === 'ar' ? 'ر.س' : 'SAR'}</TableCell>
                     <TableCell>{purchase.invoiceNumber || '-'}</TableCell>
+                    <TableCell>
+                      <div className="flex gap-2 justify-center">
+                        <Button 
+                          variant="ghost" 
+                          size="sm" 
+                          className="hover:bg-red-50 hover:text-red-600"
+                          onClick={() => handleDelete(purchase.id)}
+                        >
+                          <Trash2 size={16} />
+                        </Button>
+                      </div>
+                    </TableCell>
                   </TableRow>
                 ))
               )}
