@@ -99,7 +99,7 @@ async def refill_tank(refill: TankRefill, db: AsyncIOMotorDatabase = Depends(get
             'invoiceNumber': refill.invoiceNumber,
             'notes': refill.notes,
             'newLevel': new_level,
-            'date': datetime.utcnow().isoformat()
+            'date': datetime.utcnow().strftime('%Y-%m-%d')
         }
         await db.tank_refills.insert_one(refill_record)
         
@@ -108,6 +108,22 @@ async def refill_tank(refill: TankRefill, db: AsyncIOMotorDatabase = Depends(get
         raise
     except Exception as e:
         logger.error(f"Error refilling tank: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@router.get('/purchases', response_model=dict)
+async def get_purchases(db: AsyncIOMotorDatabase = Depends(get_db)):
+    try:
+        refills = await db.tank_refills.find({}, {'_id': 0}).sort('date', -1).to_list(100)
+        
+        # Enrich with tank info
+        for refill in refills:
+            tank = await db.fuel_tanks.find_one({'id': refill['tankId']}, {'_id': 0})
+            if tank:
+                refill['tankName'] = tank['name']
+        
+        return {'refills': refills}
+    except Exception as e:
+        logger.error(f"Error fetching purchases: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
 # ============ Pumps ============
