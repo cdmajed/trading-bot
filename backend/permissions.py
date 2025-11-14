@@ -166,6 +166,33 @@ ALL_PERMISSIONS = {
         "name_en": "View Financial Reports",
         "category": "reports"
     },
+    
+    # البنوك والمالية
+    FuelStationPermissions.MANAGE_BANK_ACCOUNTS: {
+        "name_ar": "إدارة الحسابات البنكية",
+        "name_en": "Manage Bank Accounts",
+        "category": "banking"
+    },
+    FuelStationPermissions.VIEW_BANK_ACCOUNTS: {
+        "name_ar": "عرض الحسابات البنكية",
+        "name_en": "View Bank Accounts",
+        "category": "banking"
+    },
+    FuelStationPermissions.TRANSFER_CARD_SALES: {
+        "name_ar": "ترحيل مبيعات الشبكة",
+        "name_en": "Transfer Card Sales",
+        "category": "banking"
+    },
+    FuelStationPermissions.VIEW_CASH_SUMMARY: {
+        "name_ar": "عرض ملخص الكاش",
+        "name_en": "View Cash Summary",
+        "category": "financial"
+    },
+    FuelStationPermissions.VIEW_CREDIT_SUMMARY: {
+        "name_ar": "عرض ملخص الآجل",
+        "name_en": "View Credit Summary",
+        "category": "financial"
+    },
 }
 
 
