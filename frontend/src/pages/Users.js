@@ -207,10 +207,10 @@ const Users = () => {
           <UsersIcon className="text-blue-600" size={32} />
           <div>
             <h1 className="text-2xl lg:text-3xl font-bold">
-              {language === 'ar' ? 'إدارة المستخدمين' : 'Users Management'}
+              {language === 'ar' ? 'إدارة الموظفين' : 'Employees Management'}
             </h1>
             <p className="text-sm text-gray-600 mt-1">
-              {language === 'ar' ? 'إدارة المستخدمين والصلاحيات' : 'Manage users and permissions'}
+              {language === 'ar' ? 'إدارة الموظفين والصلاحيات والمعلومات الوظيفية' : 'Manage employees, permissions and employment details'}
             </p>
           </div>
         </div>
