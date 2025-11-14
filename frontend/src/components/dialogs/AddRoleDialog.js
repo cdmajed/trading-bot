@@ -11,7 +11,7 @@ import { Shield } from 'lucide-react';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 
-const AddRoleDialog = ({ open, onOpenChange, onSuccess }) => {
+const AddRoleDialog = ({ open, onOpenChange, onSuccess, editingRole }) => {
   const { language } = useLanguage();
   const [formData, setFormData] = useState({
     name: '',
@@ -26,8 +26,30 @@ const AddRoleDialog = ({ open, onOpenChange, onSuccess }) => {
   useEffect(() => {
     if (open) {
       loadPermissions();
+      if (editingRole) {
+        setFormData({
+          name: editingRole.name,
+          nameEn: editingRole.nameEn,
+          description: editingRole.description,
+          status: editingRole.status
+        });
+        // تحويل الصلاحيات القديمة أو الجديدة إلى قائمة
+        if (Array.isArray(editingRole.permissions)) {
+          if (editingRole.permissions.length > 0 && typeof editingRole.permissions[0] === 'string') {
+            setSelectedPermissions(editingRole.permissions);
+          }
+        }
+      } else {
+        setFormData({
+          name: '',
+          nameEn: '',
+          description: '',
+          status: 'active'
+        });
+        setSelectedPermissions([]);
+      }
     }
-  }, [open]);
+  }, [open, editingRole]);
 
   const loadPermissions = async () => {
     try {
