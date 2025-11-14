@@ -136,46 +136,77 @@ const FuelStation = () => {
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            <Link to="/fuel-station/shifts">
-              <Button className="w-full bg-purple-600">
-                {language === 'ar' ? 'إدارة الورديات' : 'Manage Shifts'}
-              </Button>
-            </Link>
-            <Link to="/fuel-station/pumps">
-              <Button className="w-full bg-[#1e5a8e]">
-                {language === 'ar' ? 'إدارة المضخات' : 'Manage Pumps'}
-              </Button>
-            </Link>
-            <Link to="/fuel-station/tanks">
-              <Button className="w-full bg-blue-600">
-                {language === 'ar' ? 'إدارة الخزانات' : 'Manage Tanks'}
-              </Button>
-            </Link>
-            <Link to="/fuel-station/sales">
-              <Button className="w-full bg-green-600">
-                {language === 'ar' ? 'تسجيل مبيعات' : 'Record Sales'}
-              </Button>
-            </Link>
-            <Link to="/fuel-station/issue-invoice">
-              <Button className="w-full bg-teal-600">
-                {language === 'ar' ? 'إصدار فاتورة' : 'Issue Invoice'}
-              </Button>
-            </Link>
-            <Link to="/fuel-station/invoices">
-              <Button className="w-full bg-indigo-600">
-                {language === 'ar' ? 'سجل الفواتير' : 'Invoices History'}
-              </Button>
-            </Link>
-            <Link to="/fuel-station/purchases">
-              <Button className="w-full bg-orange-600">
-                {language === 'ar' ? 'مشتريات الوقود' : 'Fuel Purchases'}
-              </Button>
-            </Link>
-            <Link to="/fuel-station/reports">
-              <Button className="w-full bg-red-600">
-                {language === 'ar' ? 'التقارير' : 'Reports'}
-              </Button>
-            </Link>
+            {/* إدارة الورديات */}
+            {(user?.role === 'admin' || hasPermission('view_shifts') || hasPermission('open_shift') || hasPermission('close_shift')) && (
+              <Link to="/fuel-station/shifts">
+                <Button className="w-full bg-purple-600">
+                  {language === 'ar' ? 'إدارة الورديات' : 'Manage Shifts'}
+                </Button>
+              </Link>
+            )}
+
+            {/* إدارة المضخات */}
+            {(user?.role === 'admin' || hasPermission('manage_pumps')) && (
+              <Link to="/fuel-station/pumps">
+                <Button className="w-full bg-[#1e5a8e]">
+                  {language === 'ar' ? 'إدارة المضخات' : 'Manage Pumps'}
+                </Button>
+              </Link>
+            )}
+
+            {/* إدارة الخزانات */}
+            {(user?.role === 'admin' || hasPermission('manage_tanks')) && (
+              <Link to="/fuel-station/tanks">
+                <Button className="w-full bg-blue-600">
+                  {language === 'ar' ? 'إدارة الخزانات' : 'Manage Tanks'}
+                </Button>
+              </Link>
+            )}
+
+            {/* تسجيل مبيعات */}
+            {(user?.role === 'admin' || hasPermission('register_sales')) && (
+              <Link to="/fuel-station/sales">
+                <Button className="w-full bg-green-600">
+                  {language === 'ar' ? 'تسجيل مبيعات' : 'Record Sales'}
+                </Button>
+              </Link>
+            )}
+
+            {/* إصدار فاتورة */}
+            {(user?.role === 'admin' || hasPermission('issue_invoices')) && (
+              <Link to="/fuel-station/issue-invoice">
+                <Button className="w-full bg-teal-600">
+                  {language === 'ar' ? 'إصدار فاتورة' : 'Issue Invoice'}
+                </Button>
+              </Link>
+            )}
+
+            {/* سجل الفواتير */}
+            {(user?.role === 'admin' || hasPermission('view_sales_history')) && (
+              <Link to="/fuel-station/invoices">
+                <Button className="w-full bg-indigo-600">
+                  {language === 'ar' ? 'سجل الفواتير' : 'Invoices History'}
+                </Button>
+              </Link>
+            )}
+
+            {/* مشتريات الوقود */}
+            {(user?.role === 'admin' || hasPermission('manage_purchases')) && (
+              <Link to="/fuel-station/purchases">
+                <Button className="w-full bg-orange-600">
+                  {language === 'ar' ? 'مشتريات الوقود' : 'Fuel Purchases'}
+                </Button>
+              </Link>
+            )}
+
+            {/* التقارير */}
+            {(user?.role === 'admin' || hasPermission('view_reports') || hasPermission('view_financial_reports')) && (
+              <Link to="/fuel-station/reports">
+                <Button className="w-full bg-red-600">
+                  {language === 'ar' ? 'التقارير' : 'Reports'}
+                </Button>
+              </Link>
+            )}
           </div>
         </CardContent>
       </Card>
