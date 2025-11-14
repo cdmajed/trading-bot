@@ -635,7 +635,7 @@ const IssueInvoice = () => {
 
       {/* معاينة الطباعة */}
       {showPrintPreview && lastInvoice && (
-        <PrintableInvoice
+        <PrintableInvoiceV2
           invoiceData={lastInvoice}
           qrCodeUrl={qrCodeUrl}
           onClose={() => setShowPrintPreview(false)}
