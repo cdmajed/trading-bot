@@ -234,7 +234,7 @@ agent_communication:
 
 test_plan:
   current_focus:
-    - "وحدة محطة الوقود - التعديل والحذف والورديات"
+    - "اختبار وظيفة طباعة الفواتير - مكتمل"
   stuck_tasks: []
-  test_all: true
+  test_all: false
   test_priority: "high_first"
