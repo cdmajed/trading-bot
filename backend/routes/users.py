@@ -29,6 +29,13 @@ class UserCreate(BaseModel):
     role: str
     company: str
     permissions: List[str] = []
+    # حقول الموظف الإضافية
+    phone: Optional[str] = None
+    position: Optional[str] = None
+    department: Optional[str] = None
+    salary: Optional[float] = 0
+    hireDate: Optional[str] = None
+    status: Optional[str] = 'active'
 
 
 class UserUpdate(BaseModel):
@@ -38,6 +45,13 @@ class UserUpdate(BaseModel):
     password: Optional[str] = None
     role: Optional[str] = None
     permissions: Optional[List[str]] = None
+    # حقول الموظف الإضافية
+    phone: Optional[str] = None
+    position: Optional[str] = None
+    department: Optional[str] = None
+    salary: Optional[float] = None
+    hireDate: Optional[str] = None
+    status: Optional[str] = None
 
 
 @router.get('/permissions', response_model=dict)
