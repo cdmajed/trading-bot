@@ -78,8 +78,12 @@ const Roles = () => {
 
       <AddRoleDialog 
         open={dialogOpen}
-        onOpenChange={setDialogOpen}
+        onOpenChange={(open) => {
+          setDialogOpen(open);
+          if (!open) setEditingRole(null);
+        }}
         onSuccess={loadRoles}
+        editingRole={editingRole}
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
