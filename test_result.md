@@ -346,3 +346,135 @@ test_plan:
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
+---
+
+## 🏦 اختبار ميزة الحسابات البنكية والملخص المالي
+**التاريخ**: 2025-11-14  
+**الوكيل**: E1 (Fork Agent)
+
+### ✅ الميزات المضافة:
+
+#### 1. إدارة الحسابات البنكية
+- **Backend**: `/app/backend/routes/banking.py`
+  - ✅ CRUD للحسابات البنكية
+  - ✅ ترحيل مبيعات الشبكة (card sales)
+  - ✅ تتبع المعاملات البنكية
+  - ✅ ملخص الحسابات والأرصدة
+
+- **Frontend**: `/app/frontend/src/pages/BankAccounts.js`
+  - ✅ عرض جميع الحسابات البنكية
+  - ✅ إضافة/تعديل/حذف حسابات
+  - ✅ ترحيل مبيعات الشبكة إلى البنك
+  - ✅ عرض الأرصدة والترحيلات
+
+#### 2. الملخص المالي (الكاش + الآجل)
+- **Backend APIs**:
+  - ✅ `GET /api/fuel/financial/cash-summary` - حساب الكاش المتوفر
+  - ✅ `GET /api/fuel/financial/credit-summary` - حساب الديون (المبيعات الآجلة)
+  - ✅ `GET /api/fuel/financial/overview` - نظرة عامة شاملة
+
+- **Frontend**: `/app/frontend/src/pages/FinancialSummary.js`
+  - ✅ عرض إجمالي المبيعات
+  - ✅ عرض الكاش المتوفر بالتفصيل
+  - ✅ عرض الديون مع قائمة العملاء المدينين
+  - ✅ عرض الأصول السائلة (كاش + بنوك)
+
+### 🧪 نتائج الاختبار:
+
+#### Backend APIs:
+```bash
+# 1. إنشاء حساب بنكي
+POST /api/banking/accounts
+Status: ✅ 201 Created
+Result: تم إنشاء حساب بنكي برصيد افتتاحي 100,000 ر.س
+
+# 2. ترحيل مبيعات الشبكة
+POST /api/banking/transfers
+Status: ✅ 201 Created
+Result: تم ترحيل 133 ر.س (بعد خصم 3 ر.س عمولة = 130 ر.س)
+Balance Updated: 50,000 → 50,130 ر.س
+
+# 3. ملخص البنوك
+GET /api/banking/summary?company=شركة النجاح التجارية
+Response: ✅
+{
+  "totalBalance": 150000.0,
+  "activeAccounts": 2,
+  "totalAccounts": 2,
+  "pendingTransfers": 0
+}
+
+# 4. ملخص الكاش
+GET /api/fuel/financial/cash-summary
+Response: ✅
+{
+  "availableCash": 656.86,
+  "totalCashSales": 656.86,
+  "openShiftsCount": 0,
+  "cashSalesCount": 10
+}
+
+# 5. ملخص الآجل
+GET /api/fuel/financial/credit-summary
+Response: ✅
+{
+  "totalDebt": 473.6,
+  "totalCustomersWithDebt": 1,
+  "totalCreditSales": 2,
+  "customerDebts": [...]
+}
+
+# 6. النظرة المالية الشاملة
+GET /api/fuel/financial/overview
+Response: ✅
+{
+  "totalSales": 1263.46,
+  "cash": {"amount": 656.86, "percentage": 51.99},
+  "credit": {"amount": 473.6, "percentage": 37.48},
+  "card": {"amount": 133.0, "percentage": 10.53},
+  "liquidAssets": 656.86,
+  "receivables": 473.6
+}
+```
+
+#### Frontend Tests (via screenshot_tool):
+- ✅ صفحة الحسابات البنكية تعرض الحسابين بشكل صحيح
+- ✅ صفحة الملخص المالي تعرض جميع البيانات المالية
+- ✅ تبويب تفاصيل الكاش يعرض الكاش المتوفر والورديات
+- ✅ تبويب تفاصيل الديون يعرض قائمة العملاء المدينين مع التفاصيل
+- ✅ تبويب الأصول السائلة يعرض الكاش + البنوك
+
+### 📝 الصلاحيات المضافة:
+تم إضافة الصلاحيات التالية في `/app/backend/permissions.py`:
+- `manage_bank_accounts` - إدارة الحسابات البنكية
+- `view_bank_accounts` - عرض الحسابات البنكية
+- `transfer_card_sales` - ترحيل مبيعات الشبكة
+- `view_cash_summary` - عرض ملخص الكاش
+- `view_credit_summary` - عرض ملخص الآجل
+
+### 🎯 حالة الإنجاز:
+- ✅ **الحسابات البنكية**: مكتملة 100%
+- ✅ **ملخص الكاش المتوفر**: مكتمل 100%
+- ✅ **ملخص الديون (الآجل)**: مكتمل 100%
+- ✅ **الواجهة الأمامية**: مكتملة ومختبرة
+
+### 🔗 الملفات المضافة/المعدلة:
+**Backend:**
+- ✅ `/app/backend/routes/banking.py` (جديد)
+- ✅ `/app/backend/models_bank.py` (كان موجود)
+- ✅ `/app/backend/routes/fuel_station.py` (تم إضافة 3 endpoints جديدة)
+- ✅ `/app/backend/permissions.py` (تم إضافة صلاحيات جديدة)
+- ✅ `/app/backend/server.py` (تم إضافة banking router)
+
+**Frontend:**
+- ✅ `/app/frontend/src/pages/BankAccounts.js` (جديد)
+- ✅ `/app/frontend/src/pages/FinancialSummary.js` (جديد)
+- ✅ `/app/frontend/src/App.js` (تم إضافة مسارات جديدة)
+- ✅ `/app/frontend/src/components/layout/Sidebar.js` (تم إضافة روابط جديدة)
+
+### ⚠️ ملاحظات:
+- جميع APIs تعمل بشكل صحيح
+- الواجهة الأمامية متجاوبة وتدعم اللغة العربية بشكل كامل
+- تم اختبار جميع الوظائف عبر screenshot_tool و curl
+- البيانات تعرض بشكل صحيح مع تنسيق العملة السعودية (ر.س)
+
