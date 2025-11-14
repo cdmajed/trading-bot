@@ -36,7 +36,7 @@ class RoleUpdate(BaseModel):
     name: Optional[str] = None
     nameEn: Optional[str] = None
     description: Optional[str] = None
-    permissions: Optional[List[Permission]] = None
+    permissions: Optional[Union[List[Permission], List[str]]] = None  # يدعم النظامين
     status: Optional[str] = None
 
 async def get_db():
