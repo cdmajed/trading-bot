@@ -14,6 +14,7 @@ const Roles = () => {
   const [roles, setRoles] = useState([]);
   const [loading, setLoading] = useState(true);
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [editingRole, setEditingRole] = useState(null);
 
   useEffect(() => {
     loadRoles();
@@ -27,6 +28,25 @@ const Roles = () => {
       console.error('Error loading roles:', error);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleEdit = (role) => {
+    setEditingRole(role);
+    setDialogOpen(true);
+  };
+
+  const handleDelete = async (roleId) => {
+    if (!window.confirm(language === 'ar' ? 'هل أنت متأكد من حذف هذا الدور؟' : 'Are you sure you want to delete this role?')) {
+      return;
+    }
+
+    try {
+      await axios.delete(`${BACKEND_URL}/api/roles/${roleId}`);
+      loadRoles();
+    } catch (error) {
+      console.error('Error deleting role:', error);
+      alert(language === 'ar' ? 'فشل حذف الدور' : 'Failed to delete role');
     }
   };
 
