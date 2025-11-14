@@ -154,6 +154,16 @@ const Users = () => {
     setFormData({ ...formData, permissions: newPermissions });
   };
 
+  const getRoleKey = (nameEn) => {
+    // تحويل اسم الدور الإنجليزي إلى المفتاح المستخدم في النظام
+    const roleKeyMap = {
+      'Administrator': 'admin',
+      'Accountant': 'accountant',
+      'Fuel Station Employee': 'fuel_station_employee'
+    };
+    return roleKeyMap[nameEn] || nameEn.toLowerCase().replace(/ /g, '_');
+  };
+
   const getRoleBadge = (role) => {
     const roleMap = {
       'admin': { color: 'bg-red-500', text: language === 'ar' ? 'مدير' : 'Admin' },
