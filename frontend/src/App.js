@@ -251,7 +251,7 @@ function App() {
             <Route
               path="/fuel-station"
               element={
-                <ProtectedRoute>
+                <ProtectedRoute pageName="fuel-station">
                   <MainLayout>
                     <FuelStation />
                   </MainLayout>
