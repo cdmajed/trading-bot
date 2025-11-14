@@ -21,24 +21,28 @@ import {
 
 const Sidebar = ({ isOpen, onClose }) => {
   const { t, language } = useLanguage();
+  const { canAccessPage } = usePermissions();
   const location = useLocation();
 
-  const menuItems = [
-    { path: '/dashboard', icon: LayoutDashboard, label: t('dashboard') },
-    { path: '/customers', icon: Users, label: t('customers') },
-    { path: '/suppliers', icon: Truck, label: t('suppliers') },
-    { path: '/products', icon: Package, label: t('products') },
-    { path: '/invoices', icon: FileText, label: t('invoices') },
-    { path: '/users', icon: UserCog, label: language === 'ar' ? 'الموظفين' : 'Employees' },
-    { path: '/assets', icon: Landmark, label: t('assets') },
-    { path: '/accounting', icon: Calculator, label: t('accounting') },
-    { path: '/reports', icon: BarChart3, label: t('reports') },
-    { path: '/roles', icon: Shield, label: language === 'ar' ? 'الصلاحيات' : 'Roles' },
-    { path: '/companies', icon: Building2, label: language === 'ar' ? 'المنشآت' : 'Companies' },
-    { path: '/integrations', icon: LinkIcon, label: language === 'ar' ? 'التكاملات' : 'Integrations' },
-    { path: '/fuel-station', icon: LayoutDashboard, label: language === 'ar' ? 'محطة الوقود' : 'Fuel Station' },
-    { path: '/settings', icon: Settings, label: t('settings') }
+  const allMenuItems = [
+    { path: '/dashboard', icon: LayoutDashboard, label: t('dashboard'), page: 'dashboard' },
+    { path: '/fuel-station', icon: LayoutDashboard, label: language === 'ar' ? 'محطة الوقود' : 'Fuel Station', page: 'fuel-station' },
+    { path: '/customers', icon: Users, label: t('customers'), page: 'customers' },
+    { path: '/suppliers', icon: Truck, label: t('suppliers'), page: 'suppliers' },
+    { path: '/products', icon: Package, label: t('products'), page: 'products' },
+    { path: '/invoices', icon: FileText, label: t('invoices'), page: 'invoices' },
+    { path: '/users', icon: UserCog, label: language === 'ar' ? 'الموظفين' : 'Employees', page: 'users' },
+    { path: '/assets', icon: Landmark, label: t('assets'), page: 'assets' },
+    { path: '/accounting', icon: Calculator, label: t('accounting'), page: 'accounting' },
+    { path: '/reports', icon: BarChart3, label: t('reports'), page: 'reports' },
+    { path: '/roles', icon: Shield, label: language === 'ar' ? 'الصلاحيات' : 'Roles', page: 'roles' },
+    { path: '/companies', icon: Building2, label: language === 'ar' ? 'المنشآت' : 'Companies', page: 'companies' },
+    { path: '/integrations', icon: LinkIcon, label: language === 'ar' ? 'التكاملات' : 'Integrations', page: 'integrations' },
+    { path: '/settings', icon: Settings, label: t('settings'), page: 'settings' }
   ];
+
+  // تصفية القائمة بناءً على الصلاحيات
+  const menuItems = allMenuItems.filter(item => canAccessPage(item.page));
 
   const isActive = (path) => location.pathname === path;
 
