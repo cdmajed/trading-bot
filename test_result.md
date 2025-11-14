@@ -282,7 +282,8 @@ agent_communication:
 test_plan:
   current_focus:
     - "إصلاح مشاكل عرض صفحات الأدوار والمستخدمين"
-    - "إنشاء دور موظف محطة وقود"
-  stuck_tasks: []
+    - "إصلاح AuthContext للحفاظ على حالة المصادقة"
+  stuck_tasks:
+    - "اختبار صفحة إدارة الأدوار والمستخدمين في نظام Doos"
   test_all: false
   test_priority: "high_first"
