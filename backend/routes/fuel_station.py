@@ -245,16 +245,17 @@ async def update_pump(pump_id: str, pump: PumpCreate, db: AsyncIOMotorDatabase =
         raise HTTPException(status_code=500, detail=str(e))
 
 @router.delete('/pumps/{pump_id}', response_model=dict)
-async def delete_pump(pump_id: str, db: AsyncIOMotorDatabase = Depends(get_db)):
+async def delete_pump(pump_id: str, force: bool = False, db: AsyncIOMotorDatabase = Depends(get_db)):
     try:
         existing = await db.fuel_pumps.find_one({'id': pump_id}, {'_id': 0})
         if not existing:
             raise HTTPException(status_code=404, detail='المضخة غير موجودة')
         
-        # Check if pump has any sales
-        sales_count = await db.fuel_sales.count_documents({'pumpId': pump_id})
-        if sales_count > 0:
-            raise HTTPException(status_code=400, detail='لا يمكن حذف مضخة لديها مبيعات مسجلة')
+        # Check if pump has any sales (skip check if force=True for admin)
+        if not force:
+            sales_count = await db.fuel_sales.count_documents({'pumpId': pump_id})
+            if sales_count > 0:
+                raise HTTPException(status_code=400, detail='لا يمكن حذف مضخة لديها مبيعات مسجلة')
         
         await db.fuel_pumps.delete_one({'id': pump_id})
         return {'success': True, 'message': 'تم حذف المضخة بنجاح'}
