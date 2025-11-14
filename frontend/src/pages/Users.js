@@ -315,9 +315,19 @@ const Users = () => {
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="admin">{language === 'ar' ? 'مدير' : 'Admin'}</SelectItem>
-                        <SelectItem value="accountant">{language === 'ar' ? 'محاسب' : 'Accountant'}</SelectItem>
-                        <SelectItem value="fuel_station_employee">{language === 'ar' ? 'موظف محطة وقود' : 'Fuel Station Employee'}</SelectItem>
+                        {roles.length > 0 ? (
+                          roles.map(role => (
+                            <SelectItem key={role.id} value={getRoleKey(role.nameEn)}>
+                              {language === 'ar' ? role.name : role.nameEn}
+                            </SelectItem>
+                          ))
+                        ) : (
+                          <>
+                            <SelectItem value="admin">{language === 'ar' ? 'مدير' : 'Admin'}</SelectItem>
+                            <SelectItem value="accountant">{language === 'ar' ? 'محاسب' : 'Accountant'}</SelectItem>
+                            <SelectItem value="fuel_station_employee">{language === 'ar' ? 'موظف محطة وقود' : 'Fuel Station Employee'}</SelectItem>
+                          </>
+                        )}
                       </SelectContent>
                     </Select>
                   </div>
