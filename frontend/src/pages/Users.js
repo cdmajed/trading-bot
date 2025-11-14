@@ -227,10 +227,12 @@ const Users = () => {
             <TableHeader>
               <TableRow>
                 <TableHead>{language === 'ar' ? 'الاسم' : 'Name'}</TableHead>
-                <TableHead>{language === 'ar' ? 'اسم المستخدم' : 'Username'}</TableHead>
-                <TableHead>{language === 'ar' ? 'البريد الإلكتروني' : 'Email'}</TableHead>
+                <TableHead>{language === 'ar' ? 'البريد' : 'Email'}</TableHead>
+                <TableHead>{language === 'ar' ? 'الوظيفة' : 'Position'}</TableHead>
+                <TableHead>{language === 'ar' ? 'القسم' : 'Department'}</TableHead>
                 <TableHead>{language === 'ar' ? 'الدور' : 'Role'}</TableHead>
                 <TableHead>{language === 'ar' ? 'الصلاحيات' : 'Permissions'}</TableHead>
+                <TableHead>{language === 'ar' ? 'الحالة' : 'Status'}</TableHead>
                 <TableHead className="text-center">{language === 'ar' ? 'إجراءات' : 'Actions'}</TableHead>
               </TableRow>
             </TableHeader>
