@@ -341,6 +341,26 @@ function App() {
                 </ProtectedRoute>
               }
             />
+            <Route
+              path="/bank-accounts"
+              element={
+                <ProtectedRoute pageName="bank-accounts">
+                  <MainLayout>
+                    <BankAccounts />
+                  </MainLayout>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/financial-summary"
+              element={
+                <ProtectedRoute pageName="financial-summary">
+                  <MainLayout>
+                    <FinancialSummary />
+                  </MainLayout>
+                </ProtectedRoute>
+              }
+            />
             <Route path="/" element={<Navigate to="/login" />} />
           </Routes>
           <Toaster />
