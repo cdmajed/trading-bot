@@ -57,8 +57,9 @@ const MainLayout = ({ children }) => {
 function App() {
   return (
     <AuthProvider>
-      <LanguageProvider>
-        <BrowserRouter>
+      <PermissionsProvider>
+        <LanguageProvider>
+          <BrowserRouter>
           <Routes>
             <Route path="/login" element={<Login />} />
             <Route
