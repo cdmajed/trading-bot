@@ -19,6 +19,7 @@ const Users = () => {
   const { language } = useLanguage();
   const { user: currentUser } = useAuth();
   const [users, setUsers] = useState([]);
+  const [roles, setRoles] = useState([]);
   const [permissions, setPermissions] = useState({});
   const [defaultPermissions, setDefaultPermissions] = useState({});
   const [showDialog, setShowDialog] = useState(false);
