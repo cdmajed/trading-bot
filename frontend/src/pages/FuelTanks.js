@@ -97,12 +97,19 @@ const FuelTanks = () => {
   };
 
   const handleDelete = async (tankId) => {
+    const isAdmin = user?.role === 'admin';
+    
     if (!window.confirm(language === 'ar' ? 'هل أنت متأكد من حذف هذا الخزان؟' : 'Are you sure you want to delete this tank?')) {
       return;
     }
     
     try {
-      await axios.delete(`${BACKEND_URL}/api/fuel/tanks/${tankId}`);
+      // إضافة force=true للمدير لتجاوز أي قيود
+      const url = isAdmin 
+        ? `${BACKEND_URL}/api/fuel/tanks/${tankId}?force=true`
+        : `${BACKEND_URL}/api/fuel/tanks/${tankId}`;
+      
+      await axios.delete(url);
       toast({
         title: language === 'ar' ? 'نجح' : 'Success',
         description: language === 'ar' ? 'تم حذف الخزان بنجاح' : 'Tank deleted successfully'
