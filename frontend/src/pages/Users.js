@@ -140,7 +140,13 @@ const Users = () => {
       password: '',
       role: 'fuel_station_employee',
       company: currentUser?.company || '',
-      permissions: []
+      permissions: [],
+      phone: '',
+      position: '',
+      department: '',
+      salary: 0,
+      hireDate: new Date().toISOString().split('T')[0],
+      status: 'active'
     });
     setEditingUser(null);
   };
