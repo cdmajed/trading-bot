@@ -167,6 +167,18 @@ test_plan:
         agent: "main"
         comment: "تم إنشاء نافذة AddCompanyDialog مع جميع الحقول المطلوبة (الاسم بالعربي والإنجليزي، السجل التجاري، الرقم الضريبي، البريد، الهاتف، العنوان، المدينة، الدولة). تم ربطها بصفحة Companies وزر إضافة منشأة يعمل بشكل صحيح. تم اختبار إضافة منشأة جديدة بنجاح."
 
+  - task: "اختبار وظيفة طباعة الفواتير في نظام Doos"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/pages/IssueInvoice.js, /app/frontend/src/components/PrintableInvoiceV2.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "تم اختبار وظيفة طباعة الفواتير بالكامل بنجاح: 1) تسجيل الدخول بـ admin/admin123 يعمل 2) الانتقال لصفحة /fuel-station/issue-invoice يعمل 3) ملء النموذج (اختيار نوع الوقود الأول، كمية 50) يعمل 4) إصدار الفاتورة ينجح ويظهر نافذة المعاينة 5) المكون PrintableInvoiceV2 يظهر بشكل صحيح 6) زر 'طباعة الآن' موجود ويعمل 7) التبديل بين A4 وحراري (80mm) يعمل بشكل مثالي 8) زر الطباعة يستدعي window.print() بدون أخطاء في console 9) التصميم احترافي مع QR Code متوافق مع ZATCA 10) إمكانية إغلاق النافذة تعمل. جميع المتطلبات مُحققة بنجاح 100%."
+
 agent_communication:
   - agent: "main"
     message: "تم إصلاح مشكلة تسجيل الدخول بالكامل. تم تغيير نظام المصادقة من email إلى username في كل من الباك-إند والفرونت-إند. تم اختبار النظام باستخدام screenshot tool وتأكيد أن: 1) صفحة تسجيل الدخول تعرض بشكل صحيح 2) تسجيل الدخول بمستخدم admin يعمل 3) تسجيل الدخول بمستخدم accountant يعمل 4) رسالة خطأ تظهر عند استخدام كلمة مرور خاطئة. النظام جاهز للاستخدام."
