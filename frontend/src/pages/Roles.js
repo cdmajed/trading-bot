@@ -115,11 +115,21 @@ const Roles = () => {
                   ))}
                 </div>
                 <div className="flex gap-2 pt-3 border-t">
-                  <Button variant="outline" size="sm" className="flex-1">
+                  <Button 
+                    variant="outline" 
+                    size="sm" 
+                    className="flex-1"
+                    onClick={() => handleEdit(role)}
+                  >
                     <Edit size={16} className="mr-1" />
                     {language === 'ar' ? 'تعديل' : 'Edit'}
                   </Button>
-                  <Button variant="outline" size="sm" className="text-red-600 hover:text-red-700">
+                  <Button 
+                    variant="outline" 
+                    size="sm" 
+                    className="text-red-600 hover:text-red-700"
+                    onClick={() => handleDelete(role.id)}
+                  >
                     <Trash2 size={16} />
                   </Button>
                 </div>
