@@ -115,60 +115,125 @@ const AddRoleDialog = ({ open, onOpenChange, onSuccess }) => {
             </div>
 
             <div className="border-t pt-4">
-              <h3 className="font-semibold mb-4">{language === 'ar' ? 'الصلاحيات' : 'Permissions'}</h3>
-              <div className="space-y-3">
-                {MODULES.map((module) => {
-                  const perm = permissions.find(p => p.module === module.id);
-                  return (
-                    <div key={module.id} className="border rounded p-3">
-                      <div className="font-medium mb-2">
-                        {language === 'ar' ? module.nameAr : module.nameEn}
-                      </div>
-                      <div className="grid grid-cols-4 gap-3">
-                        <div className="flex items-center space-x-2">
-                          <Checkbox 
-                            id={`${module.id}-view`}
-                            checked={perm?.canView}
-                            onCheckedChange={(checked) => handlePermissionChange(module.id, 'canView', checked)}
+              <h3 className="font-semibold mb-4 flex items-center gap-2">
+                <Shield size={20} />
+                {language === 'ar' ? 'الصلاحيات المخصصة' : 'Custom Permissions'}
+              </h3>
+              <div className="space-y-4">
+                {/* المبيعات */}
+                {allPermissions.sales && allPermissions.sales.length > 0 && (
+                  <div>
+                    <h4 className="font-semibold mb-2 text-blue-600">
+                      {language === 'ar' ? '📊 المبيعات والفواتير' : '📊 Sales & Invoices'}
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2 ml-4">
+                      {allPermissions.sales.map(perm => (
+                        <div key={perm.key} className="flex items-center space-x-2 space-x-reverse">
+                          <Checkbox
+                            id={`new-${perm.key}`}
+                            checked={selectedPermissions.includes(perm.key)}
+                            onCheckedChange={() => handlePermissionToggle(perm.key)}
                           />
-                          <label htmlFor={`${module.id}-view`} className="text-sm">
-                            {language === 'ar' ? 'عرض' : 'View'}
+                          <label htmlFor={`new-${perm.key}`} className="text-sm cursor-pointer">
+                            {language === 'ar' ? perm.name_ar : perm.name_en}
                           </label>
                         </div>
-                        <div className="flex items-center space-x-2">
-                          <Checkbox 
-                            id={`${module.id}-add`}
-                            checked={perm?.canAdd}
-                            onCheckedChange={(checked) => handlePermissionChange(module.id, 'canAdd', checked)}
-                          />
-                          <label htmlFor={`${module.id}-add`} className="text-sm">
-                            {language === 'ar' ? 'إضافة' : 'Add'}
-                          </label>
-                        </div>
-                        <div className="flex items-center space-x-2">
-                          <Checkbox 
-                            id={`${module.id}-edit`}
-                            checked={perm?.canEdit}
-                            onCheckedChange={(checked) => handlePermissionChange(module.id, 'canEdit', checked)}
-                          />
-                          <label htmlFor={`${module.id}-edit`} className="text-sm">
-                            {language === 'ar' ? 'تعديل' : 'Edit'}
-                          </label>
-                        </div>
-                        <div className="flex items-center space-x-2">
-                          <Checkbox 
-                            id={`${module.id}-delete`}
-                            checked={perm?.canDelete}
-                            onCheckedChange={(checked) => handlePermissionChange(module.id, 'canDelete', checked)}
-                          />
-                          <label htmlFor={`${module.id}-delete`} className="text-sm">
-                            {language === 'ar' ? 'حذف' : 'Delete'}
-                          </label>
-                        </div>
-                      </div>
+                      ))}
                     </div>
-                  );
-                })}
+                  </div>
+                )}
+
+                {/* الورديات */}
+                {allPermissions.shifts && allPermissions.shifts.length > 0 && (
+                  <div>
+                    <h4 className="font-semibold mb-2 text-green-600">
+                      {language === 'ar' ? '⏰ الورديات' : '⏰ Shifts'}
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2 ml-4">
+                      {allPermissions.shifts.map(perm => (
+                        <div key={perm.key} className="flex items-center space-x-2 space-x-reverse">
+                          <Checkbox
+                            id={`new-${perm.key}`}
+                            checked={selectedPermissions.includes(perm.key)}
+                            onCheckedChange={() => handlePermissionToggle(perm.key)}
+                          />
+                          <label htmlFor={`new-${perm.key}`} className="text-sm cursor-pointer">
+                            {language === 'ar' ? perm.name_ar : perm.name_en}
+                          </label>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* الإدارة */}
+                {allPermissions.management && allPermissions.management.length > 0 && (
+                  <div>
+                    <h4 className="font-semibold mb-2 text-purple-600">
+                      {language === 'ar' ? '⚙️ الإدارة' : '⚙️ Management'}
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2 ml-4">
+                      {allPermissions.management.map(perm => (
+                        <div key={perm.key} className="flex items-center space-x-2 space-x-reverse">
+                          <Checkbox
+                            id={`new-${perm.key}`}
+                            checked={selectedPermissions.includes(perm.key)}
+                            onCheckedChange={() => handlePermissionToggle(perm.key)}
+                          />
+                          <label htmlFor={`new-${perm.key}`} className="text-sm cursor-pointer">
+                            {language === 'ar' ? perm.name_ar : perm.name_en}
+                          </label>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* العملاء */}
+                {allPermissions.customers && allPermissions.customers.length > 0 && (
+                  <div>
+                    <h4 className="font-semibold mb-2 text-orange-600">
+                      {language === 'ar' ? '👥 العملاء' : '👥 Customers'}
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2 ml-4">
+                      {allPermissions.customers.map(perm => (
+                        <div key={perm.key} className="flex items-center space-x-2 space-x-reverse">
+                          <Checkbox
+                            id={`new-${perm.key}`}
+                            checked={selectedPermissions.includes(perm.key)}
+                            onCheckedChange={() => handlePermissionToggle(perm.key)}
+                          />
+                          <label htmlFor={`new-${perm.key}`} className="text-sm cursor-pointer">
+                            {language === 'ar' ? perm.name_ar : perm.name_en}
+                          </label>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* التقارير */}
+                {allPermissions.reports && allPermissions.reports.length > 0 && (
+                  <div>
+                    <h4 className="font-semibold mb-2 text-red-600">
+                      {language === 'ar' ? '📈 التقارير' : '📈 Reports'}
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2 ml-4">
+                      {allPermissions.reports.map(perm => (
+                        <div key={perm.key} className="flex items-center space-x-2 space-x-reverse">
+                          <Checkbox
+                            id={`new-${perm.key}`}
+                            checked={selectedPermissions.includes(perm.key)}
+                            onCheckedChange={() => handlePermissionToggle(perm.key)}
+                          />
+                          <label htmlFor={`new-${perm.key}`} className="text-sm cursor-pointer">
+                            {language === 'ar' ? perm.name_ar : perm.name_en}
+                          </label>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           </div>
