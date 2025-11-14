@@ -181,7 +181,7 @@ function App() {
             <Route
               path="/assets"
               element={
-                <ProtectedRoute>
+                <ProtectedRoute pageName="assets">
                   <MainLayout>
                     <Assets />
                   </MainLayout>
