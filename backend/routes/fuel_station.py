@@ -92,16 +92,17 @@ async def update_tank(tank_id: str, tank: TankCreate, db: AsyncIOMotorDatabase =
         raise HTTPException(status_code=500, detail=str(e))
 
 @router.delete('/tanks/{tank_id}', response_model=dict)
-async def delete_tank(tank_id: str, db: AsyncIOMotorDatabase = Depends(get_db)):
+async def delete_tank(tank_id: str, force: bool = False, db: AsyncIOMotorDatabase = Depends(get_db)):
     try:
         existing = await db.fuel_tanks.find_one({'id': tank_id}, {'_id': 0})
         if not existing:
             raise HTTPException(status_code=404, detail='الخزان غير موجود')
         
-        # Check if tank is linked to any pumps
-        pumps_count = await db.fuel_pumps.count_documents({'tankId': tank_id})
-        if pumps_count > 0:
-            raise HTTPException(status_code=400, detail='لا يمكن حذف خزان مرتبط بمضخات')
+        # Check if tank is linked to any pumps (skip check if force=True for admin)
+        if not force:
+            pumps_count = await db.fuel_pumps.count_documents({'tankId': tank_id})
+            if pumps_count > 0:
+                raise HTTPException(status_code=400, detail='لا يمكن حذف خزان مرتبط بمضخات')
         
         await db.fuel_tanks.delete_one({'id': tank_id})
         return {'success': True, 'message': 'تم حذف الخزان بنجاح'}
