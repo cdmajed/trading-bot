@@ -35,6 +35,13 @@ class FuelStationPermissions:
     VIEW_REPORTS = "view_reports"  # عرض التقارير
     EXPORT_REPORTS = "export_reports"  # تصدير التقارير
     VIEW_FINANCIAL_REPORTS = "view_financial_reports"  # عرض التقارير المالية
+    
+    # صلاحيات البنوك والمالية
+    MANAGE_BANK_ACCOUNTS = "manage_bank_accounts"  # إدارة الحسابات البنكية
+    VIEW_BANK_ACCOUNTS = "view_bank_accounts"  # عرض الحسابات البنكية
+    TRANSFER_CARD_SALES = "transfer_card_sales"  # ترحيل مبيعات الشبكة
+    VIEW_CASH_SUMMARY = "view_cash_summary"  # عرض ملخص الكاش
+    VIEW_CREDIT_SUMMARY = "view_credit_summary"  # عرض ملخص الآجل
 
 
 # الصلاحيات الافتراضية لكل دور
