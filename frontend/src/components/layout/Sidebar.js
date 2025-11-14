@@ -14,7 +14,8 @@ import {
   Calculator,
   Shield,
   Building2,
-  Link as LinkIcon
+  Link as LinkIcon,
+  UserCog
 } from 'lucide-react';
 
 const Sidebar = ({ isOpen, onClose }) => {
