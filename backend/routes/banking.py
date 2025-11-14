@@ -359,8 +359,8 @@ async def get_banking_summary(company: Optional[str] = None, db: AsyncIOMotorDat
         # حساب إجمالي الأرصدة
         accounts = await db.bank_accounts.find(query, {"_id": 0}).to_list(1000)
         
-        total_balance = sum(acc.get('currentBalance', 0) for acc in accounts if acc.get('status') == 'active')
-        active_accounts = len([acc for acc in accounts if acc.get('status') == 'active'])
+        total_balance = sum(acc.get('currentBalance', 0) for acc in accounts if acc.get('status', 'active') == 'active')
+        active_accounts = len([acc for acc in accounts if acc.get('status', 'active') == 'active'])
         
         # عمليات الترحيل المعلقة
         pending_transfers = await db.bank_transfers.count_documents({"status": "pending"})
