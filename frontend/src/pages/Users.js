@@ -40,14 +40,16 @@ const Users = () => {
 
   const loadData = async () => {
     try {
-      const [usersRes, permissionsRes] = await Promise.all([
+      const [usersRes, permissionsRes, rolesRes] = await Promise.all([
         axios.get(`${BACKEND_URL}/api/users`),
-        axios.get(`${BACKEND_URL}/api/users/permissions`)
+        axios.get(`${BACKEND_URL}/api/users/permissions`),
+        axios.get(`${BACKEND_URL}/api/roles`)
       ]);
 
       setUsers(usersRes.data.users || []);
       setPermissions(permissionsRes.data.permissions || {});
       setDefaultPermissions(permissionsRes.data.defaultRolePermissions || {});
+      setRoles(rolesRes.data.roles || []);
     } catch (error) {
       console.error('Error loading data:', error);
       toast({
