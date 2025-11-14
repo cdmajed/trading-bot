@@ -262,7 +262,7 @@ agent_communication:
 
 test_plan:
   current_focus:
-    - "اختبار صلاحيات المدير في حذف الخزانات والمضخات مع تجاوز القيود - مكتمل"
+    - "اختبار صفحة إدارة المستخدمين في نظام Doos - مكتمل"
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
