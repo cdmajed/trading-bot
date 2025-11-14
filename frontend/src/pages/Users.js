@@ -216,7 +216,7 @@ const Users = () => {
         </div>
         <Button onClick={() => setShowDialog(true)} className="bg-blue-600">
           <Plus size={20} className="mr-2" />
-          {language === 'ar' ? 'إضافة مستخدم' : 'Add User'}
+          {language === 'ar' ? 'إضافة موظف' : 'Add Employee'}
         </Button>
       </div>
 
