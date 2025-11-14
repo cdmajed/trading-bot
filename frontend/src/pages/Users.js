@@ -299,8 +299,8 @@ const Users = () => {
             <CardHeader>
               <CardTitle>
                 {editingUser 
-                  ? (language === 'ar' ? 'تعديل مستخدم' : 'Edit User')
-                  : (language === 'ar' ? 'إضافة مستخدم جديد' : 'Add New User')}
+                  ? (language === 'ar' ? 'تعديل موظف' : 'Edit Employee')
+                  : (language === 'ar' ? 'إضافة موظف جديد' : 'Add New Employee')}
               </CardTitle>
             </CardHeader>
             <CardContent>
