@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useLanguage } from '../../contexts/LanguageContext';
+import { usePermissions } from '../../contexts/PermissionsContext';
 import {
   LayoutDashboard,
   Users,
