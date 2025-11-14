@@ -171,6 +171,16 @@ function App() {
               }
             />
             <Route
+              path="/users"
+              element={
+                <ProtectedRoute>
+                  <MainLayout>
+                    <Users />
+                  </MainLayout>
+                </ProtectedRoute>
+              }
+            />
+            <Route
               path="/companies"
               element={
                 <ProtectedRoute>
