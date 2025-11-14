@@ -8,7 +8,7 @@ import { Badge } from '../components/ui/badge';
 import axios from 'axios';
 import { FileText, Printer, Search, Download, Eye } from 'lucide-react';
 import { toast } from '../hooks/use-toast';
-import PrintableInvoice from '../components/PrintableInvoice';
+import PrintableInvoiceV2 from '../components/PrintableInvoiceV2';
 import QRCode from 'qrcode';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
