@@ -239,21 +239,27 @@ const Users = () => {
             <TableBody>
               {users.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={6} className="text-center text-gray-500 py-8">
-                    {language === 'ar' ? 'لا يوجد مستخدمون' : 'No users found'}
+                  <TableCell colSpan={8} className="text-center text-gray-500 py-8">
+                    {language === 'ar' ? 'لا يوجد موظفون' : 'No employees found'}
                   </TableCell>
                 </TableRow>
               ) : (
                 users.map(user => (
                   <TableRow key={user.id}>
                     <TableCell className="font-semibold">{user.name}</TableCell>
-                    <TableCell>{user.username}</TableCell>
                     <TableCell>{user.email}</TableCell>
+                    <TableCell>{user.position || '-'}</TableCell>
+                    <TableCell>{user.department || '-'}</TableCell>
                     <TableCell>{getRoleBadge(user.role)}</TableCell>
                     <TableCell>
                       <Badge variant="outline">
                         <Shield size={14} className="mr-1" />
                         {user.permissions?.length || 0} {language === 'ar' ? 'صلاحية' : 'permissions'}
+                      </Badge>
+                    </TableCell>
+                    <TableCell>
+                      <Badge className={user.status === 'active' ? 'bg-green-500' : 'bg-gray-500'}>
+                        {user.status === 'active' ? (language === 'ar' ? 'نشط' : 'Active') : (language === 'ar' ? 'غير نشط' : 'Inactive')}
                       </Badge>
                     </TableCell>
                     <TableCell>
