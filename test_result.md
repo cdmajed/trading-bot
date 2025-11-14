@@ -314,7 +314,7 @@ agent_communication:
 
 test_plan:
   current_focus:
-    - "نظام الصلاحيات مكتمل ويعمل بنجاح 100%"
+    - "اختبار الصلاحيات في صفحة محطة الوقود مكتمل بنجاح 100%"
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
