@@ -33,8 +33,9 @@ import Sidebar from "./components/layout/Sidebar";
 import Header from "./components/layout/Header";
 import { Toaster } from "./components/ui/toaster";
 
-const ProtectedRoute = ({ children }) => {
+const ProtectedRoute = ({ children, pageName }) => {
   const { isAuthenticated, isLoading } = useAuth();
+  const { canAccessPage } = usePermissions();
   
   if (isLoading) {
     return (
@@ -47,7 +48,30 @@ const ProtectedRoute = ({ children }) => {
     );
   }
   
-  return isAuthenticated ? children : <Navigate to="/login" />;
+  if (!isAuthenticated) {
+    return <Navigate to="/login" />;
+  }
+  
+  // Check page-specific permissions if pageName is provided
+  if (pageName && !canAccessPage(pageName)) {
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <div className="text-center">
+          <div className="text-red-500 text-6xl mb-4">🚫</div>
+          <h1 className="text-2xl font-bold text-gray-800 mb-2">غير مصرح لك بالوصول</h1>
+          <p className="text-gray-600 mb-4">ليس لديك صلاحية للوصول إلى هذه الصفحة</p>
+          <button 
+            onClick={() => window.history.back()} 
+            className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
+          >
+            العودة
+          </button>
+        </div>
+      </div>
+    );
+  }
+  
+  return children;
 };
 
 const MainLayout = ({ children }) => {
