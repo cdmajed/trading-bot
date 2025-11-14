@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
+import { usePermissions } from '../contexts/PermissionsContext';
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
 import { Button } from '../components/ui/button';
 import { Badge } from '../components/ui/badge';
@@ -11,6 +12,7 @@ const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 
 const FuelStation = () => {
   const { language } = useLanguage();
+  const { hasPermission, user } = usePermissions();
   const [stats, setStats] = useState({
     tanks: [],
     pumps: [],
