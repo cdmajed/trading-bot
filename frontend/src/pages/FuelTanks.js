@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
+import { useAuth } from '../contexts/AuthContext';
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
@@ -16,6 +17,7 @@ const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 
 const FuelTanks = () => {
   const { language } = useLanguage();
+  const { user } = useAuth();
   const [tanks, setTanks] = useState([]);
   const [fuelTypes, setFuelTypes] = useState([]);
   const [showDialog, setShowDialog] = useState(false);
