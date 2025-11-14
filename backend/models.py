@@ -12,6 +12,7 @@ class User(BaseModel):
     password: str
     role: str = 'user'
     company: str
+    permissions: List[str] = []  # قائمة الصلاحيات المخصصة
     createdAt: datetime = Field(default_factory=datetime.utcnow)
 
 class UserLogin(BaseModel):
