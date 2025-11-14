@@ -127,7 +127,13 @@ const Users = () => {
       password: '',
       role: user.role,
       company: user.company,
-      permissions: user.permissions || []
+      permissions: user.permissions || [],
+      phone: user.phone || '',
+      position: user.position || '',
+      department: user.department || '',
+      salary: user.salary || 0,
+      hireDate: user.hireDate || new Date().toISOString().split('T')[0],
+      status: user.status || 'active'
     });
     setShowDialog(true);
   };
