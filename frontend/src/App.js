@@ -29,6 +29,7 @@ import IssueInvoice from "./pages/IssueInvoice";
 import InvoicesHistory from "./pages/InvoicesHistory";
 import FuelStationReports from "./pages/FuelStationReports";
 import Users from "./pages/Users";
+import BackupManagement from "./pages/BackupManagement";
 import Sidebar from "./components/layout/Sidebar";
 import Header from "./components/layout/Header";
 import { Toaster } from "./components/ui/toaster";
