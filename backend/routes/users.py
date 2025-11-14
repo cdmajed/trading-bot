@@ -92,7 +92,7 @@ async def get_users(db: AsyncIOMotorDatabase = Depends(get_db)):
         raise HTTPException(status_code=500, detail=str(e))
 
 
-@router.post('/', response_model=dict)
+@router.post('', response_model=dict)
 async def create_user(user: UserCreate, db: AsyncIOMotorDatabase = Depends(get_db)):
     """
     إنشاء مستخدم جديد
