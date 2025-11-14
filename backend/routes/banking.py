@@ -9,8 +9,7 @@ from datetime import datetime, timezone
 from typing import List, Optional
 import logging
 
-from ..database import get_db
-from ..models_bank import (
+from models_bank import (
     BankAccount, BankAccountCreate, BankAccountUpdate,
     BankTransfer, BankTransferCreate, BankTransferUpdate,
     BankTransaction
@@ -18,6 +17,10 @@ from ..models_bank import (
 
 router = APIRouter(prefix="/api/banking", tags=["Banking"])
 logger = logging.getLogger(__name__)
+
+async def get_db():
+    from server import db
+    return db
 
 
 # ============ Bank Accounts CRUD ============
