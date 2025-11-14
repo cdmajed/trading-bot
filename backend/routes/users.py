@@ -133,7 +133,14 @@ async def create_user(user: UserCreate, db: AsyncIOMotorDatabase = Depends(get_d
             'role': user.role,
             'company': user.company,
             'permissions': user.permissions if user.permissions else get_default_permissions(user.role),
-            'createdAt': datetime.utcnow().isoformat()  # تحويل إلى ISO string
+            'createdAt': datetime.utcnow().isoformat(),  # تحويل إلى ISO string
+            # حقول الموظف الإضافية
+            'phone': user.phone,
+            'position': user.position,
+            'department': user.department,
+            'salary': user.salary,
+            'hireDate': user.hireDate,
+            'status': user.status
         }
         
         await db.users.insert_one(user_data)
