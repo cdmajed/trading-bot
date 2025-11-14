@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '../ui/dialog';
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
@@ -7,21 +7,9 @@ import { Checkbox } from '../ui/checkbox';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { toast } from '../../hooks/use-toast';
 import axios from 'axios';
+import { Shield } from 'lucide-react';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-
-const MODULES = [
-  { id: 'dashboard', nameAr: 'لوحة التحكم', nameEn: 'Dashboard' },
-  { id: 'customers', nameAr: 'العملاء', nameEn: 'Customers' },
-  { id: 'suppliers', nameAr: 'الموردين', nameEn: 'Suppliers' },
-  { id: 'products', nameAr: 'المنتجات', nameEn: 'Products' },
-  { id: 'invoices', nameAr: 'الفواتير', nameEn: 'Invoices' },
-  { id: 'employees', nameAr: 'الموظفين', nameEn: 'Employees' },
-  { id: 'assets', nameAr: 'الأصول', nameEn: 'Assets' },
-  { id: 'accounting', nameAr: 'المحاسبة', nameEn: 'Accounting' },
-  { id: 'reports', nameAr: 'التقارير', nameEn: 'Reports' },
-  { id: 'settings', nameAr: 'الإعدادات', nameEn: 'Settings' }
-];
 
 const AddRoleDialog = ({ open, onOpenChange, onSuccess }) => {
   const { language } = useLanguage();
@@ -31,23 +19,31 @@ const AddRoleDialog = ({ open, onOpenChange, onSuccess }) => {
     description: '',
     status: 'active'
   });
-  const [permissions, setPermissions] = useState(
-    MODULES.map(module => ({
-      module: module.id,
-      canView: false,
-      canAdd: false,
-      canEdit: false,
-      canDelete: false
-    }))
-  );
+  const [allPermissions, setAllPermissions] = useState({});
+  const [selectedPermissions, setSelectedPermissions] = useState([]);
   const [loading, setLoading] = useState(false);
 
-  const handlePermissionChange = (moduleId, permission, value) => {
-    setPermissions(prev => prev.map(perm => 
-      perm.module === moduleId 
-        ? { ...perm, [permission]: value }
-        : perm
-    ));
+  useEffect(() => {
+    if (open) {
+      loadPermissions();
+    }
+  }, [open]);
+
+  const loadPermissions = async () => {
+    try {
+      const response = await axios.get(`${BACKEND_URL}/api/users/permissions`);
+      setAllPermissions(response.data.permissions || {});
+    } catch (error) {
+      console.error('Error loading permissions:', error);
+    }
+  };
+
+  const handlePermissionToggle = (permissionKey) => {
+    setSelectedPermissions(prev => 
+      prev.includes(permissionKey)
+        ? prev.filter(p => p !== permissionKey)
+        : [...prev, permissionKey]
+    );
   };
 
   const handleSubmit = async (e) => {
