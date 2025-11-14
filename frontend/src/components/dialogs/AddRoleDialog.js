@@ -73,23 +73,39 @@ const AddRoleDialog = ({ open, onOpenChange, onSuccess, editingRole }) => {
     setLoading(true);
 
     try {
-      await axios.post(`${BACKEND_URL}/api/roles`, {
-        ...formData,
-        permissions: selectedPermissions
-      });
-      toast({
-        title: language === 'ar' ? 'نجح' : 'Success',
-        description: language === 'ar' ? 'تم إضافة الدور بنجاح' : 'Role added successfully'
-      });
+      if (editingRole) {
+        // تحديث الدور
+        await axios.put(`${BACKEND_URL}/api/roles/${editingRole.id}`, {
+          ...formData,
+          permissions: selectedPermissions
+        });
+        toast({
+          title: language === 'ar' ? 'نجح' : 'Success',
+          description: language === 'ar' ? 'تم تحديث الدور بنجاح' : 'Role updated successfully'
+        });
+      } else {
+        // إضافة دور جديد
+        await axios.post(`${BACKEND_URL}/api/roles`, {
+          ...formData,
+          permissions: selectedPermissions
+        });
+        toast({
+          title: language === 'ar' ? 'نجح' : 'Success',
+          description: language === 'ar' ? 'تم إضافة الدور بنجاح' : 'Role added successfully'
+        });
+      }
+      
       setFormData({ name: '', nameEn: '', description: '', status: 'active' });
       setSelectedPermissions([]);
       onOpenChange(false);
       if (onSuccess) onSuccess();
     } catch (error) {
-      console.error('Error adding role:', error);
+      console.error('Error saving role:', error);
       toast({
         title: language === 'ar' ? 'خطأ' : 'Error',
-        description: language === 'ar' ? 'فشل إضافة الدور' : 'Failed to add role',
+        description: editingRole 
+          ? (language === 'ar' ? 'فشل تحديث الدور' : 'Failed to update role')
+          : (language === 'ar' ? 'فشل إضافة الدور' : 'Failed to add role'),
         variant: 'destructive'
       });
     } finally {
