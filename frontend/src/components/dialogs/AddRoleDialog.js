@@ -117,7 +117,11 @@ const AddRoleDialog = ({ open, onOpenChange, onSuccess, editingRole }) => {
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[700px]">
         <DialogHeader>
-          <DialogTitle>{language === 'ar' ? 'إضافة دور جديد' : 'Add New Role'}</DialogTitle>
+          <DialogTitle>
+            {editingRole 
+              ? (language === 'ar' ? 'تعديل الدور' : 'Edit Role')
+              : (language === 'ar' ? 'إضافة دور جديد' : 'Add New Role')}
+          </DialogTitle>
         </DialogHeader>
         <form onSubmit={handleSubmit}>
           <div className="grid gap-4 py-4 max-h-[60vh] overflow-y-auto">
