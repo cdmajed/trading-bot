@@ -370,6 +370,66 @@ const Users = () => {
                   </div>
                 </div>
 
+                {/* معلومات الموظف الإضافية */}
+                <div className="border-t pt-4">
+                  <h3 className="text-lg font-bold mb-4">{language === 'ar' ? '📋 معلومات الوظيفة' : '📋 Employment Details'}</h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <Label>{language === 'ar' ? 'رقم الهاتف' : 'Phone'}</Label>
+                      <Input
+                        value={formData.phone}
+                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                        placeholder={language === 'ar' ? 'أدخل رقم الهاتف' : 'Enter phone'}
+                      />
+                    </div>
+                    <div>
+                      <Label>{language === 'ar' ? 'الوظيفة' : 'Position'}</Label>
+                      <Input
+                        value={formData.position}
+                        onChange={(e) => setFormData({ ...formData, position: e.target.value })}
+                        placeholder={language === 'ar' ? 'أدخل الوظيفة' : 'Enter position'}
+                      />
+                    </div>
+                    <div>
+                      <Label>{language === 'ar' ? 'القسم' : 'Department'}</Label>
+                      <Input
+                        value={formData.department}
+                        onChange={(e) => setFormData({ ...formData, department: e.target.value })}
+                        placeholder={language === 'ar' ? 'أدخل القسم' : 'Enter department'}
+                      />
+                    </div>
+                    <div>
+                      <Label>{language === 'ar' ? 'الراتب' : 'Salary'}</Label>
+                      <Input
+                        type="number"
+                        value={formData.salary}
+                        onChange={(e) => setFormData({ ...formData, salary: parseFloat(e.target.value) || 0 })}
+                        placeholder={language === 'ar' ? 'أدخل الراتب' : 'Enter salary'}
+                      />
+                    </div>
+                    <div>
+                      <Label>{language === 'ar' ? 'تاريخ التوظيف' : 'Hire Date'}</Label>
+                      <Input
+                        type="date"
+                        value={formData.hireDate}
+                        onChange={(e) => setFormData({ ...formData, hireDate: e.target.value })}
+                      />
+                    </div>
+                    <div>
+                      <Label>{language === 'ar' ? 'الحالة' : 'Status'}</Label>
+                      <Select value={formData.status} onValueChange={(value) => setFormData({ ...formData, status: value })}>
+                        <SelectTrigger>
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="active">{language === 'ar' ? 'نشط' : 'Active'}</SelectItem>
+                          <SelectItem value="inactive">{language === 'ar' ? 'غير نشط' : 'Inactive'}</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+                </div>
+
                 {/* Permissions Section */}
                 <div className="border-t pt-4">
                   <h3 className="text-lg font-bold mb-4 flex items-center gap-2">
