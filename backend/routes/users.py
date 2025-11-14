@@ -124,7 +124,8 @@ async def create_user(user: UserCreate, db: AsyncIOMotorDatabase = Depends(get_d
         
         await db.users.insert_one(user_data)
         
-        # إزالة كلمة المرور من الرد
+        # إزالة _id و password من الرد
+        user_data.pop('_id', None)
         user_data.pop('password', None)
         
         return {'success': True, 'message': 'تم إنشاء المستخدم بنجاح', 'user': user_data}
