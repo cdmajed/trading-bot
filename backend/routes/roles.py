@@ -9,6 +9,8 @@ from datetime import datetime
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix='/api/roles', tags=['roles'])
 
+from typing import Union
+
 class Permission(BaseModel):
     module: str  # dashboard, customers, suppliers, products, invoices, employees, assets, accounting, reports, settings
     canView: bool = False
@@ -21,14 +23,14 @@ class Role(BaseModel):
     name: str
     nameEn: str
     description: str
-    permissions: List[Permission]
+    permissions: Union[List[Permission], List[str]]  # يدعم النظامين: القديم والجديد
     status: str = 'active'
 
 class RoleCreate(BaseModel):
     name: str
     nameEn: str
     description: str
-    permissions: List[Permission]
+    permissions: Union[List[Permission], List[str]]  # يدعم النظامين: القديم والجديد
 
 class RoleUpdate(BaseModel):
     name: Optional[str] = None
