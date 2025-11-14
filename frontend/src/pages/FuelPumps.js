@@ -98,12 +98,19 @@ const FuelPumps = () => {
   };
 
   const handleDelete = async (pumpId) => {
+    const isAdmin = user?.role === 'admin';
+    
     if (!window.confirm(language === 'ar' ? 'هل أنت متأكد من حذف هذه المضخة؟' : 'Are you sure you want to delete this pump?')) {
       return;
     }
     
     try {
-      await axios.delete(`${BACKEND_URL}/api/fuel/pumps/${pumpId}`);
+      // إضافة force=true للمدير لتجاوز أي قيود
+      const url = isAdmin 
+        ? `${BACKEND_URL}/api/fuel/pumps/${pumpId}?force=true`
+        : `${BACKEND_URL}/api/fuel/pumps/${pumpId}`;
+      
+      await axios.delete(url);
       toast({
         title: language === 'ar' ? 'نجح' : 'Success',
         description: language === 'ar' ? 'تم حذف المضخة بنجاح' : 'Pump deleted successfully'
