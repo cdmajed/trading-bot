@@ -78,7 +78,7 @@ async def get_permissions():
         raise HTTPException(status_code=500, detail=str(e))
 
 
-@router.get('/', response_model=dict)
+@router.get('', response_model=dict)
 async def get_users(db: AsyncIOMotorDatabase = Depends(get_db)):
     """
     الحصول على قائمة جميع المستخدمين
