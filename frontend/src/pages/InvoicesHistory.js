@@ -329,7 +329,7 @@ const InvoicesHistory = () => {
 
       {/* معاينة الطباعة */}
       {selectedInvoice && (
-        <PrintableInvoice
+        <PrintableInvoiceV2
           invoiceData={selectedInvoice}
           qrCodeUrl={qrCodeUrl}
           onClose={() => setSelectedInvoice(null)}
