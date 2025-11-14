@@ -306,7 +306,8 @@ function App() {
           </Routes>
           <Toaster />
         </BrowserRouter>
-      </LanguageProvider>
+        </LanguageProvider>
+      </PermissionsProvider>
     </AuthProvider>
   );
 }
