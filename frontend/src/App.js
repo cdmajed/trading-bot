@@ -261,7 +261,7 @@ function App() {
             <Route
               path="/fuel-station/pumps"
               element={
-                <ProtectedRoute>
+                <ProtectedRoute pageName="fuel-pumps">
                   <MainLayout>
                     <FuelPumps />
                   </MainLayout>
@@ -271,7 +271,7 @@ function App() {
             <Route
               path="/fuel-station/tanks"
               element={
-                <ProtectedRoute>
+                <ProtectedRoute pageName="fuel-tanks">
                   <MainLayout>
                     <FuelTanks />
                   </MainLayout>
@@ -281,7 +281,7 @@ function App() {
             <Route
               path="/fuel-station/sales"
               element={
-                <ProtectedRoute>
+                <ProtectedRoute pageName="fuel-sales">
                   <MainLayout>
                     <FuelSales />
                   </MainLayout>
@@ -291,7 +291,7 @@ function App() {
             <Route
               path="/fuel-station/purchases"
               element={
-                <ProtectedRoute>
+                <ProtectedRoute pageName="fuel-purchases">
                   <MainLayout>
                     <FuelPurchases />
                   </MainLayout>
@@ -301,7 +301,7 @@ function App() {
             <Route
               path="/fuel-station/shifts"
               element={
-                <ProtectedRoute>
+                <ProtectedRoute pageName="fuel-shifts">
                   <MainLayout>
                     <FuelShifts />
                   </MainLayout>
