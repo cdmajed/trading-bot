@@ -68,11 +68,12 @@ class AdminForceDeleteTester:
             # 1. إنشاء نوع وقود جديد
             fuel_type_data = {
                 "name": f"وقود اختبار - {datetime.now().strftime('%H:%M:%S')}",
+                "nameEn": f"Test Fuel - {datetime.now().strftime('%H:%M:%S')}",
                 "code": f"TEST{datetime.now().strftime('%H%M%S')}",
                 "purchasePrice": 2.0,
                 "sellingPrice": 2.5,
                 "taxRate": 15.0,
-                "unit": "لتر"
+                "color": "#FF5722"
             }
             
             fuel_response = self.session.post(f"{FUEL_API_BASE}/types", json=fuel_type_data)
