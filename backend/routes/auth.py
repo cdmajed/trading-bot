@@ -31,7 +31,8 @@ async def login(user_login: UserLogin, db: AsyncIOMotorDatabase = Depends(get_db
             'username': user['username'],
             'email': user['email'],
             'role': user['role'],
-            'company': user['company']
+            'company': user['company'],
+            'permissions': user.get('permissions', [])
         },
         'token': 'demo-token-123'
     }
