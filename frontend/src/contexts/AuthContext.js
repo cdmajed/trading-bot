@@ -19,10 +19,16 @@ export const AuthProvider = ({ children }) => {
     try {
       const response = await api.login(username, password);
       if (response.success) {
-        setUser(response.user);
+        // تخزين صلاحيات المستخدم
+        const userData = {
+          ...response.user,
+          permissions: response.user.permissions || []
+        };
+        setUser(userData);
         setIsAuthenticated(true);
         localStorage.setItem('isAuthenticated', 'true');
         localStorage.setItem('token', response.token);
+        localStorage.setItem('user', JSON.stringify(userData));
         return true;
       }
       return false;
