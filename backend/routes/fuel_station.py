@@ -603,3 +603,203 @@ async def get_sales_summary(start_date: str = None, end_date: str = None, db: As
     except Exception as e:
         logger.error(f"Error getting sales summary: {e}")
         raise HTTPException(status_code=500, detail=str(e))
+
+
+# ============ Cash & Credit Summary ============
+
+@router.get('/financial/cash-summary', response_model=dict)
+async def get_cash_summary(db: AsyncIOMotorDatabase = Depends(get_db)):
+    """
+    حساب إجمالي الكاش المتوفر من جميع الورديات
+    Calculate total available cash from all shifts
+    """
+    try:
+        # جلب جميع المبيعات النقدية (cash)
+        cash_sales = await db.fuel_sales.find(
+            {'paymentMethod': 'cash'},
+            {'_id': 0}
+        ).to_list(100000)
+        
+        # حساب إجمالي المبيعات النقدية
+        total_cash_sales = sum(sale.get('totalAmount', 0) for sale in cash_sales)
+        
+        # جلب جميع الورديات المغلقة
+        closed_shifts = await db.shifts.find(
+            {'status': 'closed'},
+            {'_id': 0}
+        ).to_list(10000)
+        
+        # حساب الكاش من الورديات
+        total_opening_cash = sum(shift.get('openingCash', 0) for shift in closed_shifts)
+        total_closing_cash = sum(shift.get('closingCash', 0) for shift in closed_shifts)
+        
+        # جلب الورديات المفتوحة
+        open_shifts = await db.shifts.find(
+            {'status': 'open'},
+            {'_id': 0}
+        ).to_list(1000)
+        
+        open_shifts_cash = sum(shift.get('openingCash', 0) for shift in open_shifts)
+        
+        # حساب الكاش المتوفر
+        # الطريقة: (إجمالي المبيعات النقدية) + (الكاش الافتتاحي للورديات المفتوحة)
+        available_cash = total_cash_sales + open_shifts_cash
+        
+        return {
+            'availableCash': available_cash,
+            'totalCashSales': total_cash_sales,
+            'openShiftsCount': len(open_shifts),
+            'openShiftsCash': open_shifts_cash,
+            'closedShiftsCount': len(closed_shifts),
+            'totalOpeningCash': total_opening_cash,
+            'totalClosingCash': total_closing_cash,
+            'details': {
+                'cashSalesCount': len(cash_sales),
+                'openShifts': [
+                    {
+                        'id': shift['id'],
+                        'shiftNumber': shift['shiftNumber'],
+                        'employeeName': shift.get('employeeName', 'N/A'),
+                        'openingCash': shift.get('openingCash', 0),
+                        'startDate': shift['startDate']
+                    } for shift in open_shifts
+                ]
+            }
+        }
+        
+    except Exception as e:
+        logger.error(f"Error calculating cash summary: {e}")
+        raise HTTPException(status_code=500, detail=f"خطأ في حساب الكاش المتوفر: {str(e)}")
+
+
+@router.get('/financial/credit-summary', response_model=dict)
+async def get_credit_summary(db: AsyncIOMotorDatabase = Depends(get_db)):
+    """
+    حساب إجمالي المبيعات الآجلة (الديون) من جميع العملاء
+    Calculate total credit sales (debts) from all customers
+    """
+    try:
+        # جلب جميع العملاء الآجلين
+        credit_customers = await db.customers.find(
+            {'customerType': 'credit'},
+            {'_id': 0}
+        ).to_list(10000)
+        
+        # جلب جميع المبيعات الآجلة
+        credit_sales = await db.fuel_sales.find(
+            {'paymentMethod': 'credit'},
+            {'_id': 0}
+        ).to_list(100000)
+        
+        # تجميع المبيعات حسب العميل
+        customer_debts = {}
+        for sale in credit_sales:
+            customer_id = sale.get('customerId')
+            if customer_id:
+                if customer_id not in customer_debts:
+                    customer_debts[customer_id] = {
+                        'customerId': customer_id,
+                        'customerName': sale.get('customerName', 'N/A'),
+                        'totalDebt': 0,
+                        'salesCount': 0,
+                        'salesDetails': []
+                    }
+                customer_debts[customer_id]['totalDebt'] += sale.get('totalAmount', 0)
+                customer_debts[customer_id]['salesCount'] += 1
+                customer_debts[customer_id]['salesDetails'].append({
+                    'saleNumber': sale.get('saleNumber'),
+                    'date': sale.get('date'),
+                    'amount': sale.get('totalAmount'),
+                    'quantity': sale.get('quantity')
+                })
+        
+        # إضافة معلومات الحد الائتماني من جدول العملاء
+        for customer in credit_customers:
+            customer_id = customer['id']
+            if customer_id in customer_debts:
+                customer_debts[customer_id]['creditLimit'] = customer.get('creditLimit', 0)
+                customer_debts[customer_id]['currentBalance'] = customer.get('currentBalance', 0)
+                customer_debts[customer_id]['availableCredit'] = customer.get('creditLimit', 0) - customer.get('currentBalance', 0)
+        
+        # حساب الإجماليات
+        total_debt = sum(debt['totalDebt'] for debt in customer_debts.values())
+        total_customers_with_debt = len(customer_debts)
+        
+        # ترتيب العملاء حسب الدين (من الأكبر للأصغر)
+        sorted_debts = sorted(
+            customer_debts.values(),
+            key=lambda x: x['totalDebt'],
+            reverse=True
+        )
+        
+        return {
+            'totalDebt': total_debt,
+            'totalCustomersWithDebt': total_customers_with_debt,
+            'totalCreditSales': len(credit_sales),
+            'customerDebts': sorted_debts,
+            'summary': {
+                'totalCreditCustomers': len(credit_customers),
+                'customersWithActiveDe bt': total_customers_with_debt
+            }
+        }
+        
+    except Exception as e:
+        logger.error(f"Error calculating credit summary: {e}")
+        raise HTTPException(status_code=500, detail=f"خطأ في حساب الديون: {str(e)}")
+
+
+@router.get('/financial/overview', response_model=dict)
+async def get_financial_overview(db: AsyncIOMotorDatabase = Depends(get_db)):
+    """
+    نظرة عامة على الوضع المالي: الكاش + الآجل + البنوك
+    Financial overview: Cash + Credit + Banks
+    """
+    try:
+        # حساب الكاش
+        cash_sales = await db.fuel_sales.find({'paymentMethod': 'cash'}, {'_id': 0}).to_list(100000)
+        total_cash = sum(sale.get('totalAmount', 0) for sale in cash_sales)
+        
+        # حساب الآجل
+        credit_sales = await db.fuel_sales.find({'paymentMethod': 'credit'}, {'_id': 0}).to_list(100000)
+        total_credit = sum(sale.get('totalAmount', 0) for sale in credit_sales)
+        
+        # حساب الشبكة (البطاقة)
+        card_sales = await db.fuel_sales.find({'paymentMethod': 'card'}, {'_id': 0}).to_list(100000)
+        total_card = sum(sale.get('totalAmount', 0) for sale in card_sales)
+        
+        # حساب أرصدة البنوك
+        bank_accounts = await db.bank_accounts.find({'status': 'active'}, {'_id': 0}).to_list(1000)
+        total_bank_balance = sum(acc.get('currentBalance', 0) for acc in bank_accounts)
+        
+        # إجمالي المبيعات
+        total_sales = total_cash + total_credit + total_card
+        
+        return {
+            'totalSales': total_sales,
+            'cash': {
+                'amount': total_cash,
+                'percentage': round((total_cash / total_sales * 100) if total_sales > 0 else 0, 2),
+                'count': len(cash_sales)
+            },
+            'credit': {
+                'amount': total_credit,
+                'percentage': round((total_credit / total_sales * 100) if total_sales > 0 else 0, 2),
+                'count': len(credit_sales)
+            },
+            'card': {
+                'amount': total_card,
+                'percentage': round((total_card / total_sales * 100) if total_sales > 0 else 0, 2),
+                'count': len(card_sales)
+            },
+            'bankAccounts': {
+                'totalBalance': total_bank_balance,
+                'accountsCount': len(bank_accounts)
+            },
+            'liquidAssets': total_cash + total_bank_balance,
+            'receivables': total_credit
+        }
+        
+    except Exception as e:
+        logger.error(f"Error calculating financial overview: {e}")
+        raise HTTPException(status_code=500, detail=f"خطأ في حساب النظرة المالية: {str(e)}")
+
