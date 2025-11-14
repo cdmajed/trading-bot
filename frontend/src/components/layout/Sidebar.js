@@ -16,7 +16,9 @@ import {
   Shield,
   Building2,
   Link as LinkIcon,
-  UserCog
+  UserCog,
+  Wallet,
+  DollarSign
 } from 'lucide-react';
 
 const Sidebar = ({ isOpen, onClose }) => {
