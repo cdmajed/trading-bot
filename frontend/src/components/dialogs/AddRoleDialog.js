@@ -53,20 +53,14 @@ const AddRoleDialog = ({ open, onOpenChange, onSuccess }) => {
     try {
       await axios.post(`${BACKEND_URL}/api/roles`, {
         ...formData,
-        permissions
+        permissions: selectedPermissions
       });
       toast({
         title: language === 'ar' ? 'نجح' : 'Success',
         description: language === 'ar' ? 'تم إضافة الدور بنجاح' : 'Role added successfully'
       });
       setFormData({ name: '', nameEn: '', description: '', status: 'active' });
-      setPermissions(MODULES.map(module => ({
-        module: module.id,
-        canView: false,
-        canAdd: false,
-        canEdit: false,
-        canDelete: false
-      })));
+      setSelectedPermissions([]);
       onOpenChange(false);
       if (onSuccess) onSuccess();
     } catch (error) {
