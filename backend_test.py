@@ -10,7 +10,7 @@ import uuid
 from datetime import datetime
 
 # Configuration
-BASE_URL = "https://doos-petrol.preview.emergentagent.com/api"
+BASE_URL = "https://petrol-admin-1.preview.emergentagent.com/api"
 FUEL_API_BASE = f"{BASE_URL}/fuel"
 
 # Test credentials
