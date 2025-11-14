@@ -10,7 +10,7 @@ import axios from 'axios';
 import { FileText, Printer, Save, AlertCircle, Banknote, CreditCard, Clock } from 'lucide-react';
 import { toast } from '../hooks/use-toast';
 import QRCode from 'qrcode';
-import PrintableInvoice from '../components/PrintableInvoice';
+import PrintableInvoiceV2 from '../components/PrintableInvoiceV2';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 
