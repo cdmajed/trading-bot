@@ -29,6 +29,7 @@ const Sidebar = ({ isOpen, onClose }) => {
     { path: '/products', icon: Package, label: t('products') },
     { path: '/invoices', icon: FileText, label: t('invoices') },
     { path: '/employees', icon: UserCheck, label: t('employees') },
+    { path: '/users', icon: UserCog, label: language === 'ar' ? 'المستخدمين' : 'Users' },
     { path: '/assets', icon: Landmark, label: t('assets') },
     { path: '/accounting', icon: Calculator, label: t('accounting') },
     { path: '/reports', icon: BarChart3, label: t('reports') },
