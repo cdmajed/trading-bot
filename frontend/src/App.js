@@ -363,6 +363,26 @@ function App() {
                 </ProtectedRoute>
               }
             />
+            <Route
+              path="/customers/:customerId"
+              element={
+                <ProtectedRoute pageName="customers">
+                  <MainLayout>
+                    <CustomerDetails />
+                  </MainLayout>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/suppliers/:supplierId"
+              element={
+                <ProtectedRoute pageName="suppliers">
+                  <MainLayout>
+                    <SupplierDetails />
+                  </MainLayout>
+                </ProtectedRoute>
+              }
+            />
             <Route path="/" element={<Navigate to="/login" />} />
           </Routes>
           <Toaster />
