@@ -32,6 +32,8 @@ import Users from "./pages/Users";
 import BackupManagement from "./pages/BackupManagement";
 import BankAccounts from "./pages/BankAccounts";
 import FinancialSummary from "./pages/FinancialSummary";
+import CustomerDetails from "./pages/CustomerDetails";
+import SupplierDetails from "./pages/SupplierDetails";
 import Sidebar from "./components/layout/Sidebar";
 import Header from "./components/layout/Header";
 import { Toaster } from "./components/ui/toaster";
