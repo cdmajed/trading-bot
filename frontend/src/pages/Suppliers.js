@@ -105,6 +105,15 @@ const Suppliers = () => {
                   </TableCell>
                   <TableCell>
                     <div className="flex items-center justify-center gap-2">
+                      <Button 
+                        variant="ghost" 
+                        size="icon" 
+                        className="hover:bg-green-50 hover:text-green-600"
+                        onClick={() => navigate(`/suppliers/${supplier.id}`)}
+                        title={language === 'ar' ? 'عرض التفاصيل' : 'View Details'}
+                      >
+                        <FileText size={16} />
+                      </Button>
                       <Button variant="ghost" size="icon" className="hover:bg-blue-50 hover:text-blue-600">
                         <Edit size={16} />
                       </Button>
