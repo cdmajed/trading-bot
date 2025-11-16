@@ -67,7 +67,9 @@ async def get_permissions():
             "shifts": [],
             "management": [],
             "customers": [],
-            "reports": []
+            "reports": [],
+            "banking": [],
+            "financial": []
         }
         
         for permission_key, permission_data in ALL_PERMISSIONS.items():
