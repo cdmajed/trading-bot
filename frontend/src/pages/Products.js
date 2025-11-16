@@ -44,6 +44,124 @@ const Products = () => {
     product.sku.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
+  // Handle Export
+  const handleExport = async () => {
+    try {
+      const response = await axios.get(`${apiUrl}/api/products/export`, {
+        responseType: 'blob'
+      });
+      
+      const blob = new Blob([response.data], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `products_${new Date().toISOString().split('T')[0]}.csv`;
+      link.click();
+      
+      toast({
+        title: language === 'ar' ? 'نجح' : 'Success',
+        description: language === 'ar' ? 'تم تصدير المنتجات بنجاح' : 'Products exported successfully'
+      });
+    } catch (error) {
+      toast({
+        variant: 'destructive',
+        title: language === 'ar' ? 'خطأ' : 'Error',
+        description: language === 'ar' ? 'فشل تصدير المنتجات' : 'Failed to export products'
+      });
+    }
+  };
+
+  // Handle Download Template
+  const handleDownloadTemplate = async () => {
+    try {
+      const response = await axios.get(`${apiUrl}/api/products/export/template`, {
+        responseType: 'blob'
+      });
+      
+      const blob = new Blob([response.data], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'products_template.csv';
+      link.click();
+      
+      toast({
+        title: language === 'ar' ? 'نجح' : 'Success',
+        description: language === 'ar' ? 'تم تنزيل القالب' : 'Template downloaded'
+      });
+    } catch (error) {
+      toast({
+        variant: 'destructive',
+        title: language === 'ar' ? 'خطأ' : 'Error',
+        description: language === 'ar' ? 'فشل تنزيل القالب' : 'Failed to download template'
+      });
+    }
+  };
+
+  // Handle File Selection
+  const handleFileChange = (event) => {
+    const file = event.target.files[0];
+    if (file && (file.type === 'text/csv' || file.name.endsWith('.csv'))) {
+      setSelectedFile(file);
+    } else {
+      toast({
+        variant: 'destructive',
+        title: language === 'ar' ? 'خطأ' : 'Error',
+        description: language === 'ar' ? 'يرجى اختيار ملف CSV فقط' : 'Please select a CSV file only'
+      });
+    }
+  };
+
+  // Handle Import
+  const handleImport = async () => {
+    if (!selectedFile) {
+      toast({
+        variant: 'destructive',
+        title: language === 'ar' ? 'خطأ' : 'Error',
+        description: language === 'ar' ? 'يرجى اختيار ملف' : 'Please select a file'
+      });
+      return;
+    }
+
+    setImporting(true);
+    
+    try {
+      const formData = new FormData();
+      formData.append('file', selectedFile);
+      
+      const response = await axios.post(`${apiUrl}/api/products/import`, formData, {
+        headers: {
+          'Content-Type': 'multipart/form-data'
+        }
+      });
+      
+      toast({
+        title: language === 'ar' ? 'نجح' : 'Success',
+        description: response.data.message || (language === 'ar' 
+          ? `تم استيراد ${response.data.imported} منتج` 
+          : `Imported ${response.data.imported} products`)
+      });
+      
+      // Show errors if any
+      if (response.data.errors && response.data.errors.length > 0) {
+        console.warn('Import errors:', response.data.errors);
+      }
+      
+      setImportDialogOpen(false);
+      setSelectedFile(null);
+      loadProducts();
+      
+    } catch (error) {
+      toast({
+        variant: 'destructive',
+        title: language === 'ar' ? 'خطأ' : 'Error',
+        description: error.response?.data?.detail || (language === 'ar' 
+          ? 'فشل استيراد المنتجات' 
+          : 'Failed to import products')
+      });
+    } finally {
+      setImporting(false);
+    }
+  };
+
   if (loading) {
     return (
       <div className="p-6 flex items-center justify-center">
