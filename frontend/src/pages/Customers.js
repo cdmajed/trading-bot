@@ -149,17 +149,15 @@ const Customers = () => {
                   </TableCell>
                   <TableCell>
                     <div className="flex items-center justify-center gap-2">
-                      {customer.customerType === 'credit' && (
-                        <Button 
-                          variant="ghost" 
-                          size="icon" 
-                          className="hover:bg-green-50 hover:text-green-600"
-                          onClick={() => navigate(`/customers/${customer.id}/report`)}
-                          title={language === 'ar' ? 'عرض التقرير' : 'View Report'}
-                        >
-                          <FileText size={16} />
-                        </Button>
-                      )}
+                      <Button 
+                        variant="ghost" 
+                        size="icon" 
+                        className="hover:bg-green-50 hover:text-green-600"
+                        onClick={() => navigate(`/customers/${customer.id}`)}
+                        title={language === 'ar' ? 'عرض التفاصيل' : 'View Details'}
+                      >
+                        <FileText size={16} />
+                      </Button>
                       <Button variant="ghost" size="icon" className="hover:bg-blue-50 hover:text-blue-600">
                         <Edit size={16} />
                       </Button>
