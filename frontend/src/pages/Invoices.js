@@ -91,12 +91,12 @@ const Invoices = () => {
               </tr>
             </thead>
             <tbody>
-              ${invoice.items.map(item => `
+              ${(invoice.items || []).map(item => `
                 <tr>
-                  <td>${item.product}</td>
-                  <td>${item.quantity}</td>
-                  <td>${item.price.toLocaleString()} ${language === 'ar' ? 'ريال' : 'SAR'}</td>
-                  <td>${(item.quantity * item.price).toLocaleString()} ${language === 'ar' ? 'ريال' : 'SAR'}</td>
+                  <td>${item.product || ''}</td>
+                  <td>${item.quantity || 0}</td>
+                  <td>${(item.price || 0).toLocaleString()} ${language === 'ar' ? 'ريال' : 'SAR'}</td>
+                  <td>${((item.quantity || 0) * (item.price || 0)).toLocaleString()} ${language === 'ar' ? 'ريال' : 'SAR'}</td>
                 </tr>
               `).join('')}
             </tbody>
