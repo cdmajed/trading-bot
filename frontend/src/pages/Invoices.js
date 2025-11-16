@@ -223,10 +223,22 @@ const Invoices = () => {
                       </TableCell>
                       <TableCell>
                         <div className="flex items-center justify-center gap-2">
-                          <Button variant="ghost" size="icon" className="hover:bg-blue-50 hover:text-blue-600">
+                          <Button 
+                            variant="ghost" 
+                            size="icon" 
+                            className="hover:bg-blue-50 hover:text-blue-600"
+                            onClick={() => handleViewInvoice(invoice)}
+                            title={language === 'ar' ? 'معاينة' : 'Preview'}
+                          >
                             <Eye size={16} />
                           </Button>
-                          <Button variant="ghost" size="icon" className="hover:bg-green-50 hover:text-green-600">
+                          <Button 
+                            variant="ghost" 
+                            size="icon" 
+                            className="hover:bg-green-50 hover:text-green-600"
+                            onClick={() => handleDownloadInvoice(invoice)}
+                            title={language === 'ar' ? 'تنزيل' : 'Download'}
+                          >
                             <Download size={16} />
                           </Button>
                         </div>
