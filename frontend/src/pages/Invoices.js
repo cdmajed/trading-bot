@@ -103,8 +103,8 @@ const Invoices = () => {
           </table>
           
           <div class="total">
-            <div>${language === 'ar' ? 'الضريبة:' : 'Tax:'} ${invoice.tax.toLocaleString()} ${language === 'ar' ? 'ريال' : 'SAR'}</div>
-            <div style="margin-top: 10px; font-size: 20px;">${language === 'ar' ? 'المجموع الكلي:' : 'Total:'} ${invoice.total.toLocaleString()} ${language === 'ar' ? 'ريال' : 'SAR'}</div>
+            <div>${language === 'ar' ? 'الضريبة:' : 'Tax:'} ${(invoice.tax || 0).toLocaleString()} ${language === 'ar' ? 'ريال' : 'SAR'}</div>
+            <div style="margin-top: 10px; font-size: 20px;">${language === 'ar' ? 'المجموع الكلي:' : 'Total:'} ${(invoice.total || 0).toLocaleString()} ${language === 'ar' ? 'ريال' : 'SAR'}</div>
           </div>
           
           <div style="text-align: center; margin-top: 50px;">
