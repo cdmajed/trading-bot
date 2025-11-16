@@ -41,6 +41,107 @@ const Invoices = () => {
     return matchesSearch && invoice.type === activeTab;
   });
 
+  const handleViewInvoice = (invoice) => {
+    // فتح الفاتورة في نافذة جديدة للمعاينة
+    const invoiceWindow = window.open('', '_blank', 'width=800,height=600');
+    if (invoiceWindow) {
+      invoiceWindow.document.write(`
+        <!DOCTYPE html>
+        <html dir="${language === 'ar' ? 'rtl' : 'ltr'}">
+        <head>
+          <title>${language === 'ar' ? 'فاتورة' : 'Invoice'} ${invoice.invoiceNumber}</title>
+          <style>
+            body { font-family: Arial, sans-serif; padding: 20px; direction: ${language === 'ar' ? 'rtl' : 'ltr'}; }
+            .header { text-align: center; margin-bottom: 30px; border-bottom: 2px solid #1e5a8e; padding-bottom: 20px; }
+            .invoice-info { margin: 20px 0; }
+            .invoice-info div { margin: 10px 0; }
+            table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+            th, td { border: 1px solid #ddd; padding: 12px; text-align: ${language === 'ar' ? 'right' : 'left'}; }
+            th { background-color: #1e5a8e; color: white; }
+            .total { font-size: 18px; font-weight: bold; text-align: ${language === 'ar' ? 'left' : 'right'}; margin-top: 20px; }
+            .status { padding: 5px 10px; border-radius: 5px; display: inline-block; }
+            .status-paid { background-color: #d4edda; color: #155724; }
+            .status-pending { background-color: #fff3cd; color: #856404; }
+          </style>
+        </head>
+        <body>
+          <div class="header">
+            <h1>${language === 'ar' ? 'فاتورة' : 'Invoice'}</h1>
+            <h2>${invoice.invoiceNumber}</h2>
+          </div>
+          
+          <div class="invoice-info">
+            <div><strong>${language === 'ar' ? 'العميل:' : 'Customer:'}</strong> ${invoice.customer}</div>
+            <div><strong>${language === 'ar' ? 'التاريخ:' : 'Date:'}</strong> ${invoice.date}</div>
+            <div><strong>${language === 'ar' ? 'النوع:' : 'Type:'}</strong> ${invoice.type === 'sale' ? (language === 'ar' ? 'بيع' : 'Sale') : (language === 'ar' ? 'شراء' : 'Purchase')}</div>
+            <div><strong>${language === 'ar' ? 'الحالة:' : 'Status:'}</strong> 
+              <span class="status status-${invoice.status}">
+                ${invoice.status === 'paid' ? (language === 'ar' ? 'مدفوع' : 'Paid') : (language === 'ar' ? 'معلق' : 'Pending')}
+              </span>
+            </div>
+          </div>
+          
+          <table>
+            <thead>
+              <tr>
+                <th>${language === 'ar' ? 'المنتج' : 'Product'}</th>
+                <th>${language === 'ar' ? 'الكمية' : 'Quantity'}</th>
+                <th>${language === 'ar' ? 'السعر' : 'Price'}</th>
+                <th>${language === 'ar' ? 'الإجمالي' : 'Total'}</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${invoice.items.map(item => `
+                <tr>
+                  <td>${item.product}</td>
+                  <td>${item.quantity}</td>
+                  <td>${item.price.toLocaleString()} ${language === 'ar' ? 'ريال' : 'SAR'}</td>
+                  <td>${(item.quantity * item.price).toLocaleString()} ${language === 'ar' ? 'ريال' : 'SAR'}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+          
+          <div class="total">
+            <div>${language === 'ar' ? 'الضريبة:' : 'Tax:'} ${invoice.tax.toLocaleString()} ${language === 'ar' ? 'ريال' : 'SAR'}</div>
+            <div style="margin-top: 10px; font-size: 20px;">${language === 'ar' ? 'المجموع الكلي:' : 'Total:'} ${invoice.total.toLocaleString()} ${language === 'ar' ? 'ريال' : 'SAR'}</div>
+          </div>
+          
+          <div style="text-align: center; margin-top: 50px;">
+            <button onclick="window.print()" style="padding: 10px 30px; background-color: #1e5a8e; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px;">
+              ${language === 'ar' ? 'طباعة' : 'Print'}
+            </button>
+          </div>
+        </body>
+        </html>
+      `);
+      invoiceWindow.document.close();
+    }
+  };
+
+  const handleDownloadInvoice = (invoice) => {
+    // تحويل الفاتورة إلى CSV
+    let csvContent = `${language === 'ar' ? 'فاتورة' : 'Invoice'} ${invoice.invoiceNumber}\n`;
+    csvContent += `${language === 'ar' ? 'العميل' : 'Customer'},${invoice.customer}\n`;
+    csvContent += `${language === 'ar' ? 'التاريخ' : 'Date'},${invoice.date}\n`;
+    csvContent += `${language === 'ar' ? 'النوع' : 'Type'},${invoice.type === 'sale' ? (language === 'ar' ? 'بيع' : 'Sale') : (language === 'ar' ? 'شراء' : 'Purchase')}\n`;
+    csvContent += `${language === 'ar' ? 'الحالة' : 'Status'},${invoice.status === 'paid' ? (language === 'ar' ? 'مدفوع' : 'Paid') : (language === 'ar' ? 'معلق' : 'Pending')}\n\n`;
+    csvContent += `${language === 'ar' ? 'المنتج' : 'Product'},${language === 'ar' ? 'الكمية' : 'Quantity'},${language === 'ar' ? 'السعر' : 'Price'},${language === 'ar' ? 'الإجمالي' : 'Total'}\n`;
+    
+    invoice.items.forEach(item => {
+      csvContent += `${item.product},${item.quantity},${item.price},${item.quantity * item.price}\n`;
+    });
+    
+    csvContent += `\n${language === 'ar' ? 'الضريبة' : 'Tax'},${invoice.tax}\n`;
+    csvContent += `${language === 'ar' ? 'المجموع الكلي' : 'Total'},${invoice.total}\n`;
+
+    const blob = new Blob(['\ufeff' + csvContent], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = `invoice_${invoice.invoiceNumber}_${new Date().toISOString().split('T')[0]}.csv`;
+    link.click();
+  };
+
   if (loading) {
     return (
       <div className="p-6 flex items-center justify-center">
