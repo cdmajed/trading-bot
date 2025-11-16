@@ -18,7 +18,7 @@ db = client[os.environ['DB_NAME']]
 app = FastAPI()
 
 # Import routes
-from routes import auth, customers, suppliers, products, invoices, dashboard, employees, assets, accounting, companies, roles, settings, fuel_station, users, banking
+from routes import auth, customers, suppliers, products, invoices, dashboard, employees, assets, accounting, companies, roles, settings, fuel_station, users, banking, inventory
 
 # Include routers
 app.include_router(auth.router)
