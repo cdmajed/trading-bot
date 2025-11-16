@@ -30,6 +30,7 @@ const Sidebar = ({ isOpen, onClose }) => {
   const allMenuItems = [
     { path: '/dashboard', icon: LayoutDashboard, label: t('dashboard'), page: 'dashboard' },
     { path: '/fuel-station', icon: LayoutDashboard, label: language === 'ar' ? 'محطة الوقود' : 'Fuel Station', page: 'fuel-station' },
+    { path: '/inventory', icon: Box, label: language === 'ar' ? '📦 المخزون' : '📦 Inventory', page: 'inventory' },
     { path: '/financial-summary', icon: DollarSign, label: language === 'ar' ? 'الملخص المالي' : 'Financial Summary', page: 'financial-summary' },
     { path: '/bank-accounts', icon: Wallet, label: language === 'ar' ? 'الحسابات البنكية' : 'Bank Accounts', page: 'bank-accounts' },
     { path: '/customers', icon: Users, label: t('customers'), page: 'customers' },
