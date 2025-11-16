@@ -21,6 +21,9 @@ const Products = () => {
   const [importDialogOpen, setImportDialogOpen] = useState(false);
   const [selectedFile, setSelectedFile] = useState(null);
   const [importing, setImporting] = useState(false);
+  const [editingProduct, setEditingProduct] = useState(null);
+  const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
+  const [productToDelete, setProductToDelete] = useState(null);
   
   const apiUrl = process.env.REACT_APP_BACKEND_URL;
 
