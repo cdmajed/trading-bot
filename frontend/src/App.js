@@ -384,6 +384,16 @@ function App() {
                 </ProtectedRoute>
               }
             />
+            <Route
+              path="/inventory"
+              element={
+                <ProtectedRoute pageName="inventory">
+                  <MainLayout>
+                    <Inventory />
+                  </MainLayout>
+                </ProtectedRoute>
+              }
+            />
             <Route path="/" element={<Navigate to="/login" />} />
           </Routes>
           <Toaster />
