@@ -165,6 +165,43 @@ const Products = () => {
     }
   };
 
+  // Handle Edit
+  const handleEdit = (product) => {
+    setEditingProduct(product);
+    setDialogOpen(true);
+  };
+
+  // Handle Delete
+  const handleDelete = async (productId) => {
+    try {
+      await axios.delete(`${apiUrl}/api/products/${productId}`);
+      
+      toast({
+        title: language === 'ar' ? 'نجح' : 'Success',
+        description: language === 'ar' ? 'تم حذف المنتج بنجاح' : 'Product deleted successfully'
+      });
+      
+      setDeleteConfirmOpen(false);
+      setProductToDelete(null);
+      loadProducts();
+      
+    } catch (error) {
+      toast({
+        variant: 'destructive',
+        title: language === 'ar' ? 'خطأ' : 'Error',
+        description: error.response?.data?.detail || (language === 'ar' 
+          ? 'فشل حذف المنتج' 
+          : 'Failed to delete product')
+      });
+    }
+  };
+
+  // Confirm Delete
+  const confirmDelete = (product) => {
+    setProductToDelete(product);
+    setDeleteConfirmOpen(true);
+  };
+
   if (loading) {
     return (
       <div className="p-6 flex items-center justify-center">
