@@ -244,8 +244,55 @@ const Products = () => {
       <AddProductDialog 
         open={dialogOpen} 
         onOpenChange={setDialogOpen}
-        onSuccess={loadProducts}
+        editingProduct={editingProduct}
+        onClose={() => {
+          setDialogOpen(false);
+          setEditingProduct(null);
+          loadProducts();
+        }}
       />
+
+      {/* Delete Confirmation Dialog */}
+      {deleteConfirmOpen && productToDelete && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-lg shadow-xl max-w-md w-full p-6" dir={language === 'ar' ? 'rtl' : 'ltr'}>
+            <div className="flex items-center gap-3 mb-4">
+              <div className="bg-red-100 p-3 rounded-full">
+                <AlertCircle className="h-6 w-6 text-red-600" />
+              </div>
+              <h2 className="text-xl font-bold">
+                {language === 'ar' ? 'تأكيد الحذف' : 'Confirm Delete'}
+              </h2>
+            </div>
+            
+            <p className="text-gray-600 mb-6">
+              {language === 'ar' 
+                ? `هل أنت متأكد من حذف المنتج "${productToDelete.name}"؟ هذا الإجراء لا يمكن التراجع عنه.`
+                : `Are you sure you want to delete "${productToDelete.name}"? This action cannot be undone.`
+              }
+            </p>
+
+            <div className="flex gap-2">
+              <Button
+                variant="outline"
+                onClick={() => {
+                  setDeleteConfirmOpen(false);
+                  setProductToDelete(null);
+                }}
+                className="flex-1"
+              >
+                {language === 'ar' ? 'إلغاء' : 'Cancel'}
+              </Button>
+              <Button
+                onClick={() => handleDelete(productToDelete.id)}
+                className="flex-1 bg-red-600 hover:bg-red-700"
+              >
+                {language === 'ar' ? 'حذف' : 'Delete'}
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
 
       <Card>
         <CardHeader>
