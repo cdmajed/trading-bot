@@ -128,12 +128,12 @@ const Invoices = () => {
     csvContent += `${language === 'ar' ? 'الحالة' : 'Status'},${invoice.status === 'paid' ? (language === 'ar' ? 'مدفوع' : 'Paid') : (language === 'ar' ? 'معلق' : 'Pending')}\n\n`;
     csvContent += `${language === 'ar' ? 'المنتج' : 'Product'},${language === 'ar' ? 'الكمية' : 'Quantity'},${language === 'ar' ? 'السعر' : 'Price'},${language === 'ar' ? 'الإجمالي' : 'Total'}\n`;
     
-    invoice.items.forEach(item => {
-      csvContent += `${item.product},${item.quantity},${item.price},${item.quantity * item.price}\n`;
+    (invoice.items || []).forEach(item => {
+      csvContent += `${item.product || ''},${item.quantity || 0},${item.price || 0},${(item.quantity || 0) * (item.price || 0)}\n`;
     });
     
-    csvContent += `\n${language === 'ar' ? 'الضريبة' : 'Tax'},${invoice.tax}\n`;
-    csvContent += `${language === 'ar' ? 'المجموع الكلي' : 'Total'},${invoice.total}\n`;
+    csvContent += `\n${language === 'ar' ? 'الضريبة' : 'Tax'},${invoice.tax || 0}\n`;
+    csvContent += `${language === 'ar' ? 'المجموع الكلي' : 'Total'},${invoice.total || 0}\n`;
 
     const blob = new Blob(['\ufeff' + csvContent], { type: 'text/csv;charset=utf-8;' });
     const link = document.createElement('a');
