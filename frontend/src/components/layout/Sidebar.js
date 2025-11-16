@@ -18,7 +18,8 @@ import {
   Link as LinkIcon,
   UserCog,
   Wallet,
-  DollarSign
+  DollarSign,
+  Box
 } from 'lucide-react';
 
 const Sidebar = ({ isOpen, onClose }) => {
