@@ -274,6 +274,98 @@ const Products = () => {
           </Table>
         </CardContent>
       </Card>
+
+      {/* Import Dialog */}
+      {importDialogOpen && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-lg shadow-xl max-w-md w-full p-6" dir={language === 'ar' ? 'rtl' : 'ltr'}>
+            <h2 className="text-xl font-bold mb-4">
+              {language === 'ar' ? 'استيراد المنتجات' : 'Import Products'}
+            </h2>
+            
+            <div className="space-y-4">
+              <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
+                <Upload className="mx-auto h-12 w-12 text-gray-400 mb-2" />
+                <p className="text-sm text-gray-600 mb-2">
+                  {language === 'ar' 
+                    ? 'اختر ملف CSV للاستيراد' 
+                    : 'Select CSV file to import'}
+                </p>
+                <input
+                  type="file"
+                  accept=".csv"
+                  onChange={handleFileChange}
+                  className="hidden"
+                  id="file-upload"
+                />
+                <label
+                  htmlFor="file-upload"
+                  className="cursor-pointer inline-flex items-center px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50"
+                >
+                  {language === 'ar' ? 'اختر ملف' : 'Choose File'}
+                </label>
+                {selectedFile && (
+                  <p className="mt-2 text-sm text-green-600">
+                    ✓ {selectedFile.name}
+                  </p>
+                )}
+              </div>
+
+              <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                <p className="text-sm text-blue-800 mb-2">
+                  {language === 'ar' 
+                    ? '💡 نصيحة: قم بتنزيل القالب أولاً' 
+                    : '💡 Tip: Download template first'}
+                </p>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={handleDownloadTemplate}
+                  className="gap-2"
+                >
+                  <FileDown size={16} />
+                  {language === 'ar' ? 'تنزيل القالب' : 'Download Template'}
+                </Button>
+              </div>
+
+              <div className="text-sm text-gray-600">
+                <p className="font-semibold mb-1">
+                  {language === 'ar' ? 'تنسيق الملف المطلوب:' : 'Required format:'}
+                </p>
+                <ul className="list-disc list-inside space-y-1 text-xs">
+                  <li>{language === 'ar' ? 'ملف CSV بترميز UTF-8' : 'CSV file with UTF-8 encoding'}</li>
+                  <li>{language === 'ar' ? 'الأعمدة: name, category, price, quantity, unit' : 'Columns: name, category, price, quantity, unit'}</li>
+                  <li>{language === 'ar' ? 'سيتم تحديث المنتجات الموجودة' : 'Existing products will be updated'}</li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="flex gap-2 mt-6">
+              <Button
+                variant="outline"
+                onClick={() => {
+                  setImportDialogOpen(false);
+                  setSelectedFile(null);
+                }}
+                className="flex-1"
+                disabled={importing}
+              >
+                {language === 'ar' ? 'إلغاء' : 'Cancel'}
+              </Button>
+              <Button
+                onClick={handleImport}
+                disabled={!selectedFile || importing}
+                className="flex-1 bg-[#1e5a8e] hover:bg-[#16486f]"
+              >
+                {importing 
+                  ? (language === 'ar' ? 'جاري الاستيراد...' : 'Importing...')
+                  : (language === 'ar' ? 'استيراد' : 'Import')
+                }
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
