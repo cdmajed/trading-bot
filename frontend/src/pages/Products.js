@@ -300,10 +300,22 @@ const Products = () => {
                   </TableCell>
                   <TableCell>
                     <div className="flex items-center justify-center gap-2">
-                      <Button variant="ghost" size="icon" className="hover:bg-blue-50 hover:text-blue-600">
+                      <Button 
+                        variant="ghost" 
+                        size="icon" 
+                        className="hover:bg-blue-50 hover:text-blue-600"
+                        onClick={() => handleEdit(product)}
+                        title={language === 'ar' ? 'تعديل' : 'Edit'}
+                      >
                         <Edit size={16} />
                       </Button>
-                      <Button variant="ghost" size="icon" className="hover:bg-red-50 hover:text-red-600">
+                      <Button 
+                        variant="ghost" 
+                        size="icon" 
+                        className="hover:bg-red-50 hover:text-red-600"
+                        onClick={() => confirmDelete(product)}
+                        title={language === 'ar' ? 'حذف' : 'Delete'}
+                      >
                         <Trash2 size={16} />
                       </Button>
                     </div>
