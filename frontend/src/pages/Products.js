@@ -253,10 +253,10 @@ const Products = () => {
                     </div>
                   </TableCell>
                   <TableCell className="font-semibold text-green-600">
-                    {product.price.toLocaleString()} {language === 'ar' ? 'ريال' : 'SAR'}
+                    {(product.price || 0).toLocaleString()} {language === 'ar' ? 'ريال' : 'SAR'}
                   </TableCell>
                   <TableCell>
-                    {product.cost.toLocaleString()} {language === 'ar' ? 'ريال' : 'SAR'}
+                    {(product.cost || 0).toLocaleString()} {language === 'ar' ? 'ريال' : 'SAR'}
                   </TableCell>
                   <TableCell>
                     <div className="flex items-center justify-center gap-2">
