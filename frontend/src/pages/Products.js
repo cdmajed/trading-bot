@@ -6,15 +6,23 @@ import { Card, CardContent, CardHeader } from '../components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../components/ui/table';
 import { Badge } from '../components/ui/badge';
 import { getProducts } from '../services/api';
-import { Plus, Search, Edit, Trash2, AlertCircle } from 'lucide-react';
+import { Plus, Search, Edit, Trash2, AlertCircle, Upload, Download, FileDown } from 'lucide-react';
 import AddProductDialog from '../components/dialogs/AddProductDialog';
+import axios from 'axios';
+import { useToast } from '../hooks/use-toast';
 
 const Products = () => {
   const { t, language } = useLanguage();
+  const { toast } = useToast();
   const [searchTerm, setSearchTerm] = useState('');
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [importDialogOpen, setImportDialogOpen] = useState(false);
+  const [selectedFile, setSelectedFile] = useState(null);
+  const [importing, setImporting] = useState(false);
+  
+  const apiUrl = process.env.REACT_APP_BACKEND_URL;
 
   useEffect(() => {
     loadProducts();
