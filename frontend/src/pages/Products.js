@@ -171,14 +171,34 @@ const Products = () => {
   }
 
   return (
-    <div className="p-4 lg:p-6 space-y-4 lg:space-y-6">
+    <div className="p-4 lg:p-6 space-y-4 lg:space-y-6" dir={language === 'ar' ? 'rtl' : 'ltr'}>
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <h1 className="text-2xl lg:text-3xl font-bold text-gray-900">{t('products')}</h1>
-        <Button onClick={() => setDialogOpen(true)} className="bg-[#1e5a8e] hover:bg-[#16486f] gap-2 w-full sm:w-auto">
-          <Plus size={20} />
-          <span className="hidden sm:inline">{t('addProduct')}</span>
-          <span className="sm:hidden">{language === 'ar' ? 'إضافة' : 'Add'}</span>
-        </Button>
+        <div className="flex gap-2 w-full sm:w-auto">
+          <Button 
+            onClick={handleExport} 
+            variant="outline" 
+            className="gap-2 flex-1 sm:flex-initial"
+          >
+            <Download size={18} />
+            <span>{language === 'ar' ? 'تصدير' : 'Export'}</span>
+          </Button>
+          <Button 
+            onClick={() => setImportDialogOpen(true)} 
+            variant="outline" 
+            className="gap-2 flex-1 sm:flex-initial"
+          >
+            <Upload size={18} />
+            <span>{language === 'ar' ? 'استيراد' : 'Import'}</span>
+          </Button>
+          <Button 
+            onClick={() => setDialogOpen(true)} 
+            className="bg-[#1e5a8e] hover:bg-[#16486f] gap-2 flex-1 sm:flex-initial"
+          >
+            <Plus size={20} />
+            <span>{language === 'ar' ? 'إضافة' : 'Add'}</span>
+          </Button>
+        </div>
       </div>
 
       <AddProductDialog 
