@@ -35,6 +35,7 @@ import FinancialSummary from "./pages/FinancialSummary";
 import CustomerDetails from "./pages/CustomerDetails";
 import SupplierDetails from "./pages/SupplierDetails";
 import Inventory from "./pages/Inventory";
+import Licenses from "./pages/Licenses";
 import Sidebar from "./components/layout/Sidebar";
 import Header from "./components/layout/Header";
 import { Toaster } from "./components/ui/toaster";
