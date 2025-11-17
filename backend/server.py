@@ -37,6 +37,7 @@ app.include_router(fuel_station.router)
 app.include_router(users.router)
 app.include_router(banking.router)
 app.include_router(inventory.router)
+app.include_router(licenses.router)
 
 # Health check endpoint
 @app.get("/api/")
