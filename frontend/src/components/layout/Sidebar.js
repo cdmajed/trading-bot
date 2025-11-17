@@ -19,7 +19,8 @@ import {
   UserCog,
   Wallet,
   DollarSign,
-  Box
+  Box,
+  FileCheck
 } from 'lucide-react';
 
 const Sidebar = ({ isOpen, onClose }) => {
