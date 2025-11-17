@@ -197,6 +197,18 @@ ALL_PERMISSIONS = {
         "name_en": "View Credit Summary",
         "category": "financial"
     },
+    
+    # الرخص والسجلات
+    FuelStationPermissions.MANAGE_LICENSES: {
+        "name_ar": "إدارة الرخص والسجلات",
+        "name_en": "Manage Licenses",
+        "category": "licenses"
+    },
+    FuelStationPermissions.VIEW_LICENSES: {
+        "name_ar": "عرض الرخص والسجلات",
+        "name_en": "View Licenses",
+        "category": "licenses"
+    },
 }
 
 
