@@ -50,7 +50,14 @@ const Sidebar = ({ isOpen, onClose }) => {
   ];
 
   // تصفية القائمة بناءً على الصلاحيات
-  const menuItems = allMenuItems.filter(item => canAccessPage(item.page));
+  const menuItems = allMenuItems.filter(item => {
+    // إذا كان العنصر يحتاج صلاحية محددة
+    if (item.requiredPermission) {
+      return hasPermission(item.requiredPermission);
+    }
+    // إذا لم يكن يحتاج صلاحية محددة، استخدم الفحص العادي
+    return canAccessPage(item.page);
+  });
 
   const isActive = (path) => location.pathname === path;
 
