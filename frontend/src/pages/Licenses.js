@@ -416,8 +416,93 @@ const Licenses = () => {
           </TabsTrigger>
         </TabsList>
 
-        {/* All Licenses Tab - TO BE CONTINUED IN NEXT PART */}
+        {/* All Licenses Tab */}
+        <TabsContent value="all">
+          <Card>
+            <CardHeader>
+              <CardTitle>{language === 'ar' ? 'جميع الرخص والسجلات' : 'All Licenses'}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>{language === 'ar' ? 'الاسم' : 'Name'}</TableHead>
+                    <TableHead>{language === 'ar' ? 'النوع' : 'Type'}</TableHead>
+                    <TableHead>{language === 'ar' ? 'رقم المستند' : 'Document #'}</TableHead>
+                    <TableHead>{language === 'ar' ? 'تاريخ الانتهاء' : 'Expiry Date'}</TableHead>
+                    <TableHead>{language === 'ar' ? 'الحالة' : 'Status'}</TableHead>
+                    <TableHead>{language === 'ar' ? 'الإجراءات' : 'Actions'}</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {licenses.length === 0 ? (
+                    <TableRow>
+                      <TableCell colSpan={6} className=\"text-center py-8 text-gray-500\">\n                        {language === 'ar' ? 'لا توجد رخص مسجلة' : 'No licenses found'}\n                      </TableCell>
+                    </TableRow>
+                  ) : (
+                    licenses.map((license) => (
+                      <TableRow key={license.id}>
+                        <TableCell className=\"font-medium\">{license.name}</TableCell>
+                        <TableCell>\n                          {licenseTypes.find(t => t.value === license.type)?.label || license.type}\n                        </TableCell>
+                        <TableCell>{license.documentNumber}</TableCell>
+                        <TableCell>{formatDate(license.expiryDate)}</TableCell>
+                        <TableCell>{getStatusBadge(license)}</TableCell>
+                        <TableCell>
+                          <div className=\"flex gap-2\">\n                            <Button\n                              variant=\"ghost\"\n                              size=\"sm\"\n                              onClick={() => openRenewDialog(license)}\n                              title={language === 'ar' ? 'تجديد' : 'Renew'}\n                            >\n                              <RefreshCw className=\"h-4 w-4\" />\n                            </Button>\n                            <Button\n                              variant=\"ghost\"\n                              size=\"sm\"\n                              onClick={() => handleEdit(license)}\n                              title={language === 'ar' ? 'تعديل' : 'Edit'}\n                            >\n                              <Edit className=\"h-4 w-4\" />\n                            </Button>\n                            <Button\n                              variant=\"ghost\"\n                              size=\"sm\"\n                              onClick={() => handleDelete(license.id)}\n                              title={language === 'ar' ? 'حذف' : 'Delete'}\n                            >\n                              <Trash2 className=\"h-4 w-4 text-red-600\" />\n                            </Button>\n                          </div>
+                        </TableCell>
+                      </TableRow>
+                    ))
+                  )}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        {/* Alerts Tab */}
+        <TabsContent value=\"alerts\">
+          <Card>
+            <CardHeader>
+              <CardTitle>{language === 'ar' ? 'التنبيهات' : 'Alerts'}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              {alerts.length === 0 ? (
+                <div className=\"text-center py-8\">\n                  <CheckCircle className=\"h-12 w-12 mx-auto mb-3 text-green-500\" />\n                  <p className=\"text-gray-500\">{language === 'ar' ? 'لا توجد تنبيهات! جميع الرخص صالحة 🎉' : 'No alerts! All licenses are valid 🎉'}</p>\n                </div>
+              ) : (
+                <div className=\"space-y-3\">\n                  {alerts.map((alert) => (\n                    <div\n                      key={alert.id}\n                      className={`p-4 rounded-lg border-l-4 ${\n                        alert.severity === 'critical'\n                          ? 'bg-red-50 border-red-500'\n                          : alert.severity === 'high'\n                          ? 'bg-orange-50 border-orange-500'\n                          : 'bg-yellow-50 border-yellow-500'\n                      }`}\n                    >\n                      <div className=\"flex items-start gap-3\">\n                        {getAlertIcon(alert.severity)}\n                        <div className=\"flex-1\">\n                          <p className=\"font-semibold\">{alert.message}</p>\n                          <div className=\"flex gap-4 mt-2 text-sm text-gray-600\">\n                            <span>{language === 'ar' ? 'تاريخ الانتهاء:' : 'Expiry:'} {formatDate(alert.expiryDate)}</span>\n                            <span>{language === 'ar' ? 'المستند:' : 'Document:'} {alert.license?.documentNumber}</span>\n                          </div>\n                        </div>\n                        <Button\n                          size=\"sm\"\n                          onClick={() => openRenewDialog(alert.license)}\n                          className=\"bg-blue-600 hover:bg-blue-700\"\n                        >\n                          {language === 'ar' ? 'تجديد الآن' : 'Renew Now'}\n                        </Button>\n                      </div>\n                    </div>\n                  ))}\n                </div>
+              )}
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        {/* Expired Tab */}
+        <TabsContent value=\"expired\">
+          <Card>
+            <CardHeader>
+              <CardTitle>{language === 'ar' ? 'الرخص المنتهية' : 'Expired Licenses'}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              {licenses.filter(l => l.isExpired).length === 0 ? (
+                <div className=\"text-center py-8 text-gray-500\">\n                  {language === 'ar' ? 'لا توجد رخص منتهية' : 'No expired licenses'}\n                </div>
+              ) : (
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>{language === 'ar' ? 'الاسم' : 'Name'}</TableHead>
+                      <TableHead>{language === 'ar' ? 'رقم المستند' : 'Document #'}</TableHead>
+                      <TableHead>{language === 'ar' ? 'انتهت منذ' : 'Expired Since'}</TableHead>
+                      <TableHead>{language === 'ar' ? 'الإجراءات' : 'Actions'}</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>\n                    {licenses.filter(l => l.isExpired).map((license) => (\n                      <TableRow key={license.id} className=\"bg-red-50\">\n                        <TableCell className=\"font-medium\">{license.name}</TableCell>\n                        <TableCell>{license.documentNumber}</TableCell>\n                        <TableCell className=\"text-red-600 font-semibold\">\n                          {Math.abs(license.daysUntilExpiry)} {language === 'ar' ? 'يوم' : 'days'}\n                        </TableCell>\n                        <TableCell>\n                          <Button\n                            size=\"sm\"\n                            onClick={() => openRenewDialog(license)}\n                            className=\"bg-red-600 hover:bg-red-700\"\n                          >\n                            {language === 'ar' ? 'تجديد عاجل' : 'Renew Urgently'}\n                          </Button>\n                        </TableCell>\n                      </TableRow>\n                    ))}\n                  </TableBody>
+                </Table>
+              )}
+            </CardContent>
+          </Card>
+        </TabsContent>
       </Tabs>
+
+      {/* Add/Edit Dialog - CONTINUED IN FINAL PART */}
     </div>
   );
 };
