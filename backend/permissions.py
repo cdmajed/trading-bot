@@ -42,6 +42,10 @@ class FuelStationPermissions:
     TRANSFER_CARD_SALES = "transfer_card_sales"  # ترحيل مبيعات الشبكة
     VIEW_CASH_SUMMARY = "view_cash_summary"  # عرض ملخص الكاش
     VIEW_CREDIT_SUMMARY = "view_credit_summary"  # عرض ملخص الآجل
+    
+    # صلاحيات الرخص والسجلات
+    MANAGE_LICENSES = "manage_licenses"  # إدارة الرخص والسجلات
+    VIEW_LICENSES = "view_licenses"  # عرض الرخص والسجلات
 
 
 # الصلاحيات الافتراضية لكل دور
